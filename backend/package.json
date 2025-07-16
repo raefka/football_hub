@@ -1,0 +1,24 @@
+{
+  "name": "projet_1",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.16.0",
+    "@hono/zod-validator": "^0.7.1",
+    "@prisma/client": "^6.12.0",
+    "bcrypt": "^6.0.0",
+    "hono": "^4.8.5",
+    "zod": "^4.0.5"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^20.11.17",
+    "prisma": "^6.12.0",
+    "tsx": "^4.7.1",
+    "typescript": "^5.8.3"
+  }
+}
