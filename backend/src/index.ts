@@ -4,16 +4,16 @@ import bcrypt from 'bcrypt'
 import { PrismaClient } from '../generated/prisma/index.js'
 import { signupValidator } from './schemas/signup-schema.js'
 import { cookieOpts, generateToken } from './helpers.js'
-import { setCookie } from 'hono/cookie'
+import { deleteCookie, setCookie } from 'hono/cookie'
+import { csrf } from 'hono/csrf'
+import { jwt } from 'hono/jwt'
 
 const prisma = new PrismaClient()
 const app = new Hono()
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
-})
 
-app.post('/api/signup', signupValidator, async (c) => {
+
+app.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET! , cookie:'authToken'})).post('/api/signup', signupValidator, async (c) => {
   const {email,password} = await c.req.valid('json');
   const data = await c.req.json();
 
@@ -43,9 +43,7 @@ app.post('/api/signup', signupValidator, async (c) => {
   } catch (error) {
     return c.text('Error creating user: ' + error, 500)
   }
-})
-
-app.post('/api/login', signupValidator, async(c) =>{
+}).post('/api/login', signupValidator, async(c) =>{
   const {email,password} = await c.req.valid('json');
 
   try {
@@ -76,6 +74,15 @@ app.post('/api/login', signupValidator, async(c) =>{
   } catch (error) {
     return c.text('Error login: ' + error, 500)
   }
+}).post('/api/logout', (c) =>{
+  deleteCookie(c,'authToken',{
+    path:'/',
+    secure:false,
+    sameSite:'Lax',
+    httpOnly:true
+  })
+
+  return c.json({message:'Logout succesful'});
 })
 
 serve(
