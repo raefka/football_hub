@@ -1,5 +1,6 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
+import { cors } from 'hono/cors'
 import bcrypt from 'bcrypt'
 import { PrismaClient } from '../generated/prisma/index.js'
 import { signupValidator } from './schemas/signup-schema.js'
@@ -10,6 +11,8 @@ import { jwt } from 'hono/jwt'
 
 const prisma = new PrismaClient()
 const app = new Hono()
+
+app.use('*', cors({ origin: 'http://localhost:3000', credentials: true }))
 
 
 
@@ -88,7 +91,7 @@ app.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET! 
 serve(
   {
     fetch: app.fetch,
-    port: 3000
+    port: 4000
   },
   (info) => {
     console.log(`Server is running on http://localhost:${info.port}`)
