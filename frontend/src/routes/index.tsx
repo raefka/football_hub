@@ -4,6 +4,7 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import axios from 'axios'
+import { UserStore } from '../../stores/UserStore'
 
 export const Route = createFileRoute('/')({
   component: App,
@@ -14,6 +15,7 @@ function App() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const router = useRouter();
+  const {setCurrentUser} = UserStore();
 
   const loginMutation = useMutation({
     mutationFn: async () => {
@@ -25,6 +27,7 @@ function App() {
       return res.data
     },
     onSuccess: (data) => {
+      setCurrentUser(data.user);
       router.navigate({ to: '/about' }) 
       console.log('Login successful', data)
       
