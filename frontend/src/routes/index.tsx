@@ -44,8 +44,8 @@ function App() {
   }
 
   return (
-    <div className="w-full h-screen flex p-6 items-center gap-4">
-      <img src="/greenSplash.jpg" alt="img" className="size-20 absolute left-0 bottom-9" />
+    <div className="w-full h-screen flex p-6 items-center gap-4 ">
+      {/* <img src="/greenSplash.jpg" alt="img" className="size-20 absolute left-0 bottom-9" /> */}
       <form
         onSubmit={handleLogin}
         className="w-full md:w-1/2 h-full flex flex-col items-center gap-4 p-7"
@@ -84,7 +84,7 @@ function App() {
         <Button
           type="submit"
           disabled={loginMutation.isPending}
-          className="w-1/2 mt-5 text-white font-bold text-lg p-4 bg-green-400 hover:bg-green-500"
+          className="w-1/2 mt-5 text-white font-bold text-lg p-4 bg-green-600 hover:bg-green-700"
         >
           {loginMutation.isPending ? 'Logging in...' : 'Login'}
         </Button>

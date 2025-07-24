@@ -18,7 +18,7 @@ app.use('*', cors({ origin: 'http://localhost:3000', credentials: true }))
 
 app.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET! , cookie:'authToken'})).post('/api/signup', signupValidator, async (c) => {
   const {email,password} = await c.req.valid('json');
-  const data = await c.req.json();
+  // const data = await c.req.json();
 
   try {
       const saltRounds = 10
@@ -28,8 +28,8 @@ app.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET! 
       data: {
         email: email,
         password_Hash: hashedPassword,
-        favorite_Color: data.favorite_Color,
-        favorite_Animal: data.favorite_Animal
+        favorite_Color: 'red',
+        favorite_Animal: 'cat'
       }
     });
 
