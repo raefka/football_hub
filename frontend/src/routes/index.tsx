@@ -1,100 +1,51 @@
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
-import { useMutation } from '@tanstack/react-query'
-import { useState } from 'react'
-import axios from 'axios'
-import { UserStore } from '../../stores/UserStore'
+import { createFileRoute } from '@tanstack/react-router'
+import { BookOpenText, CirclePlus } from 'lucide-react'
+
 
 export const Route = createFileRoute('/')({
   component: App,
 })
 
 function App() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const router = useRouter();
-  const {setCurrentUser} = UserStore();
-
-  const loginMutation = useMutation({
-    mutationFn: async () => {
-      const res = await axios.post(
-        'http://localhost:4000/api/login',
-        { email, password },
-        { withCredentials: true } 
-      )
-      return res.data
-    },
-    onSuccess: (data) => {
-      setCurrentUser(data.user);
-      router.navigate({ to: '/about' }) 
-      console.log('Login successful', data)
-      
-    },
-    onError: (error: any) => {
-      const err = error?.response?.data?.errors?.[0] || 'Login failed'
-      setError(err)
-    },
-  })
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    loginMutation.mutate()
-  }
+  
 
   return (
-    <div className="w-full h-screen flex p-6 items-center gap-4 ">
-      {/* <img src="/greenSplash.jpg" alt="img" className="size-20 absolute left-0 bottom-9" /> */}
-      <form
-        onSubmit={handleLogin}
-        className="w-full md:w-1/2 h-full flex flex-col items-center gap-4 p-7"
-      >
-        <h1 className="text-3xl md:text-7xl font-bold font-Smooch">Welcome</h1>
-        <p className="font-Smooch text-lg font-normal mb-5">We are glad to see you back with us</p>
+    <div className='w-full min-h-screen flex flex-col md:flex-row p-6 items-center gap-4'>
+      <div className=' w-full md:w-1/2 flex flex-col items-center gap-7'>
+        <h1 className='text-3xl md:text-7xl font-extrabold font-Smooch'>Your ultimate <span className='text-green-500'>Football</span> community hub</h1>
+        <p className='text-xl text-slate-400 font-Smooch'>Get live match results, connect with fellow fans, share your thoughts, and stay updated with the latest football news and discussions.</p>
+        <div className='flex flex-col md:flex-row gap-4 justify-start w-full'>
+            <Button className='bg-green-500 flex gap-3 hover:bg-green-600 text-white font-Smooch p-5'>
+              <CirclePlus className='stroke-white size-4'/>
+              <span className='text-white text-xl font-Smooch'>Join community</span>
+              </Button>
 
-        {error && <p className="text-red-500">{error}</p>}
-
-        <div className="group relative min-w-[300px]">
-          <label className="origin-start absolute top-1/2 block -translate-y-1/2 cursor-text px-1 text-sm text-muted-foreground/70 transition-all group-focus-within:top-0 group-focus-within:text-xs group-focus-within:font-medium group-focus-within:text-foreground">
-            <span className="inline-flex bg-background px-2">Email</span>
-          </label>
-          <Input
-            type="email"
-            placeholder=""
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+              <Button className='bg-slate-500 flex gap-3 hover:bg-slate-600 text-white font-Smooch p-5'>
+              <BookOpenText className='stroke-white size-4'/>
+              <span className='text-white text-xl font-Smooch'>Learn more</span>
+              </Button>
         </div>
 
-        <div className="group relative min-w-[300px]">
-          <label className="origin-start absolute top-1/2 block -translate-y-1/2 cursor-text px-1 text-sm text-muted-foreground/70 transition-all group-focus-within:top-0 group-focus-within:text-xs group-focus-within:font-medium group-focus-within:text-foreground">
-            <span className="inline-flex bg-background px-2">Password</span>
-          </label>
-          <Input
-            type="password"
-            placeholder=""
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+        <div className='flex flex-wrap justify-center  gap-9 w-full md:justify-start'>
+            <div className='flex flex-col items-center'>
+                <span className='text-2xl font-bold '>+50</span>
+                <span className='text-lg font-normal text-slate-400'>Active users</span>
+            </div>
+
+            <div className='flex flex-col items-center'>
+                <span className='text-2xl font-bold '>+100</span>
+                <span className='text-lg font-normal text-slate-400'>Posts Shared</span>
+            </div>
+
+            <div className='flex flex-col items-center'>
+                <span className='text-2xl font-bold '>24/7</span>
+                <span className='text-lg font-normal text-slate-400 '>Live Updates</span>
+            </div>
         </div>
 
-        <Button
-          type="submit"
-          disabled={loginMutation.isPending}
-          className="w-1/2 mt-5 text-white font-bold text-lg p-4 bg-green-600 hover:bg-green-700"
-        >
-          {loginMutation.isPending ? 'Logging in...' : 'Login'}
-        </Button>
-      </form>
-
-      <img
-        src="/loginimage.jpg"
-        alt="Login Visual"
-        className="w-1/2 h-full hidden md:block object-cover rounded-2xl hover:skew-y-2"
-      />
+      </div>
+      <img src='/homeImage.jpg' alt='img' className='items-center lg:items-baseline w-1/2 h-[500px]  ' />
     </div>
   )
 }
