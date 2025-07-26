@@ -88,6 +88,15 @@ function App() {
         >
           {loginMutation.isPending ? 'Logging in...' : 'Login'}
         </Button>
+        <p className="text-sm text-muted-foreground">
+          Don't have an account?{' '}
+        </p>
+          <a
+            href="/signup"
+            className="text-green-600 hover:underline"
+          >
+            Sign up
+          </a>
       </form>
 
       <img

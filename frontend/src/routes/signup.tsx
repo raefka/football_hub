@@ -88,6 +88,16 @@ function RouteComponent() {
         >
           {SignUpMutation.isPending ? 'Signing up...' : 'Sign up'}
         </Button>
+
+        <p className="text-sm text-muted-foreground">
+          Already have an account?{' '}
+        </p>
+          <a
+            href="/login"
+            className="text-green-600 hover:underline"
+          >
+            Login
+          </a>
       </form>
 
     </div>
