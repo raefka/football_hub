@@ -2,9 +2,10 @@ import { Button } from '@/components/ui/button'
 import { CardCarousel } from '@/components/ui/card-carousel'
 import { createFileRoute } from '@tanstack/react-router'
 import { images } from '../../constants/data'
-import { BookOpenText, CirclePlus } from 'lucide-react'
+import { BookOpenText, CirclePlus, Github, Twitter } from 'lucide-react'
 import { TextScroll } from '@/components/ui/text-scroll'
 import Navbar from '@/components/shared/Navbar'
+import { Footer } from '@/components/ui/footer'
 
 
 export const Route = createFileRoute('/')({
@@ -66,6 +67,65 @@ function App() {
         autoplayDelay={2000}
         showPagination={true}
         showNavigation={true}
+      />
+    </div>
+
+
+    <div className='w-full px-10 flex gap-8 my-4 items-center'>
+      <img src='/carouselImage2.jpg' alt='img' className='w-1/2 h-[500px] object-cover rounded-3xl hidden md:block' />
+      <div className='w-full flex flex-col gap-8 '>
+          <div className='flex gap-2 items-center '>
+              <span className='text-3xl font-bold font-Smooch'>About</span>
+              <span className='text-3xl font-semibold text-green-500'>Us</span>
+          </div>
+          <p className='text-xl text-slate-400 font-Smooch text-justify'>Get live football match results as they happen.
+              Stay informed with real-time score updates.
+              Connect with fans from around the world.
+              Chat, comment, and share your match reactions.
+              Follow your favorite teams and players closely.
+              Receive breaking football news and analysis.
+              Explore in-depth match previews and reviews.
+              Join lively discussions and trending fan debates.
+              Share memes, highlights, and fan opinions.
+              Be part of a passionate global football community.</p>
+
+              <Button className='bg-green-500 flex gap-3 hover:bg-green-600 text-white font-Smooch p-5 w-fit'>
+              <CirclePlus className='stroke-white size-4'/>
+              <span className='text-white text-xl font-Smooch'>Join community</span>
+              </Button>
+      </div>
+
+    </div>
+
+    <div className="w-full">
+      <Footer
+        brandName="Footblall hub"
+        socialLinks={[
+          {
+            icon: <Twitter className="h-5 w-5" />,
+            href: "https://twitter.com",
+            label: "Twitter",
+          },
+          {
+            icon: <Github className="h-5 w-5" />,
+            href: "https://github.com",
+            label: "GitHub",
+          },
+        ]}
+        mainLinks={[
+          { href: "/products", label: "Products" },
+          { href: "/about", label: "About" },
+          { href: "/blog", label: "Blog" },
+          { href: "/contact", label: "Contact" },
+        ]}
+        legalLinks={[
+          { href: "/privacy", label: "Privacy" },
+          { href: "/terms", label: "Terms" },
+        ]}
+        copyright={{
+          text: "© 2025 Football hub",
+          license: "All rights reserved",
+        }}
       />
     </div>
     </>

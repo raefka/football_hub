@@ -30,12 +30,12 @@ export const wrap = (min: number, max: number, v: number) => {
 
 export const TextScroll: React.FC<TextScrollProps> = ({
   text,
-  default_velocity = 5,
+  default_velocity = 1,
   className,
 }) => {
   const ParallaxText: React.FC<ParallaxProps> = ({
     children,
-    baseVelocity = 100,
+    baseVelocity = 1,
     className,
   }) => {
     const baseX = useMotionValue(0)
