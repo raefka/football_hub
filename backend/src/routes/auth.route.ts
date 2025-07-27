@@ -25,7 +25,9 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
         password_Hash: hashedPassword,
         first_Name: '',
         last_Name: '',
-        image:''
+        image:'',
+        role:'user',
+        friend_List: []
       }
     });
 
@@ -67,7 +69,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
 
     return c.json({
       message:'login successful',
-      user: {id:user.id , email : user.email}
+      user: {id:user.id , email : user.email , role: user.role, firstName: user.first_Name, lastName: user.last_Name, image: user.image}
     })
 
   } catch (error) {

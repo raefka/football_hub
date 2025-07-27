@@ -21,5 +21,7 @@ model User{
   first_Name String
   last_Name String
   image String
+  role String
+  friend_List Int[]
   created_At DateTime @default(now()) 
 }

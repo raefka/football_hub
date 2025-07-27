@@ -3,8 +3,8 @@ import {z} from 'zod';
 
 export const UserSchema = z.object({
     email: z.string().email(),
-    firstName: z.string().min(1, { message: "First name is required" }),
-    lastName: z.string().min(1, { message: "Last name is required" }),
+    first_Name: z.string().min(1, { message: "First name is required" }),
+    last_Name: z.string().min(1, { message: "Last name is required" }),
     password : z.string().min(10,{message:"Password must be at least 10 characters"})
 })
 

@@ -28,7 +28,12 @@ function App() {
     },
     onSuccess: (data) => {
       setCurrentUser(data.user);
-      router.navigate({ to: '/about' }) 
+      if(data.user.role === 'admin'){
+        router.navigate({ to: '/admin' }) 
+      }else{
+          router.navigate({ to: '/about' }) 
+      }
+
       console.log('Login successful', data)
       
     },

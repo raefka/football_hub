@@ -11,7 +11,7 @@ const prisma = new PrismaClient();
 
 user.put('/api/user/:id',UserValidator ,async(c) =>{
     const userId = c.req.param('id');
-    const {email,firstName,lastName,password} = await c.req.valid('json');
+    const {email,first_Name,last_Name,password} = await c.req.valid('json');
     const data = await c.req.json();
 
 
@@ -24,10 +24,11 @@ user.put('/api/user/:id',UserValidator ,async(c) =>{
             where: {id:parseInt(userId)},
             data: {
                 email,
-                first_Name :firstName,
-                last_Name :lastName,
+                first_Name :first_Name,
+                last_Name :last_Name,
                 password_Hash :hashedPassword,
-                image: data.image
+                image: data.image,
+                role:data.role
             }
         });
 
@@ -38,7 +39,8 @@ user.put('/api/user/:id',UserValidator ,async(c) =>{
                 email:updateUser.email,
                 firstName:updateUser.first_Name,
                 lastName:updateUser.last_Name,
-                Image:updateUser.image
+                Image:updateUser.image,
+                Role:updateUser.role
             }
         })
     } catch (error) {
@@ -46,6 +48,77 @@ user.put('/api/user/:id',UserValidator ,async(c) =>{
     }
 
 
+})
+
+user.post('/api/adduser', UserValidator, async (c) => {
+    const {email,last_Name,first_Name,password} = await c.req.valid('json');
+    const data = await c.req.json();
+    try {
+
+        const saltRounds = 10
+        const hashedPassword = await bcrypt.hash(password, saltRounds)
+
+        const createUser = await prisma.user.create({
+            data:{
+                email,
+                first_Name,
+                last_Name,
+                password_Hash: hashedPassword,
+                image: data.image,
+                role:data.role,
+                friend_List:[]
+            }
+        })
+
+         return c.json({
+            message: 'User created successsfully',
+            user:{
+                id:createUser.id,
+                email:createUser.email,
+                firstName:createUser.first_Name,
+                lastName:createUser.last_Name,
+                Image:createUser.image,
+                Role:createUser.role
+            }
+        })
+    } catch (error) {
+        return c.text('Error creating user: ' + error, 500)
+    }
+})
+
+user.delete('/api/deleteuser/:id',async (c) =>{
+    const userId = c.req.param('id');
+
+    try {
+        await prisma.user.delete({
+            where:{id:parseInt(userId)}
+        })
+
+        return c.json({
+            message: 'User deleted successfully',
+        })
+    } catch (error) {
+        
+    }
+})
+
+user.get('/api/getusers',async (c) =>{
+    const firstName = c.req.query('firstName');
+
+    try {
+        const users = await prisma.user.findMany({
+            where: {
+                first_Name: {
+                    contains: firstName,
+                    mode: 'insensitive'
+                }
+            }
+        });
+
+        return c.json(users);
+    } catch (error) {
+        return c.text('Error fetching users: ' + error, 500);
+    }
 })
 
 
