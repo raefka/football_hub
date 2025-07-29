@@ -1,0 +1,105 @@
+import { Hono } from "hono";
+import { PrismaClient } from "../../generated/prisma/index.js";
+
+
+const post = new Hono();
+const prisma = new PrismaClient();
+
+post.post('/addpost',async (c) =>{
+    const {content,image,authorId} = await c.req.json();
+
+    try {
+        await prisma.post.create({
+            data:{
+                content,
+                image,
+                authorId
+            }
+        });
+
+        return c.json({message: "Post created successfully"}, 201);
+    } catch (error) {
+        return c.json({message: "Error creating post"}, 500);
+    }
+});
+
+post.put('/updatePost/:id',async(c) =>{
+    const id = c.req.param('id');
+    const {content,image} = await c.req.json();
+
+    try {
+        const updatePost = await prisma.post.update({
+            where:{id:parseInt(id)},
+            data:{
+                content,
+                image
+            }
+        });
+
+        return c.json({message: "Post updated successfully", post: updatePost}, 200);
+    } catch (error) {
+        return c.json({message: "Error updating post"}, 500);
+    }
+});
+
+post.delete('/deletePost/:id',async(c) =>{
+    const id = c.req.param('id');
+
+    try {
+        await prisma.post.delete({
+            where:{id:parseInt(id)}
+        });
+        return c.json({message: "Post deleted successfully"}, 200);
+    } catch (error) {
+        return c.json({message: "Error deleting post"}, 500);
+    }
+});
+
+post.get('/pendingPosts',async (c) =>{
+    try {
+        const pendingPosts = await prisma.post.findMany({
+            where: {
+                status:'pending'
+            }
+        });
+
+        return c.json(pendingPosts,200);
+    } catch (error) {
+        return c.json({message: "Error fetching pending posts"}, 500);
+    }
+});
+
+post.get('/acceptedPosts' ,async (c) =>{
+    try {
+        const acceptedPosts = await prisma.post.findMany({
+            where: {
+                status:'accepted'
+            },
+            include:{
+                author:true
+            }
+        });
+
+        return c.json(acceptedPosts,200);
+    } catch (error) {
+        return c.json({message: "Error fetching accepted posts"}, 500);
+    }
+});
+
+post.get('/ownPosts/:id' , async(c) =>{
+    const id = c.req.param('id');
+
+    try {
+        const ownedPosts = await prisma.post.findMany({
+            where:{
+                authorId:parseInt(id)
+            }
+        });
+
+        return c.json(ownedPosts,200);
+    } catch (error) {
+        return c.json({message: "Error fetching own posts"}, 500);
+    }
+})
+
+export default post;

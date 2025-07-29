@@ -14,6 +14,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Status {
+  pending
+  accepted
+  refused
+}
+
 model User{
   id Int @id @default(autoincrement())
   email String @unique
@@ -23,5 +29,16 @@ model User{
   image String
   role String
   friend_List Int[]
-  created_At DateTime @default(now()) 
+  created_At DateTime @default(now())
+  posts Post[] 
+}
+
+model Post{
+  id Int @id @default(autoincrement())
+  content String
+  image String
+  created_At DateTime @default(now())
+  status     Status   @default(pending)
+  author User @relation(fields: [authorId], references: [id])
+  authorId Int
 }
