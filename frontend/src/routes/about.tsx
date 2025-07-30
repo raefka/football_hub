@@ -3,6 +3,8 @@ import { UserStore } from "../../stores/UserStore";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import type { Welcome } from "types/match.type";
+import Navbar from "../components/shared/Navbar";
+import Sidebar from "../components/shared/Sidebar";
 
 export const Route = createFileRoute('/about')({
   component: About,
@@ -32,8 +34,20 @@ function About() {
   }
 
   return (
-    <>
-      <p>hello {currentUser.email}</p>
+    <div className="bg-slate-50 flex flex-col gap-5">
+      <Navbar/>
+      <div className="flex gap-5 w-full"> 
+        <Sidebar />
+        <div className="flex-1">
+          {/* Main content goes here */}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+{/* <p>hello {currentUser.email}</p>
       <div className="flex flex-col items-center">
         {matches.map((match: Welcome, index: number) => (
           <div key={index} className="p-4 m-2 border rounded shadow w-full max-w-md">
@@ -47,7 +61,4 @@ function About() {
             })}</span>
           </div>
         ))}
-      </div>
-    </>
-  );
-}
+      </div> */}
