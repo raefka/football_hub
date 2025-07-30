@@ -4,6 +4,7 @@ import { cors } from 'hono/cors'
 import auth from './routes/auth.route.js'
 import user from './routes/user.route.js'
 import post from './routes/post.route.js'
+import matches from './routes/matches.route.js'
 
 
 
@@ -13,7 +14,8 @@ app.use('*', cors({ origin: 'http://localhost:3000', credentials: true }))
 
 app.route('/',auth);
 app.route('/users',user);
-app.route('users',post);
+app.route('/posts',post);
+app.route('/matches',matches);
 
 
 
