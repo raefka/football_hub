@@ -4,6 +4,10 @@ import { persist } from 'zustand/middleware';
 type User = {
     id:number;
     email:string;
+    firstName:string;
+    lastName:string;
+    role:string;
+    image:string
 }
 type UserStoreState = {
     currentUser: User;
@@ -13,8 +17,9 @@ type UserStoreState = {
 export const UserStore = create<UserStoreState>()(
     persist(
         (set) =>({
-            currentUser:  { id: 0, email: '' },
+            currentUser:  { id: 0, email: '', firstName: '', lastName: '', role: '', image: '' },
             setCurrentUser:(user: User) => set({ currentUser: user }),
+            removeCurrentUser: () => set({ currentUser: { id: 0, email: '', firstName: '', lastName: '', role: '', image: '' } })
         }),
     {
       name: 'current-user-store',

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { UserStore } from "../../stores/UserStore";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -6,8 +6,21 @@ import type { Welcome } from "types/match.type";
 import Navbar from "../components/shared/Navbar";
 import Sidebar from "../components/shared/Sidebar";
 import { Clock12, MapPin, MoveRight } from "lucide-react";
+import { getAuthToken } from "@/lib/utils";
 
 export const Route = createFileRoute('/matches')({
+  beforeLoad: ({ location }) => {
+    const token = getAuthToken();
+
+    if (!token) {
+      throw redirect({
+        to: '/login',
+        search: {
+          from: location.pathname, 
+        },
+      });
+    }
+  },
   component: Matches,
 });
 

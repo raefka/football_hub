@@ -17,6 +17,11 @@ function App() {
   const router = useRouter();
   const {setCurrentUser} = UserStore();
 
+const onLoginSuccess = () => {
+  const redirectTo = router.state.location.search.from || '/dashboard'; 
+  router.navigate({ to: redirectTo });
+};
+
   const loginMutation = useMutation({
     mutationFn: async () => {
       const res = await axios.post(
@@ -31,14 +36,14 @@ function App() {
       if(data.user.role === 'admin'){
         router.navigate({ to: '/admin' }) 
       }else{
-          router.navigate({ to: '/about' }) 
+          router.navigate({ to: '/matches' }) 
       }
 
       console.log('Login successful', data)
       
     },
-    onError: (error: any) => {
-      const err = error?.response?.data?.errors?.[0] || 'Login failed'
+    onError: (error:string) => {
+      const err = error || 'Login failed'
       setError(err)
     },
   })
