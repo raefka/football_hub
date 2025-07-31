@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { useRouter } from "@tanstack/react-router";
-import { ArrowLeft, Volleyball } from "lucide-react";
+import { ArrowLeft, UserPen, Volleyball } from "lucide-react";
 import { useState } from "react";
 
 const Sidebar = () => {
@@ -13,8 +13,8 @@ const Sidebar = () => {
   return (
     <div
       className={cn(
-        "bg-white shadow-xl rounded-r-3xl  h-screen relative transition-all duration-700 ease-in-out",
-        expanding ? "w-1/4 p-8" : "w-20 p-5 "
+        "bg-white shadow-xl rounded-r-3xl  h-screen relative transition-all duration-3000 ease-out",
+        expanding ? "w-fit p-8" : "w-20 p-5 "
       )}
     >
 
@@ -28,23 +28,23 @@ const Sidebar = () => {
 
       
       <a
-        href="/about"
+        href="/matches"
         className={cn(
           "flex gap-3 items-center mt-8 p-2 rounded-lg transition-colors",
-          isActive("/about") && " border-l-4 border-green-500"
+          isActive("/matches") && " border-l-4 border-green-500"
         )}
       >
         <Volleyball
           className={cn(
             "shrink-0 size-6",
-            isActive("/about") && "stroke-green-500"
+            isActive("/matches") && "stroke-green-500"
           )}
         />
         <span
           className={cn(
             "text-2xl font-bold font-Smooch transition-opacity",
             expanding ? "opacity-100" : "opacity-0",
-            isActive("/about") && "text-green-500"
+            isActive("/matches") && "text-green-500"
           )}
         >
           Matches
@@ -59,7 +59,7 @@ const Sidebar = () => {
           isActive("/profile") && " border-l-4 border-green-500"
         )}
       >
-        <Volleyball
+        <UserPen 
           className={cn(
             "shrink-0 size-6",
             isActive("/profile") && "stroke-green-500"
