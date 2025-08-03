@@ -4,7 +4,7 @@ import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import axios from 'axios'
-import { UserStore } from '../../stores/UserStore'
+import { UserStore, type User } from '../../stores/UserStore'
 
 export const Route = createFileRoute('/login')({
   component: App,
@@ -17,9 +17,19 @@ function App() {
   const router = useRouter();
   const {setCurrentUser} = UserStore();
 
-const onLoginSuccess = () => {
-  const redirectTo = router.state.location.search.from || '/dashboard'; 
-  router.navigate({ to: redirectTo });
+const onLoginSuccess = (data :User) => {
+  const search = router.state.location.search;
+  const params = new URLSearchParams(search);
+  const redirectTo = params.get('redirect') || '/matches';
+  router.history.push(redirectTo);
+
+  // const params = new URLSearchParams(search);
+  // const redirectTo = params.get('from') || '/matches';
+  // if(data.role === 'admin'){
+  //   router.navigate({ to: '/admin' });
+  // }else{
+  //    router.navigate({ to: redirectTo });
+  // }
 };
 
   const loginMutation = useMutation({
@@ -33,11 +43,12 @@ const onLoginSuccess = () => {
     },
     onSuccess: (data) => {
       setCurrentUser(data.user);
-      if(data.user.role === 'admin'){
-        router.navigate({ to: '/admin' }) 
-      }else{
-          router.navigate({ to: '/matches' }) 
-      }
+      onLoginSuccess(data.user);
+      // if(data.user.role === 'admin'){
+      //   router.navigate({ to: '/admin' }) 
+      // }else{
+      //     router.navigate({ to: '/matches' }) 
+      // }
 
       console.log('Login successful', data)
       

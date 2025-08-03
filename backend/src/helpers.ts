@@ -16,10 +16,34 @@ export const generateToken = async (userId :string) =>{
     return token;
 }
 
+export const generateRefreshToken = async (userId :string) =>{
+    const refresh = process.env.REFRESH_SECRET;
+    const now = Math.floor(Date.now() / 1000);
+
+    const payload = {
+        sub: userId,
+        iat:now,
+        exp:now + 1 * 60 * 60 
+    }
+
+    c
+    const refreshToken = await sign(payload,refresh!);
+
+    return refreshToken ;
+}
+
 export const cookieOpts = {
     httpOnly:true,
     secure:false,
     sameSite:'lax',
     path:'/',
     maxAge : 3600
+} as CookieOptions;
+
+export const refreshTokenCookieOpts = {
+  httpOnly: true,
+  secure: false,
+  sameSite: 'lax',
+  path: '/',
+  maxAge: 60 * 60 * 24 * 7 
 } as CookieOptions;

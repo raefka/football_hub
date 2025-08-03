@@ -32,7 +32,7 @@ function Matches() {
     queryFn: async () => {
       const response = await axios.get("http://localhost:4000/matches", {
         params: {
-          date: '2025-07-30'
+          date: '2025-08-01'
         }
       });
       return response.data;
@@ -56,7 +56,7 @@ function Matches() {
           <h1 className="font-bold font-Smooch text-3xl">Latest matches</h1>
           <div className="flex flex-col gap-5 ">
              {matches.map((match: Welcome, index: number) => (
-                    <div className="items-center bg-white p-4 rounded-2xl shadow-sm shadow-slate-100 flex gap-3" key={index}>
+                    <div className="items-center bg-white p-6 rounded-2xl shadow-sm shadow-slate-100 flex gap-3 justify-between" key={index}>
                     <img src={match.league.logo} alt="logo" className="size-8 object-cover" />  
                     <h2 className="text-lg font-bold">{match.league.name}</h2>
                     <div className="flex items-center gap-2 ">
@@ -67,23 +67,23 @@ function Matches() {
                        <span>{match.teams.away.name}</span>
                     </div>
 
-                    <div className="flex items-center">
-                        <Clock12 className="size-4 stroke-slate-100" />
-                        <span className="text-sm text-gray-600">{new Date(match.fixture.date).toLocaleTimeString([], {
+                    <div className="flex items-center justify-center gap-2">
+                        <Clock12 className="size-4 stroke-gray-500" />
+                        <span className="text-sm text-gray-500">{new Date(match.fixture.date).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',
                           hour12: true, 
                         })}</span>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <MapPin className="size-4 stroke-slate-100" />
-                        <span className="text-xl font-semibold">{match.league.country}</span>
+                    <div className="flex items-center justify-center gap-2">
+                        <MapPin className="size-4 stroke-gray-500" />
+                        <span className="text-xl font-semibold text-gray-500">{match.league.country}</span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <span className="text-xl font-Smooch font-normal text-slate-100">View details</span>
-                        <MoveRight className="size-4 stroke-green-500"/>
+                        <span className="text-xl font-Smooch font-normal text-gray-500">View details</span>
+                        <MoveRight className="size-6 stroke-green-500"/>
                     </div>
                     </div>
              ))}

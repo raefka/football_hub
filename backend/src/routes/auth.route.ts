@@ -2,10 +2,10 @@ import { Hono } from "hono";
 import bcrypt from 'bcrypt'
 import { PrismaClient } from '../../generated/prisma/index.js'
 import { signupValidator } from '../schemas/signup-schema.js'
-import { cookieOpts, generateToken } from '../helpers.js'
-import { deleteCookie, setCookie } from 'hono/cookie'
+import { cookieOpts, generateRefreshToken, generateToken, refreshTokenCookieOpts } from '../helpers.js'
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { csrf } from 'hono/csrf'
-import { jwt } from 'hono/jwt'
+import { jwt, verify } from 'hono/jwt'
 
 const auth = new Hono();
 
@@ -34,8 +34,10 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
     const userId = user.id.toString();
 
     const token = await generateToken(userId);
+    const refreshToken = await generateRefreshToken(userId);
 
     setCookie(c,'authToken',token,cookieOpts);
+    setCookie(c,'refreshToken',refreshToken,refreshTokenCookieOpts);
 
     return c.json({
       message:'user created successfully',
@@ -64,15 +66,17 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
     const userId = user.id.toString();
 
     const token = await generateToken(userId);
+    const refreshToken = await generateRefreshToken(userId);
 
     setCookie(c,'authToken',token,cookieOpts);
+    setCookie(c,'refreshToken',refreshToken,refreshTokenCookieOpts);
 
     return c.json({
       message:'login successful',
       user: {id:user.id , email : user.email , role: user.role, firstName: user.first_Name, lastName: user.last_Name, image: user.image}
     })
 
-  } catch (error) {
+  } catch (error ) {
     return c.text('Error login: ' + error, 500)
   }
 }).post('/api/logout', (c) =>{
@@ -84,7 +88,30 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
   })
 
   return c.json({message:'Logout succesful'});
-})
+}).post('/api/refresh', async (c) => {
+  const refreshToken = getCookie(c, 'refreshToken');
+
+  if (!refreshToken) {
+    return c.json({ error: 'Missing refresh token' }, 401);
+  }
+
+  try {
+    const payload = await verify(refreshToken, process.env.REFRESH_SECRET!);
+
+    if (payload.type !== 'refresh') {
+      return c.json({ error: 'Invalid token type' }, 403);
+    }
+
+    const userId = typeof payload.sub === 'string' ? payload.sub : String(payload.sub);
+    const newAccessToken = await generateToken(userId);
+
+    setCookie(c, 'authToken', newAccessToken, cookieOpts);
+
+    return c.json({ message: 'Token refreshed' });
+  } catch (err) {
+    return c.json({ error: 'Invalid or expired refresh token' }, 401);
+  }
+});
 
 
 export default auth;
