@@ -1,68 +1,51 @@
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
-import { useMutation } from '@tanstack/react-query'
-import { useState } from 'react'
-import axios from 'axios'
-import { UserStore, type User } from '../../stores/UserStore'
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import axios from "axios";
+import { UserStore, type User } from "../../stores/UserStore";
 
-export const Route = createFileRoute('/login')({
+export const Route = createFileRoute("/login")({
   component: App,
-})
+});
 
 function App() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
-  const {setCurrentUser} = UserStore();
-
-const onLoginSuccess = (data :User) => {
-  const search = router.state.location.search;
-  const params = new URLSearchParams(search);
-  const redirectTo = params.get('redirect') || '/matches';
-  router.history.push(redirectTo);
-
-  // const params = new URLSearchParams(search);
-  // const redirectTo = params.get('from') || '/matches';
-  // if(data.role === 'admin'){
-  //   router.navigate({ to: '/admin' });
-  // }else{
-  //    router.navigate({ to: redirectTo });
-  // }
-};
+  const { setCurrentUser } = UserStore();
 
   const loginMutation = useMutation({
     mutationFn: async () => {
       const res = await axios.post(
-        'http://localhost:4000/api/login',
+        "http://localhost:4000/api/login",
         { email, password },
-        { withCredentials: true } 
-      )
-      return res.data
+        { withCredentials: true }
+      );
+      return res.data;
     },
     onSuccess: (data) => {
       setCurrentUser(data.user);
-      onLoginSuccess(data.user);
-      // if(data.user.role === 'admin'){
-      //   router.navigate({ to: '/admin' }) 
-      // }else{
-      //     router.navigate({ to: '/matches' }) 
-      // }
+      if (data.user.role === "admin") {
+        router.navigate({ to: "/admin" });
+      } else {
+        router.navigate({ to: "/matches" });
+      }
 
-      console.log('Login successful', data)
-      
+      console.log("Login successful", data);
     },
-    onError: (error:string) => {
-      const err = error || 'Login failed'
-      setError(err)
+    onError: (error: string) => {
+      const err = error || "Login failed";
+      setError(err);
     },
-  })
+  });
 
   const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    loginMutation.mutate()
-  }
+    e.preventDefault();
+    loginMutation.mutate();
+  };
 
   return (
     <div className="w-full h-screen flex p-6 items-center gap-4 ">
@@ -72,7 +55,9 @@ const onLoginSuccess = (data :User) => {
         className="w-full md:w-1/2 h-full flex flex-col items-center gap-4 p-7"
       >
         <h1 className="text-3xl md:text-7xl font-bold font-Smooch">Welcome</h1>
-        <p className="font-Smooch text-lg font-normal mb-5">We are glad to see you back with us</p>
+        <p className="font-Smooch text-lg font-normal mb-5">
+          We are glad to see you back with us
+        </p>
 
         {error && <p className="text-red-500">{error}</p>}
 
@@ -107,17 +92,12 @@ const onLoginSuccess = (data :User) => {
           disabled={loginMutation.isPending}
           className="w-1/2 mt-5 text-white font-bold text-lg p-4 bg-green-600 hover:bg-green-700"
         >
-          {loginMutation.isPending ? 'Logging in...' : 'Login'}
+          {loginMutation.isPending ? "Logging in..." : "Login"}
         </Button>
-        <p className="text-sm text-muted-foreground">
-          Don't have an account?{' '}
-        </p>
-          <a
-            href="/signup"
-            className="text-green-600 hover:underline"
-          >
-            Sign up
-          </a>
+        <p className="text-sm text-muted-foreground">Don't have an account? </p>
+        <a href="/signup" className="text-green-600 hover:underline">
+          Sign up
+        </a>
       </form>
 
       <img
@@ -126,5 +106,5 @@ const onLoginSuccess = (data :User) => {
         className="w-1/2 h-full hidden md:block object-cover rounded-2xl hover:skew-y-2"
       />
     </div>
-  )
+  );
 }

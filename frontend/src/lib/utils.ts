@@ -5,7 +5,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function getAuthToken(): string | null {
-  const match = document.cookie.match(/(?:^|;\s*)authToken=([^;]*)/);
-  return match ? decodeURIComponent(match[1]) : null;
+export const isAuthenticated = () =>{
+  const user = localStorage.getItem('current-user-store');
+
+  return  user ? true : false;
 }

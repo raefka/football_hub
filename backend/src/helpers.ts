@@ -26,7 +26,6 @@ export const generateRefreshToken = async (userId :string) =>{
         exp:now + 1 * 60 * 60 
     }
 
-    c
     const refreshToken = await sign(payload,refresh!);
 
     return refreshToken ;
