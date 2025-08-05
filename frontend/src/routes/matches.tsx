@@ -22,7 +22,7 @@ export const Route = createFileRoute("/matches")({
 
 function Matches() {
   const { currentUser } = UserStore();
-
+  const date = new Date().toISOString().split("T")[0]; 
   const {
     data: matches = [],
     isLoading,
@@ -32,7 +32,7 @@ function Matches() {
     queryFn: async () => {
       const response = await axios.get("http://localhost:4000/matches", {
         params: {
-          date: "2025-08-04",
+          date: date,
         },
       });
       return response.data;

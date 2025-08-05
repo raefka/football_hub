@@ -53,23 +53,23 @@ const Sidebar = () => {
 
       
       <a
-        href="/profile"
+        href="/editProfile"
         className={cn(
           "flex gap-3 items-center mt-4 p-2 rounded-lg transition-colors",
-          isActive("/profile") && " border-l-4 border-green-500"
+          isActive("/editProfile") && " border-l-4 border-green-500"
         )}
       >
         <UserPen 
           className={cn(
             "shrink-0 size-6",
-            isActive("/profile") && "stroke-green-500"
+            isActive("/editProfile") && "stroke-green-500"
           )}
         />
         <span
           className={cn(
             "text-2xl font-bold font-Smooch transition-opacity",
             expanding ? "opacity-100" : "opacity-0",
-            isActive("/profile") && "text-green-500"
+            isActive("/editProfile") && "text-green-500"
           )}
         >
           Profile
