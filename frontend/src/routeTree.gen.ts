@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as PostsRouteImport } from './routes/posts'
 import { Route as MatchesRouteImport } from './routes/matches'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as EditProfileRouteImport } from './routes/editProfile'
@@ -19,6 +20,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsRoute = PostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MatchesRoute = MatchesRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/editProfile': typeof EditProfileRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
+  '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/editProfile': typeof EditProfileRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
+  '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRoutesById {
@@ -70,13 +78,28 @@ export interface FileRoutesById {
   '/editProfile': typeof EditProfileRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
+  '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/editProfile' | '/login' | '/matches' | '/signup'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/editProfile'
+    | '/login'
+    | '/matches'
+    | '/posts'
+    | '/signup'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/editProfile' | '/login' | '/matches' | '/signup'
+  to:
+    | '/'
+    | '/admin'
+    | '/editProfile'
+    | '/login'
+    | '/matches'
+    | '/posts'
+    | '/signup'
   id:
     | '__root__'
     | '/'
@@ -84,6 +107,7 @@ export interface FileRouteTypes {
     | '/editProfile'
     | '/login'
     | '/matches'
+    | '/posts'
     | '/signup'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +117,7 @@ export interface RootRouteChildren {
   EditProfileRoute: typeof EditProfileRoute
   LoginRoute: typeof LoginRoute
   MatchesRoute: typeof MatchesRoute
+  PostsRoute: typeof PostsRoute
   SignupRoute: typeof SignupRoute
 }
 
@@ -103,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts': {
+      id: '/posts'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof PostsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/matches': {
@@ -149,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   EditProfileRoute: EditProfileRoute,
   LoginRoute: LoginRoute,
   MatchesRoute: MatchesRoute,
+  PostsRoute: PostsRoute,
   SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport

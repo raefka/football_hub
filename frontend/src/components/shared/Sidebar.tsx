@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { useRouter } from "@tanstack/react-router";
-import { ArrowLeft, UserPen, Volleyball } from "lucide-react";
+import { ArrowLeft, BookOpen, UserPen, Volleyball } from "lucide-react";
 import { useState } from "react";
 
 const Sidebar = () => {
@@ -73,6 +73,30 @@ const Sidebar = () => {
           )}
         >
           Profile
+        </span>
+      </a>
+
+      <a
+        href="/posts"
+        className={cn(
+          "flex gap-3 items-center mt-4 p-2 rounded-lg transition-colors",
+          isActive("/posts") && " border-l-4 border-green-500"
+        )}
+      >
+        <BookOpen 
+          className={cn(
+            "shrink-0 size-6",
+            isActive("/posts") && "stroke-green-500"
+          )}
+        />
+        <span
+          className={cn(
+            "text-2xl font-bold font-Smooch transition-opacity",
+            expanding ? "opacity-100" : "opacity-0",
+            isActive("/posts") && "text-green-500"
+          )}
+        >
+          Posts
         </span>
       </a>
     </div>

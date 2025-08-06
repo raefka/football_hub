@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
+import { ImageUp, Trash2 } from "lucide-react";
 
 const formSchema = z.object({
   username: z.string().min(2).max(50),
@@ -67,11 +68,13 @@ function RouteComponent() {
                       </FormItem>
                     )}
                   />
-                  <Button className="text-xl font-bold font-Smooch bg-green-500 text-white hover:text-white hover:bg-green-600 w-fit">
-                    Choose photo
+                  <Button className="text-xl font-bold font-Smooch bg-green-500 text-white hover:text-white hover:bg-green-600 w-fit flex items-center justify-center">
+                    <ImageUp className="size-9" />
+                    <span>Choose photo</span>
                   </Button>
-                  <Button className="text-xl font-bold font-Smooch bg-red-500 text-white hover:text-white hover:bg-red-600 w-fit">
-                    Delete account
+                  <Button className="text-xl font-bold font-Smooch bg-red-500 text-white hover:text-white hover:bg-red-600 w-fit flex items-center justify-center">
+                    <Trash2 className="size-9"/>
+                    <span>Delete account</span>
                   </Button>
                 </div>
                 <div className="flex flex-col gap-4 w-full">
@@ -80,7 +83,7 @@ function RouteComponent() {
                       control={form.control}
                       name="first Name"
                       render={({ field }) => (
-                        <FormItem className="w-1/3">
+                        <FormItem className="w-full lg:w-1/3 ">
                           <FormLabel>first Name</FormLabel>
                           <FormControl>
                             <Input placeholder="first Name" {...field} className="w-full" />
@@ -94,7 +97,7 @@ function RouteComponent() {
                       control={form.control}
                       name="last Name"
                       render={({ field }) => (
-                        <FormItem className="w-1/3">
+                        <FormItem className="w-full lg:w-1/3">
                           <FormLabel>last Name</FormLabel>
                           <FormControl>
                             <Input placeholder="last Name" {...field} className="w-full" />
@@ -112,7 +115,7 @@ function RouteComponent() {
                       control={form.control}
                       name="Email"
                       render={({ field }) => (
-                        <FormItem className="w-1/3">
+                        <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Email</FormLabel>
                           <FormControl>
                             <Input placeholder="Email" {...field} className="w-full" />
@@ -126,7 +129,7 @@ function RouteComponent() {
                       control={form.control}
                       name="Username"
                       render={({ field }) => (
-                        <FormItem className="w-1/3">
+                        <FormItem className="w-full  lg:w-1/3">
                           <FormLabel>Username</FormLabel>
                           <FormControl>
                             <Input placeholder="Username" {...field} className="w-full" />
@@ -143,7 +146,7 @@ function RouteComponent() {
                       control={form.control}
                       name="Password"
                       render={({ field }) => (
-                        <FormItem className="w-1/3">
+                        <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Password</FormLabel>
                           <FormControl>
                             <Input placeholder="Password" {...field} className="w-full" />
@@ -157,7 +160,7 @@ function RouteComponent() {
                       control={form.control}
                       name="Confirm Password"
                       render={({ field }) => (
-                        <FormItem className="w-1/3">
+                        <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Confirm Password"</FormLabel>
                           <FormControl>
                             <Input placeholder="Confirm Password" {...field} className="w-full" />
@@ -170,7 +173,7 @@ function RouteComponent() {
                   </div>
 
 
-                  <Button type="submit" className="w-fit">Submit</Button>
+                  <Button type="submit" className="w-fit bg-green-500 text-xl font-semibold text-white hover:bg-green-600">Save changes</Button>
                 </div>
               </div>
             </form>
