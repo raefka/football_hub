@@ -5,7 +5,11 @@ import auth from './routes/auth.route.js'
 import user from './routes/user.route.js'
 import post from './routes/post.route.js'
 import matches from './routes/matches.route.js'
+import aiChat from './routes/aiAgent.route.js'
+import dotenv from "dotenv";
 
+
+dotenv.config();
 
 
 const app = new Hono()
@@ -16,6 +20,7 @@ app.route('/',auth);
 app.route('/users',user);
 app.route('/posts',post);
 app.route('/matches',matches);
+app.route('/chat',aiChat);
 
 
 

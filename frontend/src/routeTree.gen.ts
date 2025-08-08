@@ -13,6 +13,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as PostsRouteImport } from './routes/posts'
 import { Route as MatchesRouteImport } from './routes/matches'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as FootballAiRouteImport } from './routes/footballAi'
 import { Route as EditProfileRouteImport } from './routes/editProfile'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
@@ -37,6 +38,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FootballAiRoute = FootballAiRouteImport.update({
+  id: '/footballAi',
+  path: '/footballAi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EditProfileRoute = EditProfileRouteImport.update({
   id: '/editProfile',
   path: '/editProfile',
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/editProfile': typeof EditProfileRoute
+  '/footballAi': typeof FootballAiRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
   '/posts': typeof PostsRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/editProfile': typeof EditProfileRoute
+  '/footballAi': typeof FootballAiRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
   '/posts': typeof PostsRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/editProfile': typeof EditProfileRoute
+  '/footballAi': typeof FootballAiRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
   '/posts': typeof PostsRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/editProfile'
+    | '/footballAi'
     | '/login'
     | '/matches'
     | '/posts'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/editProfile'
+    | '/footballAi'
     | '/login'
     | '/matches'
     | '/posts'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/editProfile'
+    | '/footballAi'
     | '/login'
     | '/matches'
     | '/posts'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   EditProfileRoute: typeof EditProfileRoute
+  FootballAiRoute: typeof FootballAiRoute
   LoginRoute: typeof LoginRoute
   MatchesRoute: typeof MatchesRoute
   PostsRoute: typeof PostsRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/footballAi': {
+      id: '/footballAi'
+      path: '/footballAi'
+      fullPath: '/footballAi'
+      preLoaderRoute: typeof FootballAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/editProfile': {
       id: '/editProfile'
       path: '/editProfile'
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   EditProfileRoute: EditProfileRoute,
+  FootballAiRoute: FootballAiRoute,
   LoginRoute: LoginRoute,
   MatchesRoute: MatchesRoute,
   PostsRoute: PostsRoute,
