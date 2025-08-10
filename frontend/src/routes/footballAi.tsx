@@ -15,27 +15,34 @@ function RouteComponent() {
 
   const mutation = useMutation({
     mutationFn: async (prompt: string) => {
-      const res = await axios.post('http://localhost:4000/chat/api/ask', {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        data: {
-          prompt,
-        },
-      })
+      const res = await axios.post(
+        'http://localhost:4000/chat/api/ask',
+        { prompt }, 
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
       return res.data
     },
     onSuccess: (data) => {
       let aiResponse = ''
-      // Hugging Face response format
       if (Array.isArray(data) && data[0]?.generated_text) {
         aiResponse = data[0].generated_text
+      } else if (data?.generated_text) {
+        aiResponse = data.generated_text
       } else {
         aiResponse = JSON.stringify(data)
       }
       setMessages((prev) => [...prev, { role: 'ai', text: aiResponse }])
     },
+    onError: (error) => {
+      console.error('Error:', error)
+      setMessages((prev) => [...prev, { role: 'ai', text: 'Sorry, there was an error processing your request.' }])
+    },
   })
+
 
   const handleSend = () => {
     if (!input.trim()) return

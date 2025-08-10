@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
@@ -6,10 +9,8 @@ import user from './routes/user.route.js'
 import post from './routes/post.route.js'
 import matches from './routes/matches.route.js'
 import aiChat from './routes/aiAgent.route.js'
-import dotenv from "dotenv";
 
 
-dotenv.config();
 
 
 const app = new Hono()
