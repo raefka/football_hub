@@ -65,7 +65,7 @@ function RouteComponent() {
                 key={i}
                 className={`p-3 rounded-lg max-w-[80%] ${
                   m.role === 'user'
-                    ? 'bg-blue-500 text-white self-end'
+                    ? 'bg-green-500 text-white self-end'
                     : 'bg-gray-200 text-black self-start'
                 }`}
               >
