@@ -1,5 +1,6 @@
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
+import  StatsTabs from "@/components/shared/StatsTabs";
 import { Progress } from "@/components/ui/progress";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChartBarDecreasing, TrendingUp, Trophy } from "lucide-react";
@@ -22,7 +23,7 @@ function RouteComponent() {
                 <span className="text-xl font- text-slate-400 font-Smooch text-center">Match predictions & analysis</span>
 
 
-                <div className="w-auto min-h-[120px] flex flex-col md:flex-row gap-3 md:gap-0 justify-between p-6 bg-white rounded-xl mr-4 items-center shadow-sm shadow-slate-400">
+                <div className="w-auto min-h-[120px] flex flex-col md:flex-row gap-3 md:gap-0 justify-between p-6 bg-white rounded-xl mr-4 items-center shadow-sm shadow-slate-400 my-2">
                     <div className="flex gap-2 items-center">
                         <img src="/loginimage.jpg" alt="image" className="size-8 object-cover" />
                         <div className="flex flex-col gap-1">
@@ -40,7 +41,7 @@ function RouteComponent() {
                     </div>
                 </div>
 
-                <div className="w-auto min-h-[180px] flex flex-col  gap-3 p-6 bg-slate-100 rounded-xl mr-4 shadow-sm shadow-slate-400">
+                <div className="w-auto min-h-[180px] flex flex-col  gap-3 p-6 bg-slate-100 rounded-xl mr-4 shadow-sm shadow-slate-400 my-2">
                     <div className="flex gap-2">
                         <Trophy className="stroke-green-500" />
                         <span className="text-green-500 text-md font-Smooch ">Prediction</span> 
@@ -66,7 +67,7 @@ function RouteComponent() {
                     </div>
                 </div>
 
-                <div className="w-auto h-auto flex flex-col gap-4  p-6 bg-white rounded-xl mr-4  shadow-sm shadow-slate-400 ">
+                <div className="w-auto h-auto flex flex-col gap-4  p-6 bg-white rounded-xl mr-4  shadow-sm shadow-slate-400 my-2">
                    <div className="flex gap-2 items-center">
                         <ChartBarDecreasing />
                         <span className="text-xl font-Smooch font-bold">Win Probalbilties</span> 
@@ -97,7 +98,7 @@ function RouteComponent() {
                     </div>
                 </div>
 
-                <div className="w-auto h-auto flex flex-col gap-4  p-6 bg-white rounded-xl mr-4  shadow-sm shadow-slate-400 ">
+                <div className="w-auto h-auto flex flex-col gap-4  p-6 bg-white rounded-xl mr-4  shadow-sm shadow-slate-400 my-2">
                    <div className="flex gap-2 items-center">
                         <TrendingUp />
                         <span className="text-xl font-Smooch font-bold">Team Comparison</span> 
@@ -129,6 +130,8 @@ function RouteComponent() {
                         </div>
                     </div>
                 </div>
+
+                <StatsTabs />
 
             </div>
           </div>
