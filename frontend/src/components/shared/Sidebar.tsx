@@ -115,7 +115,7 @@ const Sidebar = () => {
         />
         <span
           className={cn(
-            "text-2xl font-bold font-Smooch transition-opacity",
+            "text-2xl font-bold font-Smooch transition-opacity line-clamp-1",
             expanding ? "opacity-100" : "opacity-0",
             isActive("/footballAi") && "text-green-500"
           )}

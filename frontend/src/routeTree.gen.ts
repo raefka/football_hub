@@ -17,6 +17,7 @@ import { Route as FootballAiRouteImport } from './routes/footballAi'
 import { Route as EditProfileRouteImport } from './routes/editProfile'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PredictionIdRouteImport } from './routes/prediction.$id'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -58,6 +59,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PredictionIdRoute = PredictionIdRouteImport.update({
+  id: '/prediction/$id',
+  path: '/prediction/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/matches': typeof MatchesRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
+  '/prediction/$id': typeof PredictionIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/matches': typeof MatchesRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
+  '/prediction/$id': typeof PredictionIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/matches': typeof MatchesRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
+  '/prediction/$id': typeof PredictionIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/matches'
     | '/posts'
     | '/signup'
+    | '/prediction/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/matches'
     | '/posts'
     | '/signup'
+    | '/prediction/$id'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/matches'
     | '/posts'
     | '/signup'
+    | '/prediction/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   MatchesRoute: typeof MatchesRoute
   PostsRoute: typeof PostsRoute
   SignupRoute: typeof SignupRoute
+  PredictionIdRoute: typeof PredictionIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prediction/$id': {
+      id: '/prediction/$id'
+      path: '/prediction/$id'
+      fullPath: '/prediction/$id'
+      preLoaderRoute: typeof PredictionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   MatchesRoute: MatchesRoute,
   PostsRoute: PostsRoute,
   SignupRoute: SignupRoute,
+  PredictionIdRoute: PredictionIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
