@@ -87,6 +87,13 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
     httpOnly:true
   })
 
+  deleteCookie(c,'refreshToken',{
+    path:'/',
+    secure:false,
+    sameSite:'Lax',
+    httpOnly:true
+  })
+
   return c.json({message:'Logout succesful'});
 }).post('/api/refresh', async (c) => {
   const refreshToken = getCookie(c, 'refreshToken');
