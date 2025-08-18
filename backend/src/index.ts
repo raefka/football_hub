@@ -9,6 +9,8 @@ import user from './routes/user.route.js'
 import post from './routes/post.route.js'
 import matches from './routes/matches.route.js'
 import aiChat from './routes/aiAgent.route.js'
+import comment from "./routes/comment.route.js";
+import poll from "./routes/poll.route.js";
 
 
 
@@ -22,6 +24,8 @@ app.route('/users',user);
 app.route('/posts',post);
 app.route('/matches',matches);
 app.route('/chat',aiChat);
+app.route('/comments',comment);
+app.route('/polls',poll);
 
 
 

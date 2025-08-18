@@ -32,6 +32,7 @@ model User{
   created_At DateTime @default(now())
   posts Post[] 
   comments Comment[]
+  polls Poll[]
 }
 
 model Post{
@@ -47,10 +48,20 @@ model Post{
 
 model Comment {
   id Int @id @default(autoincrement())
+  parentId Int?
   content String
   created_At DateTime @default(now())
   post Post @relation(fields: [postId], references: [id])
   postId Int
   author User @relation(fields: [authorId], references: [id])
+  authorId Int
+}
+
+model Poll{
+  id Int @id @default(autoincrement())
+  content String
+  created_At DateTime @default(now())
+  options String[]
+  author User @relation(fields:[authorId], references: [id])
   authorId Int
 }
