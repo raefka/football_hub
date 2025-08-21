@@ -7,6 +7,7 @@ import Navbar from "../components/shared/Navbar";
 import Sidebar from "../components/shared/Sidebar";
 import { Clock12, MapPin, MoveRight } from "lucide-react";
 import { isAuthenticated } from "@/lib/utils";
+import LiveMatches from "@/components/shared/LiveMatches";
 
 export const Route = createFileRoute("/matches")({
   beforeLoad: ({}) => {
@@ -54,7 +55,7 @@ function Matches() {
         <Sidebar />
         <div className="flex-1 w-auto flex flex-col gap-3">
           <h1 className="font-bold font-Smooch text-3xl">Latest matches</h1>
-          <div className="flex flex-col gap-5 ">
+          {/* <div className="flex flex-col gap-5 ">
             {matches.map((match: Welcome, index: number) => (
               <div
                 className="items-center bg-white p-6 rounded-2xl shadow-sm shadow-slate-100 flex gap-3 justify-between"
@@ -108,7 +109,8 @@ function Matches() {
                 </div>
               </div>
             ))}
-          </div>
+          </div> */}
+          <LiveMatches /> 
         </div>
       </div>
     </div>
