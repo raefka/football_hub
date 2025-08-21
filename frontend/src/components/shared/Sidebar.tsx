@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { useRouter } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, BotMessageSquare, UserPen, Volleyball } from "lucide-react";
+import { ArrowLeft, BookOpen, BotMessageSquare, ChartBar, UserPen, Volleyball } from "lucide-react";
 import { useState } from "react";
 
 const Sidebar = () => {
@@ -123,6 +123,32 @@ const Sidebar = () => {
           Football AI
         </span>
       </a>
+       
+       <a
+        href="/polls"
+        className={cn(
+          "flex gap-3 items-center mt-4 p-2 rounded-lg transition-colors",
+          isActive("/polls") && " border-l-4 border-green-500"
+        )}
+      >
+        <ChartBar
+          className={cn(
+            "shrink-0 size-6",
+            isActive("/polls") && "stroke-green-500"
+          )}
+        />
+        <span
+          className={cn(
+            "text-2xl font-bold font-Smooch transition-opacity line-clamp-1",
+            expanding ? "opacity-100" : "opacity-0",
+            isActive("/polls") && "text-green-500"
+          )}
+        >
+          Polls
+        </span>
+      </a>
+
+      
 
     </div>
   );

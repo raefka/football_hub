@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as PostsRouteImport } from './routes/posts'
+import { Route as PollsRouteImport } from './routes/polls'
 import { Route as MatchesRouteImport } from './routes/matches'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as FootballAiRouteImport } from './routes/footballAi'
@@ -28,6 +29,11 @@ const SignupRoute = SignupRouteImport.update({
 const PostsRoute = PostsRouteImport.update({
   id: '/posts',
   path: '/posts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PollsRoute = PollsRouteImport.update({
+  id: '/polls',
+  path: '/polls',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MatchesRoute = MatchesRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/footballAi': typeof FootballAiRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
+  '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
   '/match/$id': typeof MatchIdRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/footballAi': typeof FootballAiRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
+  '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
   '/match/$id': typeof MatchIdRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/footballAi': typeof FootballAiRoute
   '/login': typeof LoginRoute
   '/matches': typeof MatchesRoute
+  '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
   '/match/$id': typeof MatchIdRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/footballAi'
     | '/login'
     | '/matches'
+    | '/polls'
     | '/posts'
     | '/signup'
     | '/match/$id'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/footballAi'
     | '/login'
     | '/matches'
+    | '/polls'
     | '/posts'
     | '/signup'
     | '/match/$id'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/footballAi'
     | '/login'
     | '/matches'
+    | '/polls'
     | '/posts'
     | '/signup'
     | '/match/$id'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   FootballAiRoute: typeof FootballAiRoute
   LoginRoute: typeof LoginRoute
   MatchesRoute: typeof MatchesRoute
+  PollsRoute: typeof PollsRoute
   PostsRoute: typeof PostsRoute
   SignupRoute: typeof SignupRoute
   MatchIdRoute: typeof MatchIdRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/posts'
       fullPath: '/posts'
       preLoaderRoute: typeof PostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polls': {
+      id: '/polls'
+      path: '/polls'
+      fullPath: '/polls'
+      preLoaderRoute: typeof PollsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/matches': {
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   FootballAiRoute: FootballAiRoute,
   LoginRoute: LoginRoute,
   MatchesRoute: MatchesRoute,
+  PollsRoute: PollsRoute,
   PostsRoute: PostsRoute,
   SignupRoute: SignupRoute,
   MatchIdRoute: MatchIdRoute,
