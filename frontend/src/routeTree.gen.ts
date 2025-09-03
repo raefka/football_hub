@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as PostsRouteImport } from './routes/posts'
 import { Route as PollsRouteImport } from './routes/polls'
@@ -21,6 +22,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PredictionIdRouteImport } from './routes/prediction.$id'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
 
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
+  '/verification': typeof VerificationRoute
   '/match/$id': typeof MatchIdRoute
   '/prediction/$id': typeof PredictionIdRoute
 }
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
+  '/verification': typeof VerificationRoute
   '/match/$id': typeof MatchIdRoute
   '/prediction/$id': typeof PredictionIdRoute
 }
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
   '/signup': typeof SignupRoute
+  '/verification': typeof VerificationRoute
   '/match/$id': typeof MatchIdRoute
   '/prediction/$id': typeof PredictionIdRoute
 }
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/polls'
     | '/posts'
     | '/signup'
+    | '/verification'
     | '/match/$id'
     | '/prediction/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/polls'
     | '/posts'
     | '/signup'
+    | '/verification'
     | '/match/$id'
     | '/prediction/$id'
   id:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/polls'
     | '/posts'
     | '/signup'
+    | '/verification'
     | '/match/$id'
     | '/prediction/$id'
   fileRoutesById: FileRoutesById
@@ -169,12 +181,20 @@ export interface RootRouteChildren {
   PollsRoute: typeof PollsRoute
   PostsRoute: typeof PostsRoute
   SignupRoute: typeof SignupRoute
+  VerificationRoute: typeof VerificationRoute
   MatchIdRoute: typeof MatchIdRoute
   PredictionIdRoute: typeof PredictionIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -265,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   PollsRoute: PollsRoute,
   PostsRoute: PostsRoute,
   SignupRoute: SignupRoute,
+  VerificationRoute: VerificationRoute,
   MatchIdRoute: MatchIdRoute,
   PredictionIdRoute: PredictionIdRoute,
 }
