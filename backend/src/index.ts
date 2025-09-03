@@ -11,6 +11,7 @@ import matches from './routes/matches.route.js'
 import aiChat from './routes/aiAgent.route.js'
 import comment from "./routes/comment.route.js";
 import poll from "./routes/poll.route.js";
+import email from "./routes/email.route.js";
 
 
 
@@ -26,6 +27,7 @@ app.route('/matches',matches);
 app.route('/chat',aiChat);
 app.route('/comments',comment);
 app.route('/polls',poll);
+app.route('/email',email)
 
 
 

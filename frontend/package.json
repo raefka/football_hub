@@ -7,7 +7,8 @@
     "start": "vite --port 3000",
     "build": "vite build && tsc",
     "serve": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "email": "email dev"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",
@@ -15,6 +16,7 @@
     "@radix-ui/react-progress": "^1.1.7",
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tabs": "^1.1.12",
+    "@react-email/components": "0.5.1",
     "@react-three/drei": "^10.6.0",
     "@react-three/fiber": "^9.2.0",
     "@tanstack/react-query": "^5.83.0",
@@ -26,8 +28,8 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.9",
     "lucide-react": "^0.525.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
     "react-hook-form": "^7.62.0",
     "swiper": "^11.2.10",
     "tailwind-merge": "^3.3.1",
@@ -46,6 +48,7 @@
     "autoprefixer": "^10.4.21",
     "jsdom": "^26.0.0",
     "postcss": "^8.5.6",
+    "react-email": "4.2.8",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
     "vite": "^6.1.0",

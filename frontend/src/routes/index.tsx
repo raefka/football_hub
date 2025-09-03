@@ -6,6 +6,8 @@ import { BookOpenText, CirclePlus, Github, Twitter } from 'lucide-react'
 import { TextScroll } from '@/components/ui/text-scroll'
 import Navbar from '@/components/shared/Navbar'
 import { Footer } from '@/components/ui/footer'
+import { useMutation } from '@tanstack/react-query'
+import axios from 'axios'
 
 
 export const Route = createFileRoute('/')({
@@ -14,12 +16,18 @@ export const Route = createFileRoute('/')({
 
 function App() {
   
+  const EmailMutation = useMutation({
+    mutationFn:async()=>{
+     await axios.post('http://localhost:4000/email/send')
+    }
+  })
 
   return (
     <>
     <Navbar />
     <div className='w-full min-h-screen flex flex-col md:flex-row p-6 items-center gap-4'>
       <div className=' w-full md:w-1/2 flex flex-col items-center gap-7'>
+      <Button onClick={() => EmailMutation.mutate()}>Click button</Button>
         <h1 className='text-3xl md:text-7xl font-extrabold font-Smooch'>Your ultimate <span className='text-green-500'>Football</span> community hub</h1>
         <p className='text-xl text-slate-400 font-Smooch'>Get live match results, connect with fellow fans, share your thoughts, and stay updated with the latest football news and discussions.</p>
         <div className='flex flex-col md:flex-row gap-4 justify-start w-full'>
