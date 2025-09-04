@@ -28,7 +28,7 @@ function RouteComponent() {
         },
         onSuccess: (data) => {
           setCurrentUser(data.user);
-          router.navigate({ to: '/about' }) 
+          router.navigate({ to: '/verification' })
           console.log('Signup successful', data)
           
         },

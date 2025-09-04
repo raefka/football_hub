@@ -6,6 +6,7 @@ import { cookieOpts, generateRefreshToken, generateToken, refreshTokenCookieOpts
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { csrf } from 'hono/csrf'
 import { jwt, verify } from 'hono/jwt'
+import { generateCode } from "./email.route.js";
 
 const auth = new Hono();
 
@@ -30,6 +31,12 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
         friend_List: []
       }
     });
+
+    if(!user){
+      return c.json({errors :['Error creating user']},500);
+    }
+
+    await generateCode();
 
     const userId = user.id.toString();
 

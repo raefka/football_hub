@@ -28,11 +28,19 @@ model User{
   last_Name String
   image String
   role String
+  isVerified Boolean @default(false)
   friend_List Int[]
   created_At DateTime @default(now())
   posts Post[] 
   comments Comment[]
   polls Poll[]
+}
+
+model VerificationCode {
+  id Int @id @default(autoincrement())
+  code String
+  expires_At DateTime 
+  created_At DateTime @default(now())
 }
 
 model Post{

@@ -7,12 +7,28 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 
 export const Route = createFileRoute("/verification")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+
+   const [otp, setOtp] = useState("")
+
+  const verifyMutation = useMutation({
+    mutationFn: async (code: string) => {
+      const res = await fetch("http://localhost:4000/email/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, userEmail: "raefkacem20@gmail.com" }),
+      })
+      if (!res.ok) throw new Error("Verification failed")
+      return res.json()
+    },
+  })
   return (
     <div className="flex min-h-screen items-center justify-center">
       <div className="flex flex-col mx-auto justify-center items-center w-[550px] shadow-sm shadow-slate-600 h-fit rounded-2xl p-3 gap-4">
@@ -24,7 +40,7 @@ function RouteComponent() {
           Please check your email for a verification code.
         </p>
 
-        <InputOTP maxLength={6}>
+        <InputOTP maxLength={6} value={otp} onChange={setOtp}>
           <InputOTPGroup>
             <InputOTPSlot index={0} />
             <InputOTPSlot index={1} />
@@ -38,7 +54,19 @@ function RouteComponent() {
           </InputOTPGroup>
         </InputOTP>
 
-        <Button className="bg-green-500 w-fit p-3 text-white font-bold font-Smooch hover:bg-green-600 rounded-2xl ">Verify Code</Button>
+        <Button
+        onClick={() => verifyMutation.mutate(otp)}
+        disabled={verifyMutation.isPending}
+      >
+        {verifyMutation.isPending ? "Verifying..." : "Verify Code"}
+      </Button>
+
+      {verifyMutation.isError && (
+        <p className="text-red-500">{verifyMutation.error.message}</p>
+      )}
+      {verifyMutation.isSuccess && (
+        <p className="text-green-500">Code verified ✅</p>
+      )}
         <span className="text-slate-500 text-lg font-normal">Didn't receive the code ?</span>
         <a href="/" className="text-green-500 underline">Resend code</a>
       </div>

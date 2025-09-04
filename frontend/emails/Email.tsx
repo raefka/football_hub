@@ -1,7 +1,7 @@
 import { Head, Link, pixelBasedPreset, Tailwind, Text } from "@react-email/components";
 import * as React from "react";
 
-export default function Email() {
+export default function Email({code} :{code:string}) {
   return (
    <Tailwind
       config={{
@@ -15,11 +15,9 @@ export default function Email() {
         },
       }}
     >
-      <Head>
-      <title className="font-bold text-2xl font-Smooch">Account verification</title>
-    </Head>
-      <Text className="font-normal text-xl">Click the link to verify your account:</Text>
-      <Link href="https://example.com">Example</Link>
+      <Text className="font-normal text-xl">take the code to verify your account:</Text>
+      <Text className="text-lg font-normal font-Smooch">this is the code :{code}</Text>
+      <Text className="text-lg font-normal font-Smooch">the code expiration is after 10 minutes.</Text>
     </Tailwind>
   );
 }
