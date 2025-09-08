@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
-import { ImageUp, Trash2 } from "lucide-react";
+import { Camera, ImageUp, Trash2, UserPen } from "lucide-react";
 
 const formSchema = z.object({
   username: z.string().min(2).max(50),
@@ -50,13 +50,18 @@ function RouteComponent() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="flex flex-col lg:flex-row gap-5">
-                <div className="flex flex-col gap-5 w-full lg:w-1/4 items-center justify-center">
+                <div className="flex flex-col gap-5 w-full lg:w-1/4 items-center justify-center bg-white p-4 rounded-xl shadow-sm shadow-slate-400">
                   <FormField
                     control={form.control}
                     name="username"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Profile Image</FormLabel>
+                        <FormLabel>
+                          <div className="flex items-center gap-2">
+                            <Camera className="stroke-green-500" />
+                            <span className="font-Smooch font-normal text-xl ">Profile Image</span>
+                          </div>
+                        </FormLabel>
                         <FormControl>
                           <img
                             src="/loginimage.jpg"
@@ -77,7 +82,11 @@ function RouteComponent() {
                     <span>Delete account</span>
                   </Button>
                 </div>
-                <div className="flex flex-col gap-4 w-full">
+                <div className="flex flex-col gap-4 w-full bg-white shadow-sm shadow-slate-400 p-4 rounded-2xl mr-2">
+                    <div className="flex items-center gap-2">
+                      <UserPen className="stroke-green-500" />
+                      <span className="font-Smooch font-normal text-xl ">Profile information</span>
+                    </div>
                   <div className="flex flex-wrap gap-8 w-full">
                     <FormField
                       control={form.control}
