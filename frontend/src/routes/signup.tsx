@@ -5,6 +5,7 @@ import axios from 'axios'
 import { UserStore } from '../../stores/UserStore'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { GoogleLogin } from '@react-oauth/google'
 
 export const Route = createFileRoute('/signup')({
   component: RouteComponent,
@@ -16,6 +17,7 @@ function RouteComponent() {
       const [error, setError] = useState<string | null>(null)
       const router = useRouter();
       const {setCurrentUser} = UserStore();
+      const client_id = import.meta.env.VITE_CLIENT_ID;
     
       const SignUpMutation = useMutation({
         mutationFn: async () => {
@@ -23,6 +25,26 @@ function RouteComponent() {
             'http://localhost:4000/api/signup',
             { email, password },
             { withCredentials: true } 
+          )
+          return res.data
+        },
+        onSuccess: (data) => {
+          setCurrentUser(data.user);
+          router.navigate({ to: '/verification' })
+          console.log('Signup successful', data)
+          
+        },
+        onError: (error: any) => {
+          const err = error?.response?.data?.errors?.[0] || 'Sign up failed'
+          setError(err)
+        },
+      })
+
+      const GoogleMutation = useMutation({
+        mutationFn: async (credential: string) => {
+          const res = await axios.post(
+            'http://localhost:4000/api/signup/google',
+            { credential, client_id }
           )
           return res.data
         },
@@ -88,6 +110,10 @@ function RouteComponent() {
         >
           {SignUpMutation.isPending ? 'Signing up...' : 'Sign up'}
         </Button>
+
+        <GoogleLogin  onSuccess={(credentielsResponse) => {
+           GoogleMutation.mutate(credentielsResponse.credential!);
+        }}/>
 
         <p className="text-sm text-muted-foreground">
           Already have an account?{' '}
