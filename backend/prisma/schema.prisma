@@ -20,14 +20,20 @@ enum Status {
   refused
 }
 
+enum Provider {
+  google
+  self
+}
+
 model User{
   id Int @id @default(autoincrement())
   email String @unique
-  password_Hash String
+  password_Hash String?
   first_Name String
   last_Name String
   image String
   role String
+  provider Provider @default(self)
   isVerified Boolean @default(false)
   friend_List Int[]
   created_At DateTime @default(now())

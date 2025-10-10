@@ -7,9 +7,10 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { csrf } from 'hono/csrf'
 import { jwt, verify } from 'hono/jwt'
 import { generateCode } from "./email.route.js";
+import { OAuth2Client } from "google-auth-library";
 
 const auth = new Hono();
-
+const client = new OAuth2Client();
 const prisma = new PrismaClient()
 
 auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET! , cookie:'authToken'})).post('/api/signup', signupValidator, async (c) => {
@@ -62,7 +63,67 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
   } catch (error) {
     return c.text('Error creating user: ' + error, 500)
   }
-}).post('/api/login', signupValidator, async(c) =>{
+}).post('api/signup/google',async (c) =>{
+  const {credential, client_id} = await c.req.json();
+
+  try {
+    const ticket = await client.verifyIdToken({
+      idToken:credential,
+      audience:client_id
+    });
+
+    const payload = ticket.getPayload();
+
+    const {email,email_verified , family_name, given_name} = payload as {email:string, email_verified:boolean, family_name:string, given_name:string};
+
+    const existUser = await prisma.user.findUnique({
+      where: {email:email}
+    });
+
+    if(!existUser){
+      const newUser = await prisma.user.create({
+        data:{
+          email:email,
+          first_Name:given_name,
+          last_Name:family_name,
+          isVerified: email_verified,
+          image:'',
+          provider:'google',
+          role:'user',
+          friend_List:[]
+        }
+      });
+
+      const userId = newUser.id.toString();
+
+    const token = await generateToken(userId);
+    const refreshToken = await generateRefreshToken(userId);
+
+    const hashedRefreshToken = await bcrypt.hash(refreshToken, 10); 
+
+    await prisma.refreshToken.create({
+      data:{
+        token: hashedRefreshToken,
+        userId: newUser.id
+      }
+    })
+
+    setCookie(c,'authToken',token,cookieOpts);
+    setCookie(c,'refreshToken',refreshToken,refreshTokenCookieOpts);
+
+    return c.json({
+      message:'user created successfully',
+      user: {id:newUser.id , email : newUser.email}
+    })
+
+
+    }
+
+  } catch (error) {
+    return c.text('Error with google signup: ' + error, 500);
+  }
+})
+.post('/api/login', signupValidator, async(c) =>{
   const {email,password} = await c.req.valid('json');
 
   try {
@@ -74,7 +135,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
       return c.json({errors :['Invalid credentials']},401);
     }
 
-    const isPasswordCorrect = await bcrypt.compare(password, user.password_Hash);
+    const isPasswordCorrect = await bcrypt.compare(password, user.password_Hash!);
 
     if(!isPasswordCorrect){
       return c.json({errors :['Invalid credentials']},401);

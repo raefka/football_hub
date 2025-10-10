@@ -6,6 +6,7 @@ import { UserStore } from '../../stores/UserStore'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { GoogleLogin } from '@react-oauth/google'
+// import { jwtDecode } from 'jwt-decode'
 
 export const Route = createFileRoute('/signup')({
   component: RouteComponent,
@@ -44,13 +45,14 @@ function RouteComponent() {
         mutationFn: async (credential: string) => {
           const res = await axios.post(
             'http://localhost:4000/api/signup/google',
-            { credential, client_id }
+            { credential, client_id },
+            { withCredentials: true }
           )
           return res.data
         },
         onSuccess: (data) => {
           setCurrentUser(data.user);
-          router.navigate({ to: '/verification' })
+          router.navigate({ to: '/matches' })
           console.log('Signup successful', data)
           
         },
@@ -112,7 +114,9 @@ function RouteComponent() {
         </Button>
 
         <GoogleLogin  onSuccess={(credentielsResponse) => {
-           GoogleMutation.mutate(credentielsResponse.credential!);
+            GoogleMutation.mutate(credentielsResponse.credential!);
+            // console.log(credentielsResponse);
+            // console.log(jwtDecode(credentielsResponse.credential!))
         }}/>
 
         <p className="text-sm text-muted-foreground">
