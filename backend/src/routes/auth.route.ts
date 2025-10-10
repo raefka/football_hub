@@ -122,6 +122,60 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
   } catch (error) {
     return c.text('Error with google signup: ' + error, 500);
   }
+}).post('api/login/google',async (c) =>{
+  const {credential, client_id} = await c.req.json();
+
+  try {
+    const ticket = await client.verifyIdToken({
+      idToken:credential,
+      audience:client_id
+    });
+
+    const payload = ticket.getPayload();
+
+    const {email} = payload as {email:string};
+
+    const user = await prisma.user.findUnique({
+      where :{ email:email}
+    });
+
+    if(!user){
+      return c.json({errors :['Invalid credentials']},401);
+    }
+
+    const isAccountInUse = await prisma.refreshToken.findUnique({
+      where : {userId : user.id}
+    });
+
+    if(isAccountInUse){
+      return c.json({errors :['account is already in use']},403);
+    }
+    const userId = user.id.toString();
+
+    const token = await generateToken(userId);
+    const refreshToken = await generateRefreshToken(userId);
+
+    const hashedRefreshToken = await bcrypt.hash(refreshToken, 10); 
+
+    await prisma.refreshToken.create({
+      data:{
+        token: hashedRefreshToken,
+        userId: user.id
+      }
+    })
+
+    setCookie(c,'authToken',token,cookieOpts);
+    setCookie(c,'refreshToken',refreshToken,refreshTokenCookieOpts);
+
+    return c.json({
+      message:'login successful',
+      user: {id:user.id , email : user.email , role: user.role, firstName: user.first_Name, lastName: user.last_Name, image: user.image}
+    })
+
+
+  } catch (error) {
+    return c.text('Error with google login'+ error, 500);
+  }
 })
 .post('/api/login', signupValidator, async(c) =>{
   const {email,password} = await c.req.valid('json');

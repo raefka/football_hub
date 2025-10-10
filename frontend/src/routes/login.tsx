@@ -5,6 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import axios from "axios";
 import { UserStore, type User } from "../../stores/UserStore";
+import { GoogleLogin } from "@react-oauth/google";
 
 export const Route = createFileRoute("/login")({
   component: App,
@@ -16,6 +17,33 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
   const { setCurrentUser } = UserStore();
+  const client_id = import.meta.env.VITE_CLIENT_ID;
+
+  const googleLoginMutation = useMutation({
+    mutationFn: async (credential: string) => {
+      const res = await axios.post(
+        "http://localhost:4000/api/login/google",
+        { credential, client_id },
+        { withCredentials: true }
+      );
+
+      return res.data;
+    },
+    onSuccess: (data) => {
+      setCurrentUser(data.user);
+      if (data.user.role === "admin") {
+        router.navigate({ to: "/admin" });
+      } else {
+        router.navigate({ to: "/matches" });
+      }
+
+      console.log("Login successful", data);
+    },
+    onError: (error: string) => {
+      const err = error || "Login failed";
+      setError(err);
+    },
+  });
 
   const loginMutation = useMutation({
     mutationFn: async () => {
@@ -86,6 +114,12 @@ function App() {
             required
           />
         </div>
+
+        <GoogleLogin
+          onSuccess={(credentielsResponse) => {
+            googleLoginMutation.mutate(credentielsResponse.credential!);
+          }}
+        />
 
         <Button
           type="submit"
