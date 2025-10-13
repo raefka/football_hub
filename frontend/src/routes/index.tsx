@@ -3,11 +3,11 @@ import { CardCarousel } from '@/components/ui/card-carousel'
 import { createFileRoute } from '@tanstack/react-router'
 import { images } from '../../constants/data'
 import { BookOpenText, CirclePlus, Github, Twitter } from 'lucide-react'
-import { TextScroll } from '@/components/ui/text-scroll'
 import Navbar from '@/components/shared/Navbar'
 import { Footer } from '@/components/ui/footer'
-import { useMutation } from '@tanstack/react-query'
-import axios from 'axios'
+import { FeaturesSectionWithHoverEffects } from '@/components/feature-section-with-hover-effects'
+import { Typewriter } from '@/components/ui/typewriter'
+
 
 
 export const Route = createFileRoute('/')({
@@ -58,11 +58,26 @@ function App() {
       <img src='/homeImage.jpg' alt='img' className='items-center lg:items-baseline w-1/2 h-[500px]  ' />
     </div>
 
-    <TextScroll
-      className="font-display text-center text-4xl font-semibold tracking-tighter  text-black dark:text-white md:text-7xl md:leading-[5rem]"
-      text="Football community hub "
-      default_velocity={1}
-    />
+     <div className="min-h-auto w-full flex flex-col ">
+      <div className='flex flex-col md:flex-row  gap-2 items-center justify-center '>
+        <span className='font-semibold text-5xl'>We offer</span>
+          <Typewriter
+          text={[
+            "fun",
+            "experience",
+            "sports",
+            "be alive",
+            "community",
+          ]}
+          speed={70}
+          className="text-green-500 font-semibold text-5xl"
+          waitTime={1500}
+          deleteSpeed={40}
+          cursorChar={"_"}
+        />
+      </div>
+        <FeaturesSectionWithHoverEffects />
+    </div>
 
     <div className="pt-20">
       <CardCarousel
