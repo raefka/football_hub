@@ -37,7 +37,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
       return c.json({errors :['Error creating user']},500);
     }
 
-    await generateCode();
+    await generateCode(email);
 
     const userId = user.id.toString();
 

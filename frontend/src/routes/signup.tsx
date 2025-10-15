@@ -6,7 +6,7 @@ import { UserStore } from '../../stores/UserStore'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { GoogleLogin } from '@react-oauth/google'
-// import { jwtDecode } from 'jwt-decode'
+
 
 export const Route = createFileRoute('/signup')({
   component: RouteComponent,
@@ -115,8 +115,7 @@ function RouteComponent() {
 
         <GoogleLogin  onSuccess={(credentielsResponse) => {
             GoogleMutation.mutate(credentielsResponse.credential!);
-            // console.log(credentielsResponse);
-            // console.log(jwtDecode(credentielsResponse.credential!))
+            
         }}/>
 
         <p className="text-sm text-muted-foreground">

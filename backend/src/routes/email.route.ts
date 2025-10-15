@@ -8,12 +8,12 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const prisma = new PrismaClient();
 const email = new Hono();
 
-export async function SendEmail({code}:{code:string}) {
+export async function SendEmail({code,email}:{code:string,email:string}) {
 
   try {
     await resend.emails.send({
       from: "onboarding@resend.dev",
-      to: "raefkacem20@gmail.com",
+      to: email,
       subject: "Hello World",
       react: Email({code}), 
     });
@@ -23,7 +23,7 @@ export async function SendEmail({code}:{code:string}) {
   }
 }
 
-export async function generateCode() {
+export async function generateCode(email?:string) {
   const code = Math.floor(100000 + Math.random() * 900000).toString()
   const expires_At = new Date(Date.now() + 10 * 60 * 1000)
   const hashedCode = await bcrypt.hash(code, 10)
@@ -35,11 +35,11 @@ export async function generateCode() {
     },
   })
 
-  await SendEmail({ code })
+  await SendEmail({ code,email:email! });
 }
 
 email.post("/verification", async (c) => {
-  await generateCode()
+  await generateCode();
   return c.json({ message: "Verification code sent" })
 })
 
