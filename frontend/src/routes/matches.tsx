@@ -2,20 +2,16 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { UserStore } from "../../stores/UserStore";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import type { Welcome } from "types/match.type";
 import Navbar from "../components/shared/Navbar";
 import Sidebar from "../components/shared/Sidebar";
-import { Clock12, MapPin, MoveRight } from "lucide-react";
 import { isAuthenticated } from "@/lib/utils";
 import LiveMatches from "@/components/shared/LiveMatches";
 
 export const Route = createFileRoute("/matches")({
-  beforeLoad: ({}) => {
-    const authenticated = isAuthenticated();
-    if (!authenticated) {
-      throw redirect({
-        to: "/login",
-      });
+  beforeLoad: async () => {
+    const ok = await isAuthenticated();
+    if (!ok ) {
+      throw redirect({ to: "/login" });
     }
   },
   component: Matches,
@@ -23,7 +19,7 @@ export const Route = createFileRoute("/matches")({
 
 function Matches() {
   const { currentUser } = UserStore();
-  const date = new Date().toISOString().split("T")[0]; 
+  const date = new Date().toISOString().split("T")[0];
   const {
     data: matches = [],
     isLoading,
@@ -110,7 +106,7 @@ function Matches() {
               </div>
             ))}
           </div> */}
-          <LiveMatches /> 
+          <LiveMatches />
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -15,12 +15,19 @@ import {
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { Camera, ImageUp, Trash2, UserPen } from "lucide-react";
+import { isAuthenticated } from "@/lib/utils";
 
 const formSchema = z.object({
   username: z.string().min(2).max(50),
 });
 
 export const Route = createFileRoute("/editProfile")({
+  beforeLoad: async () => {
+      const ok = await isAuthenticated();
+      if (!ok ) {
+        throw redirect({ to: "/login" });
+      }
+    },
   component: RouteComponent,
 });
 
