@@ -10,7 +10,7 @@ import LiveMatches from "@/components/shared/LiveMatches";
 export const Route = createFileRoute("/matches")({
   beforeLoad: async () => {
     const ok = await isAuthenticated();
-    if (!ok ) {
+    if (!ok) {
       throw redirect({ to: "/login" });
     }
   },

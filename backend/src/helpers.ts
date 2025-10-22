@@ -8,6 +8,7 @@ export const generateToken = async (userId :string) =>{
     const payload = {
         sub: userId,
         iat:now,
+        type: 'access',
         exp:now + 1 * 60 * 60 
     }
 
@@ -22,6 +23,7 @@ export const generateRefreshToken = async (userId :string) =>{
 
     const payload = {
         sub: userId,
+        type: 'refresh',
         iat:now,
         exp:now + 1 * 60 * 60 
     }

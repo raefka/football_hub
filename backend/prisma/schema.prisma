@@ -41,6 +41,7 @@ model User{
   comments Comment[]
   polls Poll[]
   refreshToken RefreshToken?
+  votes Vote[]
 }
 
 model RefreshToken {
@@ -86,4 +87,19 @@ model Poll{
   options String[]
   author User @relation(fields:[authorId], references: [id])
   authorId Int
+  votes Vote[]
+}
+
+model Vote {
+  id Int @id @default(autoincrement())
+  optionIndex Int
+  created_At DateTime @default(now())
+
+  poll   Poll @relation(fields: [pollId], references: [id])
+  pollId Int
+
+  voter   User @relation(fields: [voterId], references: [id])
+  voterId Int
+
+  @@unique([pollId, voterId])
 }
