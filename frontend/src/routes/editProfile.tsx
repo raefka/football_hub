@@ -16,34 +16,42 @@ import { Input } from "@/components/ui/input";
 import { z } from "zod";
 import { Camera, ImageUp, Trash2, UserPen } from "lucide-react";
 import { isAuthenticated } from "@/lib/utils";
+import { IconPassword } from "@tabler/icons-react";
 
 const formSchema = z.object({
-  username: z.string().min(2).max(50),
+  first_Name: z.string().min(2).max(20),
+  last_Name: z.string().min(2).max(20),
+  email:z.string().email(),
+  password:z.string().min(8).max(20),
+  confirm_Password:z.string().min(8).max(20),
+  image:z.string().url().optional()
 });
 
 export const Route = createFileRoute("/editProfile")({
-  beforeLoad: async () => {
-      const ok = await isAuthenticated();
-      if (!ok ) {
-        throw redirect({ to: "/login" });
-      }
-    },
+  // beforeLoad: async () => {
+  //     const ok = await isAuthenticated();
+  //     if (!ok ) {
+  //       throw redirect({ to: "/login" });
+  //     }
+  //   },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  // 1. Define your form.
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "",
+      first_Name: "",
+      last_Name:"",
+      email:"",
+      password:"",
+      confirm_Password:"",
+      image:""
     },
   });
 
-  // 2. Define a submit handler.
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
+    
     console.log(values);
   }
 
@@ -60,7 +68,7 @@ function RouteComponent() {
                 <div className="flex flex-col gap-5 w-full lg:w-1/4 items-center justify-center bg-white p-4 rounded-xl shadow-sm shadow-slate-400">
                   <FormField
                     control={form.control}
-                    name="username"
+                    name="image"
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>
@@ -97,7 +105,7 @@ function RouteComponent() {
                   <div className="flex flex-wrap gap-8 w-full">
                     <FormField
                       control={form.control}
-                      name="first Name"
+                      name="first_Name"
                       render={({ field }) => (
                         <FormItem className="w-full lg:w-1/3 ">
                           <FormLabel>first Name</FormLabel>
@@ -111,7 +119,7 @@ function RouteComponent() {
 
                     <FormField
                       control={form.control}
-                      name="last Name"
+                      name="last_Name"
                       render={({ field }) => (
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>last Name</FormLabel>
@@ -129,7 +137,7 @@ function RouteComponent() {
                   <div className="flex flex-wrap gap-8 w-full">
                     <FormField
                       control={form.control}
-                      name="Email"
+                      name="email"
                       render={({ field }) => (
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Email</FormLabel>
@@ -141,26 +149,10 @@ function RouteComponent() {
                       )}
                     />
 
+                    
                     <FormField
                       control={form.control}
-                      name="Username"
-                      render={({ field }) => (
-                        <FormItem className="w-full  lg:w-1/3">
-                          <FormLabel>Username</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Username" {...field} className="w-full" />
-                          </FormControl>
-                          
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="flex flex-wrap gap-8 w-full">
-                    <FormField
-                      control={form.control}
-                      name="Password"
+                      name="password"
                       render={({ field }) => (
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Password</FormLabel>
@@ -171,10 +163,13 @@ function RouteComponent() {
                         </FormItem>
                       )}
                     />
+                  </div>
+
+                  <div className="flex flex-wrap gap-8 w-full">
 
                     <FormField
                       control={form.control}
-                      name="Confirm Password"
+                      name="confirm_Password"
                       render={({ field }) => (
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Confirm Password"</FormLabel>
