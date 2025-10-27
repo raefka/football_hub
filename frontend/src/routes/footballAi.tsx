@@ -4,8 +4,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import axios from 'axios'
+import { isAuthenticated } from '@/lib/utils'
 
 export const Route = createFileRoute('/footballAi')({
+  loader:() => isAuthenticated(),
   component: RouteComponent,
 })
 
@@ -19,6 +21,7 @@ function RouteComponent() {
         'http://localhost:4000/chat/api/ask',
         { prompt }, 
         {
+          withCredentials: true,
           headers: {
             'Content-Type': 'application/json',
           },

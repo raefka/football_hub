@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { UserStore } from "../../stores/UserStore";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -8,12 +8,7 @@ import { isAuthenticated } from "@/lib/utils";
 import LiveMatches from "@/components/shared/LiveMatches";
 
 export const Route = createFileRoute("/matches")({
-  beforeLoad: async () => {
-    const ok = await isAuthenticated();
-    if (!ok) {
-      throw redirect({ to: "/login" });
-    }
-  },
+  loader: () => isAuthenticated(),
   component: Matches,
 });
 

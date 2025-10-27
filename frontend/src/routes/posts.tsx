@@ -1,10 +1,12 @@
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
 import { Button } from "@/components/ui/button";
+import { isAuthenticated } from "@/lib/utils";
 import { createFileRoute } from "@tanstack/react-router";
 import { Heart, MessageCircle } from "lucide-react";
 
 export const Route = createFileRoute("/posts")({
+  loader:() => isAuthenticated(),
   component: RouteComponent,
 });
 

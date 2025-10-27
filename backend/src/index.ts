@@ -12,6 +12,7 @@ import aiChat from './routes/aiAgent.route.js'
 import comment from "./routes/comment.route.js";
 import poll from "./routes/poll.route.js";
 import email from "./routes/email.route.js";
+import { authMiddleware } from "./middleware/authMiddleware.js";
 
 
 
@@ -24,7 +25,8 @@ app.route('/',auth);
 app.route('/users',user);
 app.route('/posts',post);
 app.route('/matches',matches);
-app.route('/chat',aiChat);
+app.use('/chat/*', authMiddleware);
+app.route('/chat', aiChat);
 app.route('/comments',comment);
 app.route('/polls',poll);
 app.route('/email',email)

@@ -2,10 +2,12 @@ import Info from '@/components/shared/Info'
 import Navbar from '@/components/shared/Navbar'
 import Sidebar from '@/components/shared/Sidebar'
 import UserCard from '@/components/shared/UserCard'
+import { isAuthenticated } from '@/lib/utils'
 import { createFileRoute } from '@tanstack/react-router'
 import { Search } from 'lucide-react'
 
 export const Route = createFileRoute('/dashboard')({
+  loader: () => isAuthenticated(),
   component: RouteComponent,
 })
 
