@@ -61,7 +61,7 @@ model VerificationCode {
 model Post{
   id Int @id @default(autoincrement())
   content String
-  image String
+  image String?
   created_At DateTime @default(now())
   status     Status   @default(pending)
   author User @relation(fields: [authorId], references: [id])
