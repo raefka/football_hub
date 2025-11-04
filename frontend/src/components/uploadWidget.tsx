@@ -1,10 +1,11 @@
 
+import { Image } from "lucide-react";
 import {
   createContext,
   useEffect,
   useState,
-  Dispatch,
-  SetStateAction,
+  type Dispatch,
+  type SetStateAction,
 } from "react";
 
 interface CloudinaryScriptContextProps {
@@ -16,7 +17,6 @@ interface UploadWidgetProps {
   setState?: Dispatch<SetStateAction<string[]>>;
   setImage?: Dispatch<SetStateAction<string>>;
   type: "one" | "multiple";
-  setIsDialogOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 type UploadWidgetCallback = (
@@ -38,7 +38,6 @@ function UploadWidget({
   setState,
   setImage,
   type,
-  setIsDialogOpen,
 }: UploadWidgetProps) {
   const [loaded, setLoaded] = useState<boolean>(false);
   
@@ -77,7 +76,6 @@ function UploadWidget({
       document.getElementById("upload_widget")?.addEventListener(
         "click",
         function () {
-          setIsDialogOpen(false);
           myWidget.open();
         },
         false
@@ -89,11 +87,11 @@ function UploadWidget({
     <CloudinaryScriptContext.Provider value={{ loaded }}>
       <button
         id="upload_widget"
-        className="cloudinary-button"
+        className=" w-fit h-fit p-2 bg-green-500 rounded-xl shadow-md shadow-slate-400"
         onClick={initializeCloudinaryWidget}
         type="button"
       >
-        Browse
+       <Image className="stroke-white" />
       </button>
     </CloudinaryScriptContext.Provider>
   );

@@ -1,3 +1,4 @@
+import CreatePost from "@/components/shared/CreatePost";
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ function RouteComponent() {
       <div className="flex gap-5 w-full">
         <Sidebar />
         <div className="flex-1 w-auto flex gap-3">
-          <div className="shadow-sm shadow-slate-400 bg-white  rounded-3xl w-[250px] h-fit p-6 flex flex-col gap-3">
+          <div className="shadow-sm shadow-slate-400 bg-white  rounded-3xl w-[250px] h-fit p-6 lg:flex flex-col gap-3 hidden">
             <div className="flex items-center justify-center gap-3 ">
               <img
                 src="/loginimage.jpg"
@@ -45,7 +46,8 @@ function RouteComponent() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="flex flex-col gap-4 w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
+            <CreatePost/>
+            <div className="flex flex-col gap-4 max-w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
               <div className="flex items-center gap-3 ">
                 <img
                   src="/loginimage.jpg"
@@ -85,7 +87,7 @@ function RouteComponent() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
+            <div className="flex flex-col gap-4 max-w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
               <div className="flex items-center gap-3 ">
                 <img
                   src="/loginimage.jpg"
@@ -126,7 +128,7 @@ function RouteComponent() {
             </div>
           </div>
 
-          <div className="shadow-sm shadow-slate-400 bg-white  rounded-3xl w-[300px] h-fit p-6 flex flex-col gap-3">
+          <div className="shadow-sm shadow-slate-400 bg-white  rounded-3xl w-[300px] h-fit p-6 hidden lg:flex flex-col gap-3 ">
             <span className="font-semibold font-Smooch text-xl">
               Suggested for you
             </span>

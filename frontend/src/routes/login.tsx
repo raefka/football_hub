@@ -34,7 +34,7 @@ function App() {
       if (data.user.role === "admin") {
         router.navigate({ to: "/admin" });
       } else {
-        router.navigate({ to: "/matches" });
+        router.navigate({ to: '/matches' });
       }
 
       console.log("Login successful", data);
