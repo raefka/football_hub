@@ -87,8 +87,8 @@ const CreatePost = () => {
 
         <Button
           onClick={handleAddPost}
-          disabled={addPostMutation.isPending}
-          className="p-2 text-white bg-green-500 w-fit"
+          disabled={addPostMutation.isPending || !content.trim()}
+          className="p-2 text-white bg-green-500 w-fit hover:bg-green-600 rounded-2xl shadow-md shadow-slate-400"
         >
           {addPostMutation.isPending ? "Posting..." : "Add Post"}
         </Button>

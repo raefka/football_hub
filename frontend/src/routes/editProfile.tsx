@@ -14,17 +14,21 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
-import { Camera, ImageUp, Trash2, UserPen } from "lucide-react";
+import { Camera, Trash2, UserPen } from "lucide-react";
 import { isAuthenticated } from "@/lib/utils";
-
+import { useEffect, useState } from "react";
+import { UserStore } from "../../stores/UserStore";
+import UploadWidget from "@/components/uploadWidget";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 const formSchema = z.object({
   first_Name: z.string().min(2).max(20),
   last_Name: z.string().min(2).max(20),
-  email:z.string().email(),
-  password:z.string().min(8).max(20),
-  confirm_Password:z.string().min(8).max(20),
-  image:z.string().url().optional()
+  email: z.string().email(),
+  password: z.string().min(8).max(20),
+  image: z.string().url().optional(),
 });
 
 export const Route = createFileRoute("/editProfile")({
@@ -33,21 +37,46 @@ export const Route = createFileRoute("/editProfile")({
 });
 
 function RouteComponent() {
+  const [image, setImage] = useState("");
+  const { currentUser } = UserStore((state) => state);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      first_Name: "",
-      last_Name:"",
-      email:"",
-      password:"",
-      confirm_Password:"",
-      image:""
+      first_Name: currentUser.firstName,
+      last_Name: currentUser.lastName,
+      email: currentUser.email,
+      password: "",
+      image: currentUser.image,
     },
   });
 
+  const formMutation = useMutation({
+    mutationFn: async (updateData: z.infer<typeof formSchema>) => {
+      const res = await axios.post(
+        `http://localhost:4000/api/user/${currentUser.id}`,
+        updateData,
+        { withCredentials: true }
+      );
+      return res.data;
+    },
+
+    onSuccess: () => {
+      toast.success("profile edited successfully");
+    },
+    onError: () => {
+      toast.error("error editing profile");
+    },
+  });
+
+  useEffect(() => {
+    if (image) {
+      form.setValue("image", image);
+    }
+  }, [image]);
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    
-    console.log(values);
+    formMutation.mutate(values);
   }
 
   return (
@@ -69,12 +98,14 @@ function RouteComponent() {
                         <FormLabel>
                           <div className="flex items-center gap-2">
                             <Camera className="stroke-green-500" />
-                            <span className="font-Smooch font-normal text-xl ">Profile Image</span>
+                            <span className="font-Smooch font-normal text-xl ">
+                              Profile Image
+                            </span>
                           </div>
                         </FormLabel>
                         <FormControl>
                           <img
-                            src="/loginimage.jpg"
+                            src={image || "/loginimage.jpg"}
                             alt="profile"
                             className="size-60 rounded-full"
                           />
@@ -83,20 +114,27 @@ function RouteComponent() {
                       </FormItem>
                     )}
                   />
-                  <Button className="text-xl font-bold font-Smooch bg-green-500 text-white hover:text-white hover:bg-green-600 w-fit flex items-center justify-center">
-                    <ImageUp className="size-9" />
-                    <span>Choose photo</span>
-                  </Button>
+                  <UploadWidget
+                    uwConfig={{
+                      multiple: false,
+                      cloudName: "dxurkrqmb",
+                      uploadPreset: "anihub",
+                    }}
+                    setImage={setImage}
+                    type="one"
+                  />
                   <Button className="text-xl font-bold font-Smooch bg-red-500 text-white hover:text-white hover:bg-red-600 w-fit flex items-center justify-center">
-                    <Trash2 className="size-9"/>
+                    <Trash2 className="size-9" />
                     <span>Delete account</span>
                   </Button>
                 </div>
                 <div className="flex flex-col gap-4 w-full bg-white shadow-sm shadow-slate-400 p-4 rounded-2xl mr-2">
-                    <div className="flex items-center gap-2">
-                      <UserPen className="stroke-green-500" />
-                      <span className="font-Smooch font-normal text-xl ">Profile information</span>
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <UserPen className="stroke-green-500" />
+                    <span className="font-Smooch font-normal text-xl ">
+                      Profile information
+                    </span>
+                  </div>
                   <div className="flex flex-wrap gap-8 w-full">
                     <FormField
                       control={form.control}
@@ -105,7 +143,11 @@ function RouteComponent() {
                         <FormItem className="w-full lg:w-1/3 ">
                           <FormLabel>first Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="first Name" {...field} className="w-full" />
+                            <Input
+                              placeholder="first Name"
+                              {...field}
+                              className="w-full"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -119,15 +161,18 @@ function RouteComponent() {
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>last Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="last Name" {...field} className="w-full" />
+                            <Input
+                              placeholder="last Name"
+                              {...field}
+                              className="w-full"
+                            />
                           </FormControl>
-                          
+
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                   </div>
-
 
                   <div className="flex flex-wrap gap-8 w-full">
                     <FormField
@@ -137,14 +182,17 @@ function RouteComponent() {
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input placeholder="Email" {...field} className="w-full" />
+                            <Input
+                              placeholder="Email"
+                              {...field}
+                              className="w-full"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
 
-                    
                     <FormField
                       control={form.control}
                       name="password"
@@ -152,7 +200,11 @@ function RouteComponent() {
                         <FormItem className="w-full lg:w-1/3">
                           <FormLabel>Password</FormLabel>
                           <FormControl>
-                            <Input placeholder="Password" {...field} className="w-full" />
+                            <Input
+                              placeholder="Password"
+                              {...field}
+                              className="w-full"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -160,26 +212,13 @@ function RouteComponent() {
                     />
                   </div>
 
-                  <div className="flex flex-wrap gap-8 w-full">
-
-                    <FormField
-                      control={form.control}
-                      name="confirm_Password"
-                      render={({ field }) => (
-                        <FormItem className="w-full lg:w-1/3">
-                          <FormLabel>Confirm Password"</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Confirm Password" {...field} className="w-full" />
-                          </FormControl>
-                          
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-
-                  <Button type="submit" className="w-fit bg-green-500 text-xl font-semibold text-white hover:bg-green-600">Save changes</Button>
+                  <Button
+                    type="submit"
+                    className="w-fit bg-green-500 text-xl font-semibold text-white hover:bg-green-600"
+                    disabled={formMutation.isPending}
+                  >
+                    {formMutation.isPending ? "saving..." : "Save changes"}
+                  </Button>
                 </div>
               </div>
             </form>

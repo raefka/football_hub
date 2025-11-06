@@ -8,7 +8,7 @@ import { isAuthenticated } from "@/lib/utils";
 import LiveMatches from "@/components/shared/LiveMatches";
 
 export const Route = createFileRoute("/matches")({
-  loader: () => isAuthenticated(),
+  beforeLoad: () => isAuthenticated(),
   component: Matches,
 });
 
