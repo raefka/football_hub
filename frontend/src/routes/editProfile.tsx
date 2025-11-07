@@ -28,7 +28,7 @@ const formSchema = z.object({
   last_Name: z.string().min(2).max(20),
   email: z.string().email(),
   password: z.string().min(8).max(20),
-  image: z.string().url().optional(),
+  image: z.string().optional(),
 });
 
 export const Route = createFileRoute("/editProfile")({
@@ -53,8 +53,8 @@ function RouteComponent() {
 
   const formMutation = useMutation({
     mutationFn: async (updateData: z.infer<typeof formSchema>) => {
-      const res = await axios.post(
-        `http://localhost:4000/api/user/${currentUser.id}`,
+      const res = await axios.put(
+        `http://localhost:4000/users/api/user/${currentUser.id}`,
         updateData,
         { withCredentials: true }
       );

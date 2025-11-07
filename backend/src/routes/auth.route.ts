@@ -245,6 +245,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
   return c.json({message:'Logout succesful'});
 }).post('/api/refresh', async (c) => {
   const refreshToken = getCookie(c, 'refreshToken');
+  console.log('Refresh token:', refreshToken);
 
   if (!refreshToken) {
     return c.json({ error: 'Missing refresh token' }, 401);

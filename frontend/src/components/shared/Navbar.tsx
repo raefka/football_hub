@@ -7,8 +7,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import  {UserStore}  from "../../../stores/UserStore";
 
 const Navbar = () => {
+  const {currentUser} = UserStore((state) => state);
   return (
     <>
       <div className="w-[90%] mx-auto rounded-b-3xl bg-white shadow-md shadow-slate-400 md:flex justify-between p-3 hidden ">
@@ -19,14 +21,27 @@ const Navbar = () => {
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button className="p-4 bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
-            Login
-          </Button>
-          <Button className="p-4 text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
-            Sign up
-          </Button>
-        </div>
+        {currentUser ? (
+          <div className="flex items-center gap-3">
+             <img
+              src={currentUser?.image || "/loginimage.jpg"}
+              alt="profile"
+              className="size-10 rounded-full"
+            />
+            <Button className="bg-red-500 hover:bg-red-600 p-2 rounded-2xl text-xl font-semibold">Logout</Button>
+          </div>
+        ):(
+          <div className="flex items-center gap-3">
+            <Button className="p-4 bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
+              Login
+            </Button>
+            <Button className="p-4 text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
+              Sign up
+            </Button>
+          </div>
+
+        )}
+
       </div>
 
       <div className="block md:hidden">
@@ -48,14 +63,26 @@ const Navbar = () => {
               </SheetTitle>
             </SheetHeader>
 
-            <div className="flex flex-col  items-center gap-3">
-              <Button className="p-4 bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
-                Login
-              </Button>
-              <Button className="p-4 text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
-                Sign up
-              </Button>
-            </div>
+            {currentUser ? (
+          <div className="flex flex-col items-center gap-3">
+             <img
+              src={currentUser?.image || "/loginimage.jpg"}
+              alt="profile"
+              className="size-10 rounded-full"
+            />
+            <Button className="bg-red-500 hover:bg-red-600 p-2 rounded-2xl text-xl font-semibold">Logout</Button>
+          </div>
+        ):(
+          <div className="flex flex-col items-center gap-3">
+            <Button className="p-4 bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
+              Login
+            </Button>
+            <Button className="p-4 text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
+              Sign up
+            </Button>
+          </div>
+
+        )}
           </SheetContent>
         </Sheet>
       </div>
