@@ -11,6 +11,7 @@ import  {UserStore}  from "../../../stores/UserStore";
 
 const Navbar = () => {
   const {currentUser} = UserStore((state) => state);
+  console.log("Current User in Navbar:", currentUser);
   return (
     <>
       <div className="w-[90%] mx-auto rounded-b-3xl bg-white shadow-md shadow-slate-400 md:flex justify-between p-3 hidden ">
@@ -21,7 +22,7 @@ const Navbar = () => {
           </span>
         </div>
 
-        {currentUser ? (
+        {currentUser.id !== 0 ? (
           <div className="flex items-center gap-3">
              <img
               src={currentUser?.image || "/loginimage.jpg"}
@@ -63,7 +64,7 @@ const Navbar = () => {
               </SheetTitle>
             </SheetHeader>
 
-            {currentUser ? (
+            {currentUser.id !== 0 ? (
           <div className="flex flex-col items-center gap-3">
              <img
               src={currentUser?.image || "/loginimage.jpg"}
