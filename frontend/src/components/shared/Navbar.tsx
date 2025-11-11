@@ -8,10 +8,31 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import  {UserStore}  from "../../../stores/UserStore";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { useRouter } from "@tanstack/react-router";
 
 const Navbar = () => {
-  const {currentUser} = UserStore((state) => state);
-  console.log("Current User in Navbar:", currentUser);
+  const { currentUser } = UserStore((state) => state as any);
+  const removeCurrentUser = (UserStore as any).getState?.().removeCurrentUser ?? (() => {});
+  const router = useRouter();
+  const logoutMutation = useMutation({
+    mutationFn: async (id: number) => {
+      const response = await axios.post('http://localhost:4000/api/logout', { id }, {
+        withCredentials: true,
+      });
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success('Logged out successfully');
+      removeCurrentUser();
+      router.navigate({ to: '/' });
+    },
+    onError: () => {
+      toast.error('Error logging out');
+    }
+  });
   return (
     <>
       <div className="w-[90%] mx-auto rounded-b-3xl bg-white shadow-md shadow-slate-400 md:flex justify-between p-3 hidden ">
@@ -29,7 +50,7 @@ const Navbar = () => {
               alt="profile"
               className="size-10 rounded-full"
             />
-            <Button className="bg-red-500 hover:bg-red-600 p-2 rounded-2xl text-xl font-semibold">Logout</Button>
+            <Button className="bg-red-500 hover:bg-red-600 p-2 rounded-2xl text-xl font-semibold" onClick={() => logoutMutation.mutate(currentUser.id)}>Logout</Button>
           </div>
         ):(
           <div className="flex items-center gap-3">
@@ -71,7 +92,7 @@ const Navbar = () => {
               alt="profile"
               className="size-10 rounded-full"
             />
-            <Button className="bg-red-500 hover:bg-red-600 p-2 rounded-2xl text-xl font-semibold">Logout</Button>
+            <Button className="bg-red-500 hover:bg-red-600 p-2 rounded-2xl text-xl font-semibold"  onClick={() => logoutMutation.mutate(currentUser.id)}>Logout</Button>
           </div>
         ):(
           <div className="flex flex-col items-center gap-3">

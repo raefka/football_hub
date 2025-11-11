@@ -227,22 +227,33 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
   } catch (error ) {
     return c.text('Error login: ' + error, 500)
   }
-}).post('/api/logout', (c) =>{
-  deleteCookie(c,'authToken',{
-    path:'/',
-    secure:false,
-    sameSite:'Lax',
-    httpOnly:true
-  })
+}).post('/api/logout', async(c) =>{
+  const {id} = await c.req.json();
 
-  deleteCookie(c,'refreshToken',{
-    path:'/',
-    secure:false,
-    sameSite:'Lax',
-    httpOnly:true
-  })
+  try {
+        deleteCookie(c,'authToken',{
+        path:'/',
+        secure:false,
+        sameSite:'Lax',
+        httpOnly:true
+      })
 
-  return c.json({message:'Logout succesful'});
+      deleteCookie(c,'refreshToken',{
+        path:'/',
+        secure:false,
+        sameSite:'Lax',
+        httpOnly:true
+      })
+
+      await prisma.refreshToken.delete({
+        where:{userId:id}
+      });
+
+      return c.json({message:'Logout succesful'});
+  } catch (error) {
+      return c.json({message:'Error logging out', status: 500});
+  }
+ 
 }).post('/api/refresh', async (c) => {
   const refreshToken = getCookie(c, 'refreshToken');
   console.log('Refresh token:', refreshToken);
