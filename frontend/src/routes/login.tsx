@@ -4,7 +4,7 @@ import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import axios from "axios";
-import { UserStore, type User } from "../../stores/UserStore";
+import { UserStore } from "../../stores/UserStore";
 import { GoogleLogin } from "@react-oauth/google";
 
 export const Route = createFileRoute("/login")({

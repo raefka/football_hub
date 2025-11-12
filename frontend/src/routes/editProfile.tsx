@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { z } from "zod";
-import { Camera, Trash2, UserPen } from "lucide-react";
+import { Camera, ShieldCheck, ShieldX, Trash2, UserPen } from "lucide-react";
 import { isAuthenticated } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { UserStore } from "../../stores/UserStore";
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/editProfile")({
 });
 
 function RouteComponent() {
-  const [image, setImage] = useState("");
   const { currentUser } = UserStore((state) => state);
+  const [image, setImage] = useState(currentUser.image || "");
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -129,11 +129,24 @@ function RouteComponent() {
                   </Button>
                 </div>
                 <div className="flex flex-col gap-4 w-full bg-white shadow-sm shadow-slate-400 p-4 rounded-2xl mr-2">
-                  <div className="flex items-center gap-2">
-                    <UserPen className="stroke-green-500" />
-                    <span className="font-Smooch font-normal text-xl ">
-                      Profile information
-                    </span>
+                  <div className="flex  justify-between">
+                    <div className="flex items-center gap-2">
+                      <UserPen className="stroke-green-500" />
+                      <span className="font-Smooch font-normal text-xl ">
+                        Profile information
+                      </span>
+                    </div>
+                    {currentUser.isVerified ? (
+                      <div className="bg-green-500 rounded-xl p-2 flex items-center gap-2">
+                         <ShieldCheck  className="stroke-white" />
+                         <span className="text-white font-semibold">Account Verified</span>
+                      </div>
+                    ):(
+                      <div className="bg-red-500 rounded-xl p-2 flex items-center gap-2">
+                         <ShieldX  className="stroke-white" />
+                         <span className="text-white font-semibold">Account not Verified</span>
+                      </div>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-8 w-full">
                     <FormField
@@ -193,7 +206,7 @@ function RouteComponent() {
                       )}
                     />
 
-                    <FormField
+                    {currentUser.provider == 'self' && (<FormField
                       control={form.control}
                       name="password"
                       render={({ field }) => (
@@ -209,8 +222,10 @@ function RouteComponent() {
                           <FormMessage />
                         </FormItem>
                       )}
-                    />
+                    />)}
                   </div>
+
+                  {!currentUser.isVerified && (<Button className="bg-green-600 text-white font-semibold p-2 rounded-2xl w-fit">Verify Email</Button>)}
 
                   <Button
                     type="submit"

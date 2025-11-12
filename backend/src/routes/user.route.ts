@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { UserValidator } from "../schemas/user-schemas.js";
 import { PrismaClient } from "../../generated/prisma/index.js";
 import bcrypt from 'bcrypt'
+import { deleteCookie } from "hono/cookie";
 
 
 
@@ -92,13 +93,31 @@ user.delete('/api/deleteuser/:id',async (c) =>{
     try {
         await prisma.user.delete({
             where:{id:parseInt(userId)}
-        })
+        });
+
+         deleteCookie(c,'authToken',{
+                path:'/',
+                secure:false,
+                sameSite:'Lax',
+                httpOnly:true
+              })
+        
+              deleteCookie(c,'refreshToken',{
+                path:'/',
+                secure:false,
+                sameSite:'Lax',
+                httpOnly:true
+              })
+        
+              await prisma.refreshToken.delete({
+                where:{userId:parseInt(userId)}
+              });
 
         return c.json({
             message: 'User deleted successfully',
         })
     } catch (error) {
-        
+        return c.json('Error deleting user:',{status:500});
     }
 })
 

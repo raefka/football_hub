@@ -7,7 +7,9 @@ export type User = {
     firstName:string;
     lastName:string;
     role:string;
-    image:string
+    image:string;
+    isVerified: boolean;
+    provider:string;
 }
 type UserStoreState = {
     currentUser: User;
@@ -17,9 +19,13 @@ type UserStoreState = {
 export const UserStore = create<UserStoreState>()(
     persist(
         (set) =>({
-            currentUser:  { id: 0, email: '', firstName: '', lastName: '', role: '', image: '' },
+            currentUser:  { id: 0, email: '', firstName: '', lastName: '', role: '', image: '', isVerified: false, provider: '' },
             setCurrentUser:(user: User) => set({ currentUser: user }),
-            removeCurrentUser: () => set({ currentUser: { id: 0, email: '', firstName: '', lastName: '', role: '', image: '' } })
+            removeCurrentUser: () => set({ currentUser: {
+                id: 0, email: '', firstName: '', lastName: '', role: '', image: '',
+                isVerified: false,
+                provider: ''
+            } })
         }),
     {
       name: 'current-user-store',
