@@ -54,12 +54,12 @@ const Navbar = () => {
           </div>
         ):(
           <div className="flex items-center gap-3">
-            <Button className="p-4 bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
+            <a href="/login" className="p-2 rounded-2xl bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600" >
               Login
-            </Button>
-            <Button className="p-4 text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
+            </a>
+            <a href="/signup" className="p-2 rounded-2xl text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
               Sign up
-            </Button>
+            </a>
           </div>
 
         )}
@@ -96,12 +96,12 @@ const Navbar = () => {
           </div>
         ):(
           <div className="flex flex-col items-center gap-3">
-            <Button className="p-4 bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
+            <a href="/login" className="p-2 rounded-2xl bg-green-500 text-white font-bold font-Smooch text-xl hover:bg-green-600">
               Login
-            </Button>
-            <Button className="p-4 text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
+            </a>
+            <a href="/signup" className="p-2 rounded-2xl text-green-500 bg-white font-bold font-Smooch text-xl hover:bg-slate-100">
               Sign up
-            </Button>
+            </a>
           </div>
 
         )}

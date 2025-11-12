@@ -58,7 +58,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
 
     return c.json({
       message:'user created successfully',
-      user: {id:user.id , email : user.email}
+      user: {id:user.id , email : user.email , role: user.role, firstName: user.first_Name, lastName: user.last_Name, image: user.image, isVerified :user.isVerified, provider:user.provider}
     })
   } catch (error) {
     return c.text('Error creating user: ' + error, 500)
@@ -113,7 +113,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
 
     return c.json({
       message:'user created successfully',
-      user: {id:newUser.id , email : newUser.email}
+      user: {id:newUser.id , email : newUser.email , role: newUser.role, firstName: newUser.first_Name, lastName: newUser.last_Name, image: newUser.image, isVerified :newUser.isVerified, provider:newUser.provider}
     })
 
 
@@ -169,7 +169,7 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
 
     return c.json({
       message:'login successful',
-      user: {id:user.id , email : user.email , role: user.role, firstName: user.first_Name, lastName: user.last_Name, image: user.image}
+      user: {id:user.id , email : user.email , role: user.role, firstName: user.first_Name, lastName: user.last_Name, image: user.image, isVerified :user.isVerified, provider:user.provider}
     })
 
 

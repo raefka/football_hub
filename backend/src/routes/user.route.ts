@@ -108,10 +108,6 @@ user.delete('/api/deleteuser/:id',async (c) =>{
                 sameSite:'Lax',
                 httpOnly:true
               })
-        
-              await prisma.refreshToken.delete({
-                where:{userId:parseInt(userId)}
-              });
 
         return c.json({
             message: 'User deleted successfully',

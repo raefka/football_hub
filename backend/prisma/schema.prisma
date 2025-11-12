@@ -47,7 +47,7 @@ model User{
 model RefreshToken {
   id Int @id @default(autoincrement())
   token String
-  user User @relation(fields:[userId],references: [id])
+  user User @relation(fields:[userId],references: [id], onDelete: Cascade)
   userId Int @unique
 }
 
@@ -64,7 +64,7 @@ model Post{
   image String?
   created_At DateTime @default(now())
   status     Status   @default(pending)
-  author User @relation(fields: [authorId], references: [id])
+  author User @relation(fields: [authorId], references: [id] , onDelete: Cascade)
   authorId Int
   comments Comment[]
 }
@@ -74,9 +74,9 @@ model Comment {
   parentId Int?
   content String
   created_At DateTime @default(now())
-  post Post @relation(fields: [postId], references: [id])
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
   postId Int
-  author User @relation(fields: [authorId], references: [id])
+  author User @relation(fields: [authorId], references: [id], onDelete:Cascade)
   authorId Int
 }
 
@@ -85,7 +85,7 @@ model Poll{
   content String
   expire_At DateTime
   options String[]
-  author User @relation(fields:[authorId], references: [id])
+  author User @relation(fields:[authorId], references: [id], onDelete: Cascade)
   authorId Int
   votes Vote[]
 }
@@ -95,10 +95,10 @@ model Vote {
   optionIndex Int
   created_At DateTime @default(now())
 
-  poll   Poll @relation(fields: [pollId], references: [id])
+  poll   Poll @relation(fields: [pollId], references: [id], onDelete: Cascade)
   pollId Int
 
-  voter   User @relation(fields: [voterId], references: [id])
+  voter   User @relation(fields: [voterId], references: [id], onDelete: Cascade)
   voterId Int
 
   @@unique([pollId, voterId])

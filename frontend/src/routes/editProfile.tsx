@@ -1,6 +1,6 @@
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,9 @@ export const Route = createFileRoute("/editProfile")({
 
 function RouteComponent() {
   const { currentUser } = UserStore((state) => state);
+  const removeCurrentUser = (UserStore as any).getState?.().removeCurrentUser ?? (() => {});
   const [image, setImage] = useState(currentUser.image || "");
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,6 +52,21 @@ function RouteComponent() {
       image: currentUser.image,
     },
   });
+
+  const DeleteMutation = useMutation({
+    mutationFn: async() =>{
+      const response = await axios.delete(`http://localhost:4000/users/api/deleteuser/${currentUser.id}`, { withCredentials: true });
+
+      return response.data;
+    },
+    onSuccess:() =>{
+      toast.success('Account deleted successfully');
+      removeCurrentUser();
+      router.navigate({to:'/'});
+    },onError: () =>{
+      toast.error('Error deleting account');
+    }
+  })
 
   const formMutation = useMutation({
     mutationFn: async (updateData: z.infer<typeof formSchema>) => {
@@ -93,7 +110,7 @@ function RouteComponent() {
                   <FormField
                     control={form.control}
                     name="image"
-                    render={({ field }) => (
+                    render={() => (
                       <FormItem>
                         <FormLabel>
                           <div className="flex items-center gap-2">
@@ -123,7 +140,7 @@ function RouteComponent() {
                     setImage={setImage}
                     type="one"
                   />
-                  <Button className="text-xl font-bold font-Smooch bg-red-500 text-white hover:text-white hover:bg-red-600 w-fit flex items-center justify-center">
+                  <Button className="text-xl font-bold font-Smooch bg-red-500 text-white hover:text-white hover:bg-red-600 w-fit flex items-center justify-center" onClick={() => DeleteMutation.mutate()}>
                     <Trash2 className="size-9" />
                     <span>Delete account</span>
                   </Button>
