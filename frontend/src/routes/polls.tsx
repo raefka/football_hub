@@ -1,3 +1,4 @@
+import AddPoll from "@/components/shared/AddPoll";
 import Friends from "@/components/shared/Friends";
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
@@ -20,6 +21,10 @@ function RouteComponent() {
           <UserInfo/>
 
           <div className="flex flex-col gap-3">
+            <div className="flex justify-between">
+               <span className="font-bold text-2xl">Polls</span>
+               <AddPoll/>
+            </div>
             <div className="flex flex-col gap-3 p-6 w-[650px] h-fit bg-white shadow-sm shadow-slate-400 rounded-3xl">
               <div className="flex items-center gap-3 ">
                 <img

@@ -18,7 +18,7 @@ poll.post('/addPoll',async(c) =>{
 
         return c.json({message:"poll added successfully"},200)
     } catch (error) {
-        
+        return c.json({ message: "Error adding poll" }, 500);
     }
 });
 
