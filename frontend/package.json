@@ -37,6 +37,7 @@
     "react-dom": "19.1.1",
     "react-hook-form": "^7.62.0",
     "react-hot-toast": "^2.6.0",
+    "react-infinite-scroll-component": "^6.1.0",
     "swiper": "^11.2.10",
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7",

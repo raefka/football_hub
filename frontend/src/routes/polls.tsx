@@ -2,155 +2,84 @@ import AddPoll from "@/components/shared/AddPoll";
 import Friends from "@/components/shared/Friends";
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
-import  UserInfo from "@/components/shared/UserInfo";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
+import UserInfo from "@/components/shared/UserInfo";
+
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import InfiniteScroll from "react-infinite-scroll-component";
+
+import axios from "axios";
+import PollCard from "@/components/shared/PollCard";
 
 export const Route = createFileRoute("/polls")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    queryKey: ["polls"],
+    queryFn: async ({ pageParam = 0 }) => {
+      const res = await axios.get(
+        `http://localhost:4000/polls/getPoll/${pageParam}`,
+        { withCredentials: true }
+      );
+      return res.data;
+    },
+    getNextPageParam: (lastPage) => lastPage.nextCursor,
+    initialPageParam: 0
+  });
+
+  const polls = data?.pages.flatMap((page) => page.polls) || [];
+
   return (
     <div className="bg-slate-50 flex flex-col gap-5">
       <Navbar />
+
       <div className="flex gap-5 w-full">
         <Sidebar />
-        <div className="flex-1 w-auto flex gap-3">
-          <UserInfo/>
+
+        <div className="flex-1 flex gap-3">
+          <UserInfo />
 
           <div className="flex flex-col gap-3">
             <div className="flex justify-between">
-               <span className="font-bold text-2xl">Polls</span>
-               <AddPoll/>
-            </div>
-            <div className="flex flex-col gap-3 p-6 w-[650px] h-fit bg-white shadow-sm shadow-slate-400 rounded-3xl">
-              <div className="flex items-center gap-3 ">
-                <img
-                  src="/loginimage.jpg"
-                  alt="image"
-                  className="size-9 rounded-full "
-                />
-                <div className="flex flex-col">
-                  <span className="font-bold font-Smooch text-xl">
-                    Raef kacem
-                  </span>
-                  <span className="text-md text-slate-400 font-Smooch font-semibold">
-                    2 hours ago
-                  </span>
-                </div>
-              </div>
-
-              <p className="font-Smooch font-nomral text-justify">
-                🔥 WHAT A MATCH! to predict for this day between man city and
-                man united ⚽ give your vote for this match
-              </p>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between">
-                  <span className="font-Smooch font-semibold">
-                    Man city Win
-                  </span>
-                  <span className="font-Smooch font-semibold text-cyan-500 ">
-                    65%
-                  </span>
-                </div>
-                <Progress value={65} />
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between">
-                  <span className="font-Smooch font-semibold">
-                    Man united Win
-                  </span>
-                  <span className="font-Smooch font-semibold text-cyan-500 ">
-                    25%
-                  </span>
-                </div>
-                <Progress value={25} />
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between">
-                  <span className="font-Smooch font-semibold">
-                    Draw
-                  </span>
-                  <span className="font-Smooch font-semibold text-cyan-500 ">
-                    10%
-                  </span>
-                </div>
-                <Progress value={10} />
-              </div>
-
-              <Button className="bg-green-500 text-white font-bold font-Smooch text-xl p-4 rounded-xl hover:bg-green-700 w-fit">Vote</Button>
+              <span className="font-bold text-2xl">Polls</span>
+              <AddPoll />
             </div>
 
-            <div className="flex flex-col gap-3 p-6 w-[650px] h-fit bg-white shadow-sm shadow-slate-400 rounded-3xl">
-              <div className="flex items-center gap-3 ">
-                <img
-                  src="/loginimage.jpg"
-                  alt="image"
-                  className="size-9 rounded-full "
-                />
-                <div className="flex flex-col">
-                  <span className="font-bold font-Smooch text-xl">
-                    Raef kacem
-                  </span>
-                  <span className="text-md text-slate-400 font-Smooch font-semibold">
-                    2 hours ago
-                  </span>
-                </div>
+            <InfiniteScroll
+              dataLength={polls.length}
+              next={() => fetchNextPage()}
+              hasMore={Boolean(hasNextPage)}
+              loader={
+                <p className="text-center font-semibold text-slate-500">
+                  Loading more polls...
+                </p>
+              }
+              endMessage={
+                <p className="text-center font-semibold text-slate-400">
+                  No more polls to load.
+                </p>
+              }
+            >
+              <div className="flex flex-col gap-4">
+                {polls.map((poll: any) => (
+                  <PollCard
+                    key={poll.id}
+                    created_At={poll.created_At}
+                    content={poll.description}
+                    options={poll.options}
+                  />
+                ))}
               </div>
-
-              <p className="font-Smooch font-nomral text-justify">
-                🔥 WHAT A MATCH! to predict for this day between man city and
-                man united ⚽ give your vote for this match
-              </p>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between">
-                  <span className="font-Smooch font-semibold">
-                    Man city Win
-                  </span>
-                  <span className="font-Smooch font-semibold text-cyan-500 ">
-                    65%
-                  </span>
-                </div>
-                <Progress value={65} />
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between">
-                  <span className="font-Smooch font-semibold">
-                    Man united Win
-                  </span>
-                  <span className="font-Smooch font-semibold text-cyan-500 ">
-                    25%
-                  </span>
-                </div>
-                <Progress value={25} />
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex justify-between">
-                  <span className="font-Smooch font-semibold">
-                    Draw
-                  </span>
-                  <span className="font-Smooch font-semibold text-cyan-500 ">
-                    10%
-                  </span>
-                </div>
-                <Progress value={10} />
-              </div>
-
-              <Button className="bg-green-500 text-white font-bold font-Smooch text-xl p-4 rounded-xl hover:bg-green-700 w-fit">Vote</Button>
-            </div>
+            </InfiniteScroll>
           </div>
 
-        <Friends/>
-
-          
+          <Friends />
         </div>
       </div>
     </div>

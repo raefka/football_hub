@@ -164,7 +164,7 @@ const AddPoll = () => {
                 </FormItem>
               )}
             />
-            <Button type="submit">Submit</Button>
+            <Button type="submit" disabled={PollMutation.isPending} className="font-bold text-xl text-white bg-green-500 p-3 rounded-3xl">{PollMutation.isPending ? "Submitting..." : "Submit"}</Button>
           </form>
         </Form>
       </DialogContent>

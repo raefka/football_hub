@@ -23,10 +23,22 @@ poll.post('/addPoll',async(c) =>{
 });
 
 
-poll.get('/poll',async(c) =>{
+poll.get('/getPoll/:cursor',async(c) =>{
+    const cursor = parseInt(c.req.param('cursor'));
     try {
-        const polls = await prisma.poll.findMany();
-        return c.json(polls, 200);
+        const polls = await prisma.poll.findMany({
+            skip:cursor,
+            take:3,
+        });
+
+        const poll = polls[polls.length - 1];
+        const nextCursor = poll?.id || null;
+        const hasMore = polls.length === 3;
+        return c.json({
+            polls,
+            nextCursor,
+            hasMore
+        }, 200);
     } catch (error) {
         return c.json({ message: "Error fetching polls" }, 500);
     }
