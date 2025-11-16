@@ -1,5 +1,5 @@
 import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
+import AddVote from "./AddVote";
 
 
 interface PollCardProps {
@@ -35,9 +35,7 @@ export default function PollCard({  content, created_At, options }: PollCardProp
         </div>
       ))}
 
-      <Button className="bg-green-500 text-white font-bold font-Smooch text-xl p-4 rounded-xl hover:bg-green-700 w-fit">
-        Vote
-      </Button>
+      <AddVote options={options} />
     </div>
   );
 }

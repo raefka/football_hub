@@ -44,5 +44,21 @@ poll.get('/getPoll/:cursor',async(c) =>{
     }
 });
 
+poll.post('vote/:pollId', async(c) =>{
+    const pollId = parseInt(c.req.param('pollId'));
+    const {option,voterId} = await c.req.json();
+
+try {
+    await prisma.vote.create({
+        data:{
+            option,
+            pollId,
+            voterId: parseInt(voterId)
+        }
+    })
+} catch (error) {
+    
+}})
+
 export default poll;
 

@@ -93,7 +93,7 @@ model Poll{
 
 model Vote {
   id Int @id @default(autoincrement())
-  optionIndex Int
+  option String
   created_At DateTime @default(now())
 
   poll   Poll @relation(fields: [pollId], references: [id], onDelete: Cascade)
