@@ -73,6 +73,7 @@ function RouteComponent() {
                     created_At={poll.created_At}
                     content={poll.description}
                     options={poll.options}
+                    pollId={poll.id}
                   />
                 ))}
               </div>

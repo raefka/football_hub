@@ -11,7 +11,6 @@ import {
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -27,21 +26,41 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { UserStore } from "../../../stores/UserStore";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { useState } from "react";
 
 const formSchema = z.object({
-  username: z.string().min(2).max(50),
+  option: z.string(),
 });
 
-const AddVote = ({options}: {options: string[]}) => {
+const AddVote = ({options,pollId}: {options: string[],pollId:number}) => {
+  const {currentUser} = UserStore((state) => state);
+  const [option,setOption] = useState("");
+
+  const VoteMutation= useMutation({
+    mutationFn: async ({option, voterId, pollId}: {option: z.infer<typeof formSchema>, voterId:number, pollId:number}) => {
+      const response = await axios.post(`http://localhost:4000/polls/vote/${pollId}`,{option,voterId},{withCredentials:true});
+      return response.data;
+    },
+    onSuccess: () =>{
+      toast.success('Vote added successfully')
+    },
+    onError: ()=>{
+      toast.error('Error adding vote');
+    }
+  })
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "",
+      option: "",
     },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    VoteMutation.mutate({ option: values, voterId: currentUser.id, pollId });
   }
   return (
     <Dialog>
@@ -49,7 +68,7 @@ const AddVote = ({options}: {options: string[]}) => {
         <DialogTrigger asChild>
           <Button
             variant="outline"
-            className="bg-green-500 p-2 rounded-2xl font-semibold text-lg"
+            className="bg-green-500 hover:bg-green-600 text-white hover:text-white p-2 rounded-2xl font-semibold text-lg"
           >
             Vote
           </Button>
@@ -66,14 +85,14 @@ const AddVote = ({options}: {options: string[]}) => {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <FormField
                 control={form.control}
-                name="username"
-                render={({ field }) => (
+                name="option"
+                render={() => (
                   <FormItem>
                     <FormLabel>Choose the option</FormLabel>
                     <FormControl>
-                      <Select {...field}>
+                      <Select defaultValue={option} onValueChange={(value)=> setOption(value)}>
                         <SelectTrigger className="w-[180px]">
-                          <SelectValue placeholder="Theme" />
+                          <SelectValue placeholder="Option" />
                         </SelectTrigger>
                         <SelectContent>
                             {options.map((opt, index) => (
@@ -86,7 +105,7 @@ const AddVote = ({options}: {options: string[]}) => {
                   </FormItem>
                 )}
               />
-              <Button type="submit">Submit</Button>
+              <Button type="submit" className="bg-green-500 rounded-2xl text-white hover:bg-green-600 hover:text-white " disabled={VoteMutation.isPending}>{VoteMutation.isPending ? 'voting...' : 'Vote'}</Button>
             </form>
           </Form>
         </DialogContent>

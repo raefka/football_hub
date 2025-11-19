@@ -3,12 +3,13 @@ import AddVote from "./AddVote";
 
 
 interface PollCardProps {
+  pollId:number;
   content: string;
   created_At: string;
   options: string[];
 }
 
-export default function PollCard({  content, created_At, options }: PollCardProps) {
+export default function PollCard({ pollId ,content, created_At, options }: PollCardProps) {
   return (
     <div className="flex flex-col gap-3 p-6 w-[650px] bg-white shadow-sm shadow-slate-400 rounded-3xl">
       <div className="flex items-center gap-3">
@@ -35,7 +36,7 @@ export default function PollCard({  content, created_At, options }: PollCardProp
         </div>
       ))}
 
-      <AddVote options={options} />
+      <AddVote options={options} pollId={pollId} />
     </div>
   );
 }
