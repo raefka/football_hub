@@ -100,6 +100,38 @@ post.get('/ownPosts/:id' , async(c) =>{
     } catch (error) {
         return c.json({message: "Error fetching own posts"}, 500);
     }
+});
+
+
+post.get('/postsInfo', async(c) =>{
+    try {
+        const acceptedPostsCount = await prisma.post.count({
+            where:{
+                status:'accepted'
+            }
+        });
+
+        const pendingPostsCount = await prisma.post.count({
+            where:{
+                status:'pending'
+            }
+        });
+
+        const RedusedPostsCount = await prisma.post.count({
+            where:{
+                status:'refused'
+            }
+        });
+
+          return c.json({
+            acceptedPostsCount,
+            pendingPostsCount,
+            RedusedPostsCount
+          },200);
+
+    } catch (error) {
+        return c.json({message:"Error fetching psots info data"},500);
+    }
 })
 
 export default post;
