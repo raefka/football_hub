@@ -69,9 +69,12 @@ post.get('/pendingPosts',async (c) =>{
     }
 });
 
-post.get('/acceptedPosts' ,async (c) =>{
+post.get('/acceptedPosts/:cursor' ,async (c) =>{
+    const cursor = parseInt(c.req.param('cursor'));
     try {
         const acceptedPosts = await prisma.post.findMany({
+            skip:cursor,
+            take:3,
             where: {
                 status:'accepted'
             },
@@ -80,7 +83,11 @@ post.get('/acceptedPosts' ,async (c) =>{
             }
         });
 
-        return c.json(acceptedPosts,200);
+        const post = acceptedPosts[acceptedPosts.length - 1];
+        const nextCursor = post?.id || null;
+        const hasMore = acceptedPosts.length === 3;
+
+        return c.json({acceptedPosts,nextCursor,hasMore},200);
     } catch (error) {
         return c.json({message: "Error fetching accepted posts"}, 500);
     }

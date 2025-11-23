@@ -1,110 +1,83 @@
 import CreatePost from "@/components/shared/CreatePost";
-import  Friends from "@/components/shared/Friends";
+import Friends from "@/components/shared/Friends";
 import Navbar from "@/components/shared/Navbar";
+import Post from "@/components/shared/Post";
 import Sidebar from "@/components/shared/Sidebar";
 import UserInfo from "@/components/shared/UserInfo";
 import { isAuthenticated } from "@/lib/utils";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Heart, MessageCircle } from "lucide-react";
+import axios from "axios";
+import InfiniteScroll from "react-infinite-scroll-component";
+
+
+type PostProps = {
+    id:number;
+    content:string;
+    image?:string;
+    authorId:number;
+    created_At:string;
+    status:string;
+}
 
 export const Route = createFileRoute("/posts")({
-  loader:() => isAuthenticated(),
+  loader: () => isAuthenticated(),
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const { data, fetchNextPage, hasNextPage } = useInfiniteQuery({
+    queryKey: ["AcceptedPosts"],
+    queryFn: async ({ pageParam = 0 }) => {
+      const res = await axios.get(
+        `http://localhost:4000/posts/acceptedPosts/${pageParam}`,
+        { withCredentials: true }
+      );
+      return res.data;
+    },
+    getNextPageParam: (lastPage) => lastPage.nextCursor,
+    initialPageParam: 0,
+  });
+
+  const posts = data?.pages.flatMap((page) => page.acceptedPosts) || [];
+
   return (
     <div className="bg-slate-50 flex flex-col gap-5">
       <Navbar />
       <div className="flex gap-5 w-full">
         <Sidebar />
         <div className="flex-1 w-auto flex gap-3">
-          <UserInfo/>
+          <UserInfo />
 
           <div className="flex flex-col gap-3">
-            <CreatePost/>
-            <div className="flex flex-col gap-4 max-w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
-              <div className="flex items-center gap-3 ">
-                <img
-                  src="/loginimage.jpg"
-                  alt="image"
-                  className="size-9 rounded-full "
-                />
-                <div className="flex flex-col">
-                  <span className="font-bold font-Smooch text-xl">
-                    Raef kacem
-                  </span>
-                  <span className="text-md text-slate-400 font-Smooch font-semibold">
-                    2 hours ago
-                  </span>
-                </div>
-              </div>
-              <p className="font-Smooch font-nomral text-justify">
-                🔥 WHAT A MATCH! Manchester City vs Arsenal ends 2-1 with a
-                stunning last-minute winner! ⚽
-              </p>
-              <img
-                src="/carouselImage2.jpg"
-                alt="image"
-                className="rounded-3xl w-full h-[350px] object-fill"
-              />
-              <div className="flex itmes-center gap-7 ml-5">
-                <div className="flex itms-center gap-1">
-                  <Heart className="stroke-red-500 size-6" />
-                  <span className="text-red-500 font-Smooch text-lg">
-                    950 Likes
-                  </span>
-                </div>
+            <CreatePost />
 
-                <div className="flex itms-center gap-1">
-                  <MessageCircle />
-                  <span className="font-Smooch text-lg">12 Comments</span>
-                </div>
+            <InfiniteScroll
+              dataLength={posts.length}
+              next={() => fetchNextPage()}
+              hasMore={Boolean(hasNextPage)}
+              loader={
+                <p className="text-center font-semibold text-slate-500">
+                  Loading more posts...
+                </p>
+              }
+              endMessage={
+                <p className="text-center font-semibold text-slate-400">
+                  No more posts to load.
+                </p>
+              }
+            >
+              <div className="flex flex-col gap-4">
+                {posts.map((post: PostProps) => (
+                  <Post
+                    {...post} key={post.id}
+                  />
+                ))}
               </div>
-            </div>
-
-            <div className="flex flex-col gap-4 max-w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
-              <div className="flex items-center gap-3 ">
-                <img
-                  src="/loginimage.jpg"
-                  alt="image"
-                  className="size-9 rounded-full "
-                />
-                <div className="flex flex-col">
-                  <span className="font-bold font-Smooch text-xl">
-                    Raef kacem
-                  </span>
-                  <span className="text-md text-slate-400 font-Smooch font-semibold">
-                    2 hours ago
-                  </span>
-                </div>
-              </div>
-              <p className="font-Smooch font-nomral text-justify">
-                🔥 WHAT A MATCH! Manchester City vs Arsenal ends 2-1 with a
-                stunning last-minute winner! ⚽
-              </p>
-              <img
-                src="/carouselImage2.jpg"
-                alt="image"
-                className="rounded-3xl w-full h-[350px] object-fill"
-              />
-              <div className="flex itmes-center gap-7 ml-5">
-                <div className="flex itms-center gap-1">
-                  <Heart className="stroke-red-500 size-6" />
-                  <span className="text-red-500 font-Smooch text-lg">
-                    950 Likes
-                  </span>
-                </div>
-
-                <div className="flex itms-center gap-1">
-                  <MessageCircle />
-                  <span className="font-Smooch text-lg">12 Comments</span>
-                </div>
-              </div>
-            </div>
+            </InfiniteScroll>
           </div>
 
-          <Friends/>
+          <Friends />
         </div>
       </div>
     </div>
