@@ -11,7 +11,7 @@ interface PollCardProps {
 
 export default function PollCard({ pollId ,content, created_At, options }: PollCardProps) {
   return (
-    <div className="flex flex-col gap-3 p-6 w-[650px] bg-white shadow-sm shadow-slate-400 rounded-3xl">
+    <div className="flex flex-col gap-3 p-6 max-w-[650px] bg-white shadow-sm shadow-slate-400 rounded-3xl">
       <div className="flex items-center gap-3">
         <img src="/loginimage.jpg" alt="image" className="size-9 rounded-full" />
         <div className="flex flex-col">

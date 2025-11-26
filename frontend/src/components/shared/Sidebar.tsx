@@ -13,7 +13,7 @@ const Sidebar = () => {
   return (
     <div
       className={cn(
-        "bg-white shadow-xl rounded-r-3xl  h-screen relative transition-all duration-3000 ease-out",
+        "bg-white shadow-xl rounded-r-3xl  h-screen relative transition-all duration-3000 ease-out hidden md:block",
         expanding ? "w-fit p-8" : "w-20 p-5 "
       )}
     >
