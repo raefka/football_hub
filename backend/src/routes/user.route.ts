@@ -137,45 +137,46 @@ user.get('/api/getusers',async (c) =>{
 })
 
 
-user.get('api/usersInfo',async(c) =>{
-    try {
-        const users = await prisma.user.count({
-            where:{
-                role:'user'
-            }
-        });
-
-        const admins = await prisma.user.count({
-            where:{
-                role:'admin'
-            }
-        });
-
-        return c.json({users,admins},200);
-    } catch (error) {
-        return c.json({message:'failed to fetch users info'},500)
-    }
-});
-
-
-user.get('/api/users-last-month', async (c) => {
+user.get('api/usersInfo', async (c) => {
   try {
     const oneMonthAgo = new Date();
     oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
-    const users = await prisma.user.count({
-      where: {
-        created_At: {
-          gte: oneMonthAgo
+    const [usersCount, adminsCount, usersLastMonth] = await Promise.all([
+      prisma.user.count({
+        where: { role: 'user' }
+      }),
+      prisma.user.count({
+        where: { role: 'admin' }
+      }),
+      prisma.user.count({
+        where: {
+          created_At: {
+            gte: oneMonthAgo
+          }
         }
-      }
-    });
+      })
+    ]);
 
-    return c.json(users, 200);
+    return c.json(
+      {
+        users: usersCount,
+        admins: adminsCount,
+        usersLastMonth: usersLastMonth
+      },
+      200
+    );
   } catch (error) {
-    return c.json({ message: 'Error fetching users from last month', error }, 500);
+    console.error(error);
+    return c.json(
+      { message: 'Failed to fetch users info' },
+      500
+    );
   }
 });
+
+
+
 
 
 export default user;
