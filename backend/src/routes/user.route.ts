@@ -118,17 +118,9 @@ user.delete('/api/deleteuser/:id',async (c) =>{
 })
 
 user.get('/api/getusers',async (c) =>{
-    const firstName = c.req.query('firstName');
 
     try {
-        const users = await prisma.user.findMany({
-            where: {
-                first_Name: {
-                    contains: firstName,
-                    mode: 'insensitive'
-                }
-            }
-        });
+        const users = await prisma.user.findMany();
 
         return c.json(users);
     } catch (error) {
