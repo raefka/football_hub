@@ -109,6 +109,30 @@ post.get('/ownPosts/:id' , async(c) =>{
     }
 });
 
+post.get('allposts/:page', async (c) =>{
+   const page =  parseInt(c.req.param('page'));
+   const pageSize = 2;
+
+   try {
+     const posts = await prisma.post.findMany({
+        skip: (page - 1) * pageSize,
+        take:pageSize,
+        include:{
+            author:true
+        }
+     });
+
+     const totalPages = Math.ceil(await prisma.post.count() / pageSize);
+
+     return c.json({
+        posts,
+        totalPages,
+     },200);
+   } catch (error) {
+     return c.json({message: "Error fetching all posts"}, 500);
+   }
+})
+
 
 post.get('/postsInfo', async(c) =>{
     try {

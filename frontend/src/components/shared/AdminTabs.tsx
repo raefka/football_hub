@@ -1,5 +1,4 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 import {
   Table,
   TableBody,
@@ -8,88 +7,165 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { useState } from "react";
+
 import type { user } from "types/user.type";
+import type { PostsResponse } from "types/post.type";
+
 import { ReceiptText, Trash } from "lucide-react";
 
 const AdminTabs = () => {
+  const [page, setPage] = useState(1);
+  function formatDate(dateString: string) {
+  const date = new Date(dateString);
 
-  const {data,isLoading,error} = useQuery({
-    queryKey: ['users'],
-    queryFn: async () =>{
-      const response = await axios.get('http://localhost:4000/users/api/getusers');
-      return response.data;
-    }
-  })
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
 
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
 
-  const users :user[] = data || [];
+  return `${day}/${month}/${year} ${hours}:${minutes}`;
+}
 
-  if(isLoading){
-    return <div>Loading...</div>
-  }
+  const {
+    data: usersData,
+    isLoading: usersLoading,
+    error: usersError,
+  } = useQuery({
+    queryKey: ["users"],
+    queryFn: async () => {
+      const response = await axios.get("http://localhost:4000/users/api/getusers");
+      return response.data as user[];
+    },
+  });
 
-  if(error){
-    return <div>Error loading data</div>
-  }
+  const {
+    data: postsData,
+    isLoading: postsLoading,
+    error: postsError,
+  } = useQuery({
+    queryKey: ["posts", page],
+    queryFn: async ({ queryKey }) => {
+      const currentPage = queryKey[1];
+      const response = await axios.get(
+        `http://localhost:4000/posts/allposts/${currentPage}`
+      );
+      return response.data as PostsResponse;
+    },
+  });
+
+  const users = usersData || [];
+  const posts = postsData?.posts || [];
+  const totalPages = postsData?.totalPages || 1;
+
+  if (usersLoading || postsLoading) return <div>Loading...</div>;
+  if (usersError || postsError) return <div>Error loading data</div>;
 
   return (
     <div className="flex w-full max-w-6xl flex-col gap-6 ">
       <Tabs defaultValue="users">
         <TabsList>
-          <TabsTrigger value="users">users</TabsTrigger>
-          <TabsTrigger value="posts">posts</TabsTrigger>
+          <TabsTrigger value="users">Users</TabsTrigger>
+          <TabsTrigger value="posts">Posts</TabsTrigger>
         </TabsList>
+
         <TabsContent value="users">
           <Table className="bg-white">
             <TableHeader>
               <TableRow>
                 <TableHead>First Name</TableHead>
                 <TableHead>Last Name</TableHead>
-                <TableHead >Email</TableHead>
-                <TableHead >Actions</TableHead>
+                <TableHead>Email</TableHead>
+                <TableHead>Actions</TableHead>
               </TableRow>
             </TableHeader>
+
             <TableBody>
-              <TableRow>
-                {users.map((user) =>(
-                  <>
-                    <TableCell className="flex gap-2 items-center">
-                      <img src={user.image} alt="img" className="rounded-full size-9"  />
+              {users.map((user) => (
+                <TableRow key={user.id}>
+                  <TableCell>
+                    <div className="flex gap-2 items-center">
+                      <img src={user.image} className="rounded-full size-9" />
                       <span className="font-bold text-lg">{user.first_Name}</span>
-                    </TableCell>
-                    <TableCell className="font-bold text-lg">{user.last_Name}</TableCell>
-                    <TableCell className="font-bold text-lg">{user.email}</TableCell>
-                    <TableCell className="flex gap-2 items-center">
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="font-bold text-lg">{user.last_Name}</TableCell>
+                  <TableCell className="font-bold text-lg">{user.email}</TableCell>
+
+                  <TableCell>
+                    <div className="flex gap-2">
                       <ReceiptText className="bg-blue-500 p-2 stroke-white rounded-2xl size-9" />
-                      <Trash  className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
-                    </TableCell>
-                  </>
-                ))}
-              </TableRow>
+                      <Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
             </TableBody>
           </Table>
         </TabsContent>
+
         <TabsContent value="posts">
           <Table className="bg-white">
             <TableHeader>
               <TableRow>
-                <TableHead className="w-[100px]">Invoice</TableHead>
+                <TableHead>Creator Name</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Method</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead>Created At</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
+
             <TableBody>
-              <TableRow>
-                <TableCell className="font-medium">INV001</TableCell>
-                <TableCell>Paid</TableCell>
-                <TableCell>Credit Card</TableCell>
-                <TableCell className="text-right">$250.00</TableCell>
-              </TableRow>
+              {posts.map((post) => (
+                <TableRow key={post.id}>
+                  <TableCell>
+                    <div className="flex gap-2 items-center">
+                      <img src={post.author.image} className="rounded-full size-9" />
+                      <span className="font-bold text-lg">{post.author.first_Name} {post.author.last_Name}</span>
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="font-semibold text-lg">{post.status === 'pending' ? <span className="bg-orange-400 p-2 rounded-2xl text-white">{post.status} ...</span> : post.status === 'accepted' ? <span className="bg-green-400 p-2 rounded-2xl">{post.status}</span> : <span className="bg-red-400 p-2 rounded-2xl">{post.status}</span>}</TableCell>
+                  <TableCell className="font-bold text-lg">{formatDate(post.created_At)}</TableCell>
+
+                  <TableCell className="text-right">
+                    <div className="flex gap-2 justify-end">
+                      <ReceiptText className="bg-blue-500 p-2 stroke-white rounded-2xl size-9" />
+                      <Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
             </TableBody>
           </Table>
+
+          <div className="flex justify-between mt-4">
+            <button
+              disabled={page === 1}
+              onClick={() => setPage((p) => p - 1)}
+              className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+            >
+              Previous
+            </button>
+
+            <span className="font-bold">
+              Page {page} / {totalPages}
+            </span>
+
+            <button
+              disabled={page === totalPages}
+              onClick={() => setPage((p) => p + 1)}
+              className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+            >
+              Next
+            </button>
+          </div>
         </TabsContent>
       </Tabs>
     </div>
