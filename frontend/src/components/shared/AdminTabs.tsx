@@ -18,6 +18,7 @@ import type { PostsResponse } from "types/post.type";
 import { CircleX, ReceiptText, Trash } from "lucide-react";
 import PostInfo from "./PostInfo";
 import { formatDate } from "@/lib/utils";
+import DialogUserInfo from "./DialogUserInfo";
 
 const AdminTabs = () => {
   const [page, setPage] = useState(1);
@@ -91,7 +92,7 @@ const AdminTabs = () => {
 
                   <TableCell>
                     <div className="flex gap-2">
-                      <ReceiptText className="bg-blue-500 p-2 stroke-white rounded-2xl size-9" />
+                      <DialogUserInfo {...user} />
                       <Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
                     </div>
                   </TableCell>
