@@ -1,11 +1,11 @@
 import type { user } from "./user.type";
 
 export type PostsResponse = {
-    posts: Posts[];
+    posts: Post[];
     totalPages: number;
 }
 
-export type Posts ={
+export type Post ={
     id:number;
     content:string;
     image?:string;

@@ -15,22 +15,13 @@ import { useState } from "react";
 import type { user } from "types/user.type";
 import type { PostsResponse } from "types/post.type";
 
-import { ReceiptText, Trash } from "lucide-react";
+import { CircleX, ReceiptText, Trash } from "lucide-react";
+import PostInfo from "./PostInfo";
+import { formatDate } from "@/lib/utils";
 
 const AdminTabs = () => {
   const [page, setPage] = useState(1);
-  function formatDate(dateString: string) {
-  const date = new Date(dateString);
-
-  const day = String(date.getDate()).padStart(2, "0");
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const year = date.getFullYear();
-
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
-
-  return `${day}/${month}/${year} ${hours}:${minutes}`;
-}
+  
 
   const {
     data: usersData,
@@ -90,7 +81,7 @@ const AdminTabs = () => {
                 <TableRow key={user.id}>
                   <TableCell>
                     <div className="flex gap-2 items-center">
-                      <img src={user.image} className="rounded-full size-9" />
+                      <img src={user.image || "/loginimage.jpg"} className="rounded-full size-9" />
                       <span className="font-bold text-lg">{user.first_Name}</span>
                     </div>
                   </TableCell>
@@ -126,7 +117,7 @@ const AdminTabs = () => {
                 <TableRow key={post.id}>
                   <TableCell>
                     <div className="flex gap-2 items-center">
-                      <img src={post.author.image} className="rounded-full size-9" />
+                      <img src={post.author.image || "/loginimage.jpg"} className="rounded-full size-9" />
                       <span className="font-bold text-lg">{post.author.first_Name} {post.author.last_Name}</span>
                     </div>
                   </TableCell>
@@ -136,8 +127,8 @@ const AdminTabs = () => {
 
                   <TableCell className="text-right">
                     <div className="flex gap-2 justify-end">
-                      <ReceiptText className="bg-blue-500 p-2 stroke-white rounded-2xl size-9" />
-                      <Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
+                      <PostInfo {...post}/>
+                      <CircleX className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
                     </div>
                   </TableCell>
                 </TableRow>
