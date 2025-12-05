@@ -29,6 +29,9 @@ poll.get('/getPoll/:cursor',async(c) =>{
         const polls = await prisma.poll.findMany({
             skip:cursor,
             take:3,
+            where:{
+                expire:false
+            }
         });
 
         const poll = polls[polls.length - 1];
@@ -58,7 +61,52 @@ try {
     })
 } catch (error) {
     
-}})
+}});
+
+poll.get('/getVotes/:cursor', async (c) => {
+  const cursor = parseInt(c.req.param('cursor'));
+
+  try {
+    const polls = await prisma.poll.findMany({
+      skip: cursor,
+      take: 3,
+      include: {
+        votes: true, 
+      },
+      orderBy: { id: 'asc' }
+    });
+
+    const formatted = polls.map(poll => {
+      const optionCounts :{[key:string]: number} = {};
+      poll.options.forEach(opt => {
+        optionCounts[opt] = 0;
+      });
+
+      poll.votes.forEach(v => {
+        if (optionCounts[v.option] !== undefined) {
+          optionCounts[v.option] += 1;
+        }
+      });
+
+      return {
+        id: poll.id,
+        content: poll.content,
+        created_At: poll.created_At,
+        expire: poll.expire,
+        options: poll.options,
+        votesCount: optionCounts
+      };
+    });
+
+    const lastPoll = polls[polls.length - 1];
+    const nextCursor = lastPoll?.id || null;
+    const hasMore = polls.length === 3;
+
+    return c.json({ polls: formatted, nextCursor, hasMore }, 200);
+  } catch (error) {
+    return c.json({ message: "Error fetching polls" }, 500);
+  }
+});
 
 export default poll;
 

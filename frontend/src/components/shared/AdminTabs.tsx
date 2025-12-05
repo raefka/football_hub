@@ -12,29 +12,19 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useState } from "react";
 
-import type { user } from "types/user.type";
 import type { PostsResponse } from "types/post.type";
 
-import { CircleX, ReceiptText, Trash } from "lucide-react";
+import { CircleX, Trash } from "lucide-react";
 import PostInfo from "./PostInfo";
 import { formatDate } from "@/lib/utils";
 import DialogUserInfo from "./DialogUserInfo";
+import { useUser } from "@/hooks/UserHook";
 
 const AdminTabs = () => {
   const [page, setPage] = useState(1);
   
 
-  const {
-    data: usersData,
-    isLoading: usersLoading,
-    error: usersError,
-  } = useQuery({
-    queryKey: ["users"],
-    queryFn: async () => {
-      const response = await axios.get("http://localhost:4000/users/api/getusers");
-      return response.data as user[];
-    },
-  });
+  const {isLoading: usersLoading, error: usersError, data: usersData } = useUser();
 
   const {
     data: postsData,
