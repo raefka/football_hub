@@ -11,9 +11,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useState } from "react";
-
 import type { PostsResponse } from "types/post.type";
-
 import { CircleX, Trash } from "lucide-react";
 import PostInfo from "./PostInfo";
 import { formatDate } from "@/lib/utils";

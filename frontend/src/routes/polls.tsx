@@ -4,36 +4,22 @@ import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
 import UserInfo from "@/components/shared/UserInfo";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import InfiniteScroll from "react-infinite-scroll-component";
 
-import axios from "axios";
 import PollCard from "@/components/shared/PollCard";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { usePolls, useVotes } from "@/hooks/PollHook";
 
 export const Route = createFileRoute("/polls")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const {
-    data,
-    fetchNextPage,
-    hasNextPage,
-  } = useInfiniteQuery({
-    queryKey: ["polls"],
-    queryFn: async ({ pageParam = 0 }) => {
-      const res = await axios.get(
-        `http://localhost:4000/polls/getPoll/${pageParam}`,
-        { withCredentials: true }
-      );
-      return res.data;
-    },
-    getNextPageParam: (lastPage) => lastPage.nextCursor,
-    initialPageParam: 0
-  });
-
+  const {data, fetchNextPage, hasNextPage } = usePolls();
   const polls = data?.pages.flatMap((page) => page.polls) || [];
+  const {VotesData, fetchNextVotesPage, hasMoreVotes } = useVotes();
+  const votes = VotesData?.pages.flatMap((page) => page.polls) || [];
 
   return (
     <div className="bg-slate-50 flex flex-col gap-5">
@@ -51,33 +37,64 @@ function RouteComponent() {
               <AddPoll />
             </div>
 
-            <InfiniteScroll
-              dataLength={polls.length}
-              next={() => fetchNextPage()}
-              hasMore={Boolean(hasNextPage)}
-              loader={
-                <p className="text-center font-semibold text-slate-500">
-                  Loading more polls...
-                </p>
-              }
-              endMessage={
-                <p className="text-center font-semibold text-slate-400">
-                  No more polls to load.
-                </p>
-              }
-            >
-              <div className="flex flex-col gap-4">
-                {polls.map((poll: any) => (
-                  <PollCard
-                    key={poll.id}
-                    created_At={poll.created_At}
-                    content={poll.description}
-                    options={poll.options}
-                    pollId={poll.id}
-                  />
-                ))}
-              </div>
-            </InfiniteScroll>
+            <Tabs defaultValue="Existing polls" className="w-[400px]">
+              <TabsList>
+                <TabsTrigger value="Existing polls">Existing polls</TabsTrigger>
+                <TabsTrigger value="Finished polls">Finished polls</TabsTrigger>
+              </TabsList>
+              <TabsContent value="Existing polls">
+                <InfiniteScroll
+                  dataLength={polls.length}
+                  next={() => fetchNextPage()}
+                  hasMore={Boolean(hasNextPage)}
+                  loader={
+                    <p className="text-center font-semibold text-slate-500">
+                      Loading more polls...
+                    </p>
+                  }
+                  endMessage={
+                    <p className="text-center font-semibold text-slate-400">
+                      No more polls to load.
+                    </p>
+                  }
+                >
+                  <div className="flex flex-col gap-4">
+                    {polls.map((poll) => (
+                      <PollCard
+                        key={poll.id}
+                        {...poll}
+                      />
+                    ))}
+                  </div>
+                </InfiniteScroll>
+              </TabsContent>
+              <TabsContent value="Finished polls">
+                <InfiniteScroll
+                  dataLength={votes.length}
+                  next={() => fetchNextVotesPage()}
+                  hasMore={Boolean(hasMoreVotes)}
+                  loader={
+                    <p className="text-center font-semibold text-slate-500">
+                      Loading more polls...
+                    </p>
+                  }
+                  endMessage={
+                    <p className="text-center font-semibold text-slate-400">
+                      No more polls to load.
+                    </p>
+                  }
+                >
+                  <div className="flex flex-col gap-4">
+                    {votes.map((vote) => (
+                      <PollCard
+                        key={vote.id}
+                        {...vote}
+                      />
+                    ))}
+                  </div>
+                </InfiniteScroll>
+              </TabsContent>
+            </Tabs>
           </div>
 
           <Friends />

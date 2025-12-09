@@ -23,7 +23,7 @@ poll.post('/addPoll',async(c) =>{
 });
 
 
-poll.get('/getPoll/:cursor',async(c) =>{
+poll.get('/getPolls/:cursor',async(c) =>{
     const cursor = parseInt(c.req.param('cursor'));
     try {
         const polls = await prisma.poll.findMany({
