@@ -10,8 +10,10 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import PollCard from "@/components/shared/PollCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePolls, useVotes } from "@/hooks/PollHook";
+import { isAuthenticated } from "@/lib/utils";
 
 export const Route = createFileRoute("/polls")({
+  loader: () => isAuthenticated(),
   component: RouteComponent,
 });
 

@@ -29,6 +29,9 @@ poll.get('/getPolls/:cursor',async(c) =>{
         const polls = await prisma.poll.findMany({
             skip:cursor,
             take:3,
+            include:{
+              author:true
+            },
             where:{
                 expire:false
             }
@@ -63,6 +66,22 @@ try {
     
 }});
 
+
+poll.patch('/expirePoll/:pollId', async(c) =>{
+  const pollId = parseInt(c.req.param('pollId'));
+
+  try {
+    await prisma.poll.update({
+      where:{id:pollId},
+      data:{expire:true}
+    });
+
+    return c.json({message:"Poll expired successfully"},200);
+  } catch (error) {
+    return c.json({ message: "Error expiring poll" }, 500);
+  }
+})
+
 poll.get('/getVotes/:cursor', async (c) => {
   const cursor = parseInt(c.req.param('cursor'));
 
@@ -70,8 +89,12 @@ poll.get('/getVotes/:cursor', async (c) => {
     const polls = await prisma.poll.findMany({
       skip: cursor,
       take: 3,
+      where:{
+        expire: true
+      },
       include: {
         votes: true, 
+        author:true
       },
       orderBy: { id: 'asc' }
     });
@@ -93,6 +116,7 @@ poll.get('/getVotes/:cursor', async (c) => {
         content: poll.content,
         created_At: poll.created_At,
         expire: poll.expire,
+        author: poll.author,
         options: poll.options,
         votesCount: optionCounts
       };

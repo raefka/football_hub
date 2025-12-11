@@ -1,5 +1,6 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 
 export function usePolls () {
@@ -20,7 +21,7 @@ export function usePolls () {
 
 export function useVotes () {
     const { data:VotesData, fetchNextPage: fetchNextVotesPage, hasNextPage: hasMoreVotes } = useInfiniteQuery({
-        queryKey: ["polls"],
+        queryKey: ["votes"],
         queryFn: async ({ pageParam = 0 }) => {
           const res = await axios.get(
             `http://localhost:4000/polls/getVotes/${pageParam}`,
@@ -32,4 +33,25 @@ export function useVotes () {
         initialPageParam: 0,
       });
         return { VotesData, fetchNextVotesPage, hasMoreVotes };
+}
+
+
+export function useExpiration ({pollId}: {pollId:number}) {
+  const expirationMutation = useMutation({
+    mutationFn: async () => {
+      const response = await axios.patch(
+        `http://localhost:4000/polls/expirePoll/${pollId}`,
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+    onSuccess:() =>{
+      toast.success("Poll expired successfully");
+    },
+    onError:()=>{
+      toast.error('Error expiring poll');
+    }
+  });
+
+  return expirationMutation;
 }

@@ -6,7 +6,6 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 
 const queryClient = new QueryClient();
 const client_id = import.meta.env.VITE_CLIENT_ID;
-console.log(client_id)
 
 export const Route = createRootRoute({
   component: () => (

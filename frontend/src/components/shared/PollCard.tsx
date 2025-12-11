@@ -2,37 +2,44 @@ import { Progress } from "@/components/ui/progress";
 import AddVote from "./AddVote";
 import { formatDate } from "@/lib/utils";
 import { Button } from "../ui/button";
+import { Label } from "../ui/label";
+import type { user } from "types/user.type";
+import { useExpiration } from "@/hooks/PollHook";
+import { UserStore } from "../../../stores/UserStore";
 
 interface PollCardProps {
   pollId: number;
   content: string;
   created_At: string;
   expire: boolean;
+  author:user;
   options: string[];
   optionsCount?: { [key: string]: number };
 }
 
 export default function PollCard({
-  pollId,
+  id,
   content,
   created_At,
   expire,
+  author,
   options,
   optionsCount = {},
 }: PollCardProps) {
+  const expirationMutation = useExpiration({pollId: id});
+  const { currentUser } = UserStore((state) => state);
   return (
     <div className="flex flex-col gap-3 p-6 max-w-[650px] bg-white shadow-sm shadow-slate-400 rounded-3xl">
       <div className="flex items-center gap-3">
-        <img src="/loginimage.jpg" alt="image" className="size-9 rounded-full" />
+        <img src={author.image || "/loginimage.jpg"} alt="image" className="size-9 rounded-full" />
         <div className="flex flex-col">
-          <span className="font-bold font-Smooch text-xl">raef</span>
+          <span className="font-bold font-Smooch text-xl">{author.first_Name} {author.last_Name}</span>
           <span className="text-md text-slate-400 font-Smooch font-semibold">
             Created At: {formatDate(created_At)}
           </span>
         </div>
       </div>
-
-      {/* CONTENT */}
+    
       <p className="font-Smooch font-normal text-justify">{content}</p>
 
       {expire ? (
@@ -51,6 +58,7 @@ export default function PollCard({
         </div>
       ) : (
         <div className="flex flex-col gap-4">
+          <Label>Options</Label>
           {options.map((opt, index) => (
             <div className="flex flex-col gap-1" key={index}>
               <span className="font-Smooch font-semibold">{opt}</span>
@@ -60,10 +68,10 @@ export default function PollCard({
       )}
 
       <div className="flex gap-3 mt-3">
-        <AddVote options={options} pollId={pollId} />
-        <Button className="bg-orange-500 p-2 rounded-2xl font-bold text-md">
+        { !expire && <AddVote options={options} pollId={id} />}
+        { !expire && currentUser.id === author.id && <Button className="bg-orange-500 p-2 rounded-2xl font-bold text-md" onClick={()=> expirationMutation.mutate()}>
           Expire
-        </Button>
+        </Button>}
       </div>
     </div>
   );
