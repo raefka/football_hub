@@ -82,6 +82,20 @@ poll.patch('/expirePoll/:pollId', async(c) =>{
   }
 })
 
+poll.delete('/deletePoll/:pollId', async(c) =>{
+  const pollId = parseInt(c.req.param('pollId'));
+
+  try {
+    await prisma.poll.delete({
+      where:{id:pollId}
+    });
+
+    return c.json({message:"Poll deleted successfully"},200);
+  } catch (error) {
+    return c.json({message:"Error deleting poll"},500);
+  }
+})
+
 poll.get('/getVotes/:cursor', async (c) => {
   const cursor = parseInt(c.req.param('cursor'));
 

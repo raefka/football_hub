@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
 
@@ -37,6 +37,7 @@ export function useVotes () {
 
 
 export function useExpiration ({pollId}: {pollId:number}) {
+  const queryClient = useQueryClient();
   const expirationMutation = useMutation({
     mutationFn: async () => {
       const response = await axios.patch(
@@ -46,6 +47,8 @@ export function useExpiration ({pollId}: {pollId:number}) {
       return response.data;
     },
     onSuccess:() =>{
+      queryClient.invalidateQueries({ queryKey: ['polls'] });
+      queryClient.invalidateQueries({ queryKey: ['votes'] });
       toast.success("Poll expired successfully");
     },
     onError:()=>{
@@ -55,3 +58,25 @@ export function useExpiration ({pollId}: {pollId:number}) {
 
   return expirationMutation;
 }
+
+export function useDeletePoll ({pollId}: {pollId:number}) {
+   const queryClient = useQueryClient();
+  const deletePollMutation = useMutation({
+    mutationFn: async () =>{
+      const response = await axios.delete(`http://localhost:4000/polls/deletePoll/${pollId}`, { withCredentials: true });
+
+      return response.data;
+    },
+    onSuccess:()=>{
+      queryClient.invalidateQueries({ queryKey: ['polls'] });
+      queryClient.invalidateQueries({ queryKey: ['votes'] });
+      toast.success('Poll deleted successfully');
+    },
+    onError:()=>{
+      toast.error('Error deleting poll');
+    }
+  });
+
+  return deletePollMutation;
+}
+
