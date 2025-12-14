@@ -1,4 +1,5 @@
 import { Heart, MessageCircle } from "lucide-react";
+import Comments from "./Comments";
 
 type PostProps = {
     id:number;
@@ -38,11 +39,8 @@ const Post = ({ id, content, image, authorId, created_At, status }:PostProps) =>
           <Heart className="stroke-red-500 size-6" />
           <span className="text-red-500 font-Smooch text-lg">950 Likes</span>
         </div>
-
-        <div className="flex itms-center gap-1">
-          <MessageCircle />
-          <span className="font-Smooch text-lg">12 Comments</span>
-        </div>
+         
+        <Comments />
       </div>
     </div>
   );

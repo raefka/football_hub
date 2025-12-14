@@ -48,7 +48,7 @@ const CreatePost = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 max-w-[650px] h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
+    <div className="flex flex-col gap-4  max-w-[650px]  h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
       <span className="font-bold text-shadow text-2xl">Create a post</span>
 
       <div className="flex gap-3 w-full">

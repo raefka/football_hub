@@ -30,16 +30,16 @@ function RouteComponent() {
       <div className="flex gap-5 w-full">
         <Sidebar />
 
-        <div className="flex-1 flex gap-3">
+        <div className="flex-1 flex gap-3 max-w-6xl ">
           <UserInfo />
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 w-full lg:w-1/2 ">
             <div className="flex justify-between">
               <span className="font-bold text-2xl">Polls</span>
               <AddPoll />
             </div>
 
-            <Tabs defaultValue="Existing polls" className="w-[400px]">
+            <Tabs defaultValue="Existing polls" className="max-w-1/2">
               <TabsList>
                 <TabsTrigger value="Existing polls">Existing polls</TabsTrigger>
                 <TabsTrigger value="Finished polls">Finished polls</TabsTrigger>
@@ -60,7 +60,7 @@ function RouteComponent() {
                     </p>
                   }
                 >
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-4 w-full">
                     {polls.map((poll) => (
                       <PollCard
                         key={poll.id}

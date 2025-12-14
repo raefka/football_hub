@@ -46,10 +46,10 @@ function RouteComponent() {
       <Navbar />
       <div className="flex gap-5 w-full">
         <Sidebar />
-        <div className="flex-1 w-auto flex gap-3">
+        <div className="flex-1 max-w-6xl  flex gap-3">
           <UserInfo />
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 max-w-2xl flex-1">
             <CreatePost />
 
             <InfiniteScroll
