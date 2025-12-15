@@ -49,7 +49,7 @@ likes.post('/addLike/:postId', async (c) =>{
     } catch (error) {
         return c.json({message:'Failed to add like'},500)
     }
-})
+});
 
 likes.delete('/removeLike/:postId', async (c) =>{
     try {

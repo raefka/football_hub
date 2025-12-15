@@ -13,6 +13,7 @@ import comment from "./routes/comment.route.js";
 import poll from "./routes/poll.route.js";
 import email from "./routes/email.route.js";
 import { authMiddleware } from "./middleware/authMiddleware.js";
+import likes from "./routes/likes.route.js";
 
 
 
@@ -29,7 +30,8 @@ app.use('/chat/*', authMiddleware);
 app.route('/chat', aiChat);
 app.route('/comments',comment);
 app.route('/polls',poll);
-app.route('/email',email)
+app.route('/email',email);
+app.route('/likes',likes);
 
 
 

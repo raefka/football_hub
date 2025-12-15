@@ -9,13 +9,14 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import axios from "axios";
 import InfiniteScroll from "react-infinite-scroll-component";
+import type { user } from "types/user.type";
 
 
 type PostProps = {
     id:number;
     content:string;
     image?:string;
-    authorId:number;
+    author:user;
     created_At:string;
     status:string;
 }
