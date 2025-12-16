@@ -8,7 +8,7 @@ import {
 import { MessageCircle } from "lucide-react";
 import AddComment from "./AddComment";
 
-const Comments = () => {
+const Comments = ({postId}:{postId:number}) => {
   return (
     <Dialog>
       <DialogTrigger>
@@ -21,7 +21,7 @@ const Comments = () => {
         <DialogHeader>
           <DialogTitle>Comments</DialogTitle>
         </DialogHeader>
-        <AddComment/>
+        <AddComment postId={postId}/>
         <div className="flex-1 flex flex-col gap-5 overflow-y-auto scrollbar-thin ">
             <div className="flex gap-2 ">
                 <img src="/loginimage.jpg" alt="image" className="size-8 rounded-full"/>

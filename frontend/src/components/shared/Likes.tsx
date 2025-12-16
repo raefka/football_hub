@@ -24,7 +24,7 @@ const Likes = ({ postId }: { postId: number }) => {
             const response = await axios.post(`http://localhost:4000/likes/addLike/${postId}?likerId=${currentUserId}`, { withCredentials: true });
             return response.data;
         },
-        onSuccess: (data) =>{
+        onSuccess: () =>{
             queryClient.invalidateQueries({ queryKey: ['likes', postId, currentUser.id] });
             toast.success("Post liked");
         },onError: () =>{

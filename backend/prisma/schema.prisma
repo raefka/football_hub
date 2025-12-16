@@ -73,7 +73,6 @@ model Post{
 
 model Comment {
   id Int @id @default(autoincrement())
-  parentId Int?
   content String
   created_At DateTime @default(now())
   post Post @relation(fields: [postId], references: [id], onDelete: Cascade)

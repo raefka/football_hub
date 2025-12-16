@@ -13,23 +13,14 @@ comment.get('/postComments/:id', async (c) => {
     const comments = await prisma.comment.findMany({
       where: {
         postId: id,
-        parentId: null
+      },
+      include:{
+        author:true,
       }
     });
 
     
-    const commentsWithReplies = await Promise.all(
-      comments.map(async (comment) => {
-        const replies = await prisma.comment.findMany({
-          where: {
-            parentId: comment.id
-          }
-        });
-        return { ...comment, replies };
-      })
-    );
-
-    return c.json(commentsWithReplies, 200);
+    return c.json(comments, 200);
   } catch (error) {
     console.error(error);
     return c.json({ error: 'Error fetching comments' }, 500);
@@ -38,12 +29,11 @@ comment.get('/postComments/:id', async (c) => {
 
 
 comment.post('/addComment',async(c) =>{
-    const {postId,content,authorId,parentId} = await c.req.json();
+    const {postId,content,authorId} = await c.req.json();
 
     try {
         const newComment = await prisma.comment.create({
             data:{
-                parentId,
                 content,
                 postId,
                 authorId
