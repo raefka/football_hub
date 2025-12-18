@@ -7,8 +7,30 @@ import {
 } from "@/components/ui/dialog";
 import { MessageCircle } from "lucide-react";
 import AddComment from "./AddComment";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
+import Comment from "./Comment";
 
-const Comments = ({postId}:{postId:number}) => {
+const Comments = ({ postId }: { postId: number }) => {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["comments", postId],
+    queryFn: async () => {
+      const response = await axios.get(
+        `http://localhost:4000/comments/postComments/${postId}`,
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+  });
+
+  const comments = data.comments || [];
+  if (isLoading) {
+    return <div>Loading comments...</div>;
+  }
+  if (isError) {
+    return <div>Error loading comments</div>;
+  }
+
   return (
     <Dialog>
       <DialogTrigger>
@@ -21,52 +43,11 @@ const Comments = ({postId}:{postId:number}) => {
         <DialogHeader>
           <DialogTitle>Comments</DialogTitle>
         </DialogHeader>
-        <AddComment postId={postId}/>
+        <AddComment postId={postId} />
         <div className="flex-1 flex flex-col gap-5 overflow-y-auto scrollbar-thin ">
-            <div className="flex gap-2 ">
-                <img src="/loginimage.jpg" alt="image" className="size-8 rounded-full"/>
-                <div className="flex flex-col gap-1 items-start">
-                    <span className="font-semibold">Raef Kacem</span>
-                    <p className="w-fit bg-slate-200 p-2 rounded-2xl">wirtz is one of the best players on the world he should play with a more club that had more titles in europe</p>
-                    <span>23/20/2025 20:32</span>
-                </div>
-            </div>
-
-            <div className="flex gap-2 ">
-                <img src="/loginimage.jpg" alt="image" className="size-8 rounded-full"/>
-                <div className="flex flex-col gap-1 items-start">
-                    <span className="font-semibold">Raef Kacem</span>
-                    <p className="w-fit bg-slate-200 p-2 rounded-2xl">wirtz is one of the best players on the world he should play with a more club that had more titles in europe</p>
-                    <span>23/20/2025 20:32</span>
-                </div>
-            </div>
-
-            <div className="flex gap-2 ">
-                <img src="/loginimage.jpg" alt="image" className="size-8 rounded-full"/>
-                <div className="flex flex-col gap-1 items-start">
-                    <span className="font-semibold">Raef Kacem</span>
-                    <p className="w-fit bg-slate-200 p-2 rounded-2xl">wirtz is one of the best players on the world he should play with a more club that had more titles in europe</p>
-                    <span>23/20/2025 20:32</span>
-                </div>
-            </div>
-
-            <div className="flex gap-2 ">
-                <img src="/loginimage.jpg" alt="image" className="size-8 rounded-full"/>
-                <div className="flex flex-col gap-1 items-start">
-                    <span className="font-semibold">Raef Kacem</span>
-                    <p className="w-fit bg-slate-200 p-2 rounded-2xl">wirtz is one of the best players on the world he should play with a more club that had more titles in europe</p>
-                    <span>23/20/2025 20:32</span>
-                </div>
-            </div>
-
-            <div className="flex gap-2 ">
-                <img src="/loginimage.jpg" alt="image" className="size-8 rounded-full"/>
-                <div className="flex flex-col gap-1 items-start">
-                    <span className="font-semibold">Raef Kacem</span>
-                    <p className="w-fit bg-slate-200 p-2 rounded-2xl">wirtz is one of the best players on the world he should play with a more club that had more titles in europe</p>
-                    <span>23/20/2025 20:32</span>
-                </div>
-            </div>
+          {comments.map((comment: Comment) => (
+            <Comment key={comment.id} {...comment} />
+          ))}
         </div>
       </DialogContent>
     </Dialog>
