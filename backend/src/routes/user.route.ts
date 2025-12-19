@@ -115,7 +115,25 @@ user.delete('/api/deleteuser/:id',async (c) =>{
     } catch (error) {
         return c.json('Error deleting user:',{status:500});
     }
-})
+});
+
+user.delete('/api/deleteUserByAdmin/:id',async (c) =>{
+  const userId = c.req.param('id');
+
+  try {
+    await prisma.user.delete({
+            where:{id:parseInt(userId)}
+        });
+
+        return c.json({
+            message: 'User deleted successfully',
+        })
+  } catch (error) {
+    return c.json('Error deleting user:',{status:500});
+  }
+});
+
+
 
 user.get('/api/getusers',async (c) =>{
 

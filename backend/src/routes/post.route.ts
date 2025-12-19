@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { PrismaClient } from "../../generated/prisma/index.js";
+import { PrismaClient, Status } from "../../generated/prisma/index.js";
 
 
 const post = new Hono();
@@ -164,5 +164,34 @@ post.get('/postsInfo', async(c) =>{
         return c.json({message:"Error fetching psots info data"},500);
     }
 })
+
+post.patch('/patchPostStatus/:id', async (c) => {
+  const status = c.req.query('status');
+  const id = Number(c.req.param('id'));
+
+  if (!status) {
+    return c.json({ message: "Status is required" }, 400);
+  }
+
+  if (!Object.values(Status).includes(status as Status)) {
+    return c.json(
+      { message: "Invalid status. Use pending, accepted, or refused." },
+      400
+    );
+  }
+
+  try {
+    await prisma.post.update({
+      where: { id },
+      data: {
+        status: status as Status,
+      },
+    });
+
+    return c.json({ message: "Post status updated successfully" }, 200);
+  } catch (error) {
+    return c.json({ message: "Failed to update post status" }, 500);
+  }
+});
 
 export default post;

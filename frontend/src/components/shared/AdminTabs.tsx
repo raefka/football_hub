@@ -17,6 +17,7 @@ import PostInfo from "./PostInfo";
 import { formatDate } from "@/lib/utils";
 import DialogUserInfo from "./DialogUserInfo";
 import { useUser } from "@/hooks/UserHook";
+import DeleteUserDialog from "./DeleteUserDialog";
 
 const AdminTabs = () => {
   const [page, setPage] = useState(1);
@@ -81,7 +82,7 @@ const AdminTabs = () => {
                   <TableCell>
                     <div className="flex gap-2">
                       <DialogUserInfo {...user} />
-                      <Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
+                      <DeleteUserDialog userId={user.id} />
                     </div>
                   </TableCell>
                 </TableRow>

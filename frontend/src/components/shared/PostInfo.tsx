@@ -10,8 +10,34 @@ import type { Post } from "types/post.type";
 import { Label } from "../ui/label";
 import { formatDate } from "@/lib/utils";
 import { Button } from "@react-email/components";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 const PostInfo = ({ id, content, image, created_At, status, author }: Post) => {
+  const refuseMutation = useMutation({
+    mutationFn: async()  =>{
+      const response = await axios.patch(`http://localhost:4000/posts/patchPostStatus/${id}?status=refused`);
+      return response.data;
+    },onSuccess:() =>{
+      toast.success("Post refused successfully");
+    },onError:() =>{
+      toast.error("Error refusing post");
+    }
+  });
+  
+
+  const AcceptMutation = useMutation({
+    mutationFn: async()  =>{
+      const response = await axios.patch(`http://localhost:4000/posts/patchPostStatus/${id}?status=accepted`);
+      return response.data;
+    },onSuccess:() =>{
+      toast.success("Post accepted successfully");
+    },onError:() =>{
+      toast.error("Error accepting post");
+    }
+  });
+
   return (
     <Dialog>
       <DialogTrigger>
@@ -69,8 +95,8 @@ const PostInfo = ({ id, content, image, created_At, status, author }: Post) => {
           </div>
         </div>
         <div className="flex items-end justify-end gap-2">
-            <Button className="p-3 bg-red-500 rounded-2xl text-white hover:bg-red-600">Refuse</Button>
-            <Button className="p-3 bg-green-500  rounded-2xl text-white hover:bg-green-600 ">Accept</Button>
+            <Button className="p-3 bg-red-500 rounded-2xl text-white hover:bg-red-600" onClick={() =>refuseMutation.mutate()} aria-disabled={refuseMutation.isPending}>Refuse</Button>
+            <Button className="p-3 bg-green-500  rounded-2xl text-white hover:bg-green-600 " onClick={() =>AcceptMutation.mutate()} aria-disabled={AcceptMutation.isPending}>Accept</Button>
         </div>
       </DialogContent>
     </Dialog>

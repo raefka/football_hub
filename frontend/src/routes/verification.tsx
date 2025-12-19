@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import {
   InputOTP,
@@ -9,25 +9,31 @@ import {
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { UserStore } from "../../stores/UserStore";
 
 export const Route = createFileRoute("/verification")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-
-   const [otp, setOtp] = useState("")
+   const router = useRouter();
+   const [otp, setOtp] = useState("");
+  const { currentUser } = UserStore((state) => state);
 
   const verifyMutation = useMutation({
     mutationFn: async (code: string) => {
-      const res = await fetch("http://localhost:4000/email/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, userEmail: "raefkacem20@gmail.com" }),
-      })
-      if (!res.ok) throw new Error("Verification failed")
-      return res.json()
+      const res = await axios.post("http://localhost:4000/email/verify", {code,userEmail: currentUser.email });
+      return res.data;
     },
+    onSuccess:()=>{
+      toast.success("Email verified successfully!");
+      router.navigate({ to: '/matches' });
+    },
+    onError:()=>{
+      toast.error("Invalid verification code. Please try again.");
+    }
   })
   return (
     <div className="flex min-h-screen items-center justify-center">
@@ -36,8 +42,8 @@ function RouteComponent() {
           <Mail className="stroke-green-500" />
         </div>
         <h1 className="font-bold text-2xl">Account Verification</h1>
-        <p className="text-slate-500 text-lg font-normal">
-          Please check your email for a verification code.
+        <p className="text-slate-500 text-lg font-normal text-center">
+          Please check your email: {currentUser.email} for a verification code.
         </p>
 
         <InputOTP maxLength={6} value={otp} onChange={setOtp}>

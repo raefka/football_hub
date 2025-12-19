@@ -6,6 +6,7 @@ import { UserStore } from '../../stores/UserStore'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { GoogleLogin } from '@react-oauth/google'
+import toast from 'react-hot-toast'
 
 
 export const Route = createFileRoute('/signup')({
@@ -31,6 +32,7 @@ function RouteComponent() {
         },
         onSuccess: (data) => {
           setCurrentUser(data.user);
+          toast.success('Signup successful! Please verify your email.')
           router.navigate({ to: '/verification' })
           console.log('Signup successful', data)
           
@@ -52,11 +54,13 @@ function RouteComponent() {
         },
         onSuccess: (data) => {
           setCurrentUser(data.user);
+          toast.success('Signup successful! ')
           router.navigate({ to: '/matches' })
           console.log('Signup successful', data)
           
         },
         onError: (error: any) => {
+          toast.error('Signup failed')
           const err = error?.response?.data?.errors?.[0] || 'Sign up failed'
           setError(err)
         },
