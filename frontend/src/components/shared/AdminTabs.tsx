@@ -12,7 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useState } from "react";
 import type { PostsResponse } from "types/post.type";
-import { CircleX, Trash } from "lucide-react";
+import { CircleX } from "lucide-react";
 import PostInfo from "./PostInfo";
 import { formatDate } from "@/lib/utils";
 import DialogUserInfo from "./DialogUserInfo";
@@ -67,12 +67,19 @@ const AdminTabs = () => {
             </TableHeader>
 
             <TableBody>
-              {users.map((user) => (
-                <TableRow key={user.id}>
+                {users.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={4} className="text-center font-bold">
+                  No users found.
+                  </TableCell>
+                </TableRow>
+                ) : (
+                users.map((user) => (
+                  <TableRow key={user.id}>
                   <TableCell>
                     <div className="flex gap-2 items-center">
-                      <img src={user.image || "/loginimage.jpg"} className="rounded-full size-9" />
-                      <span className="font-bold text-lg">{user.first_Name}</span>
+                    <img src={user.image || "/loginimage.jpg"} className="rounded-full size-9" />
+                    <span className="font-bold text-lg">{user.first_Name}</span>
                     </div>
                   </TableCell>
 
@@ -81,12 +88,13 @@ const AdminTabs = () => {
 
                   <TableCell>
                     <div className="flex gap-2">
-                      <DialogUserInfo {...user} />
-                      <DeleteUserDialog userId={user.id} />
+                    <DialogUserInfo {...user} />
+                    <DeleteUserDialog userId={user.id} />
                     </div>
                   </TableCell>
-                </TableRow>
-              ))}
+                  </TableRow>
+                ))
+                )}
             </TableBody>
           </Table>
         </TabsContent>
@@ -103,26 +111,42 @@ const AdminTabs = () => {
             </TableHeader>
 
             <TableBody>
-              {posts.map((post) => (
-                <TableRow key={post.id}>
+                {posts.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={4} className="text-center font-bold">
+                  No posts found.
+                  </TableCell>
+                </TableRow>
+                ) : (
+                posts.map((post) => (
+                  <TableRow key={post.id}>
                   <TableCell>
                     <div className="flex gap-2 items-center">
-                      <img src={post.author.image || "/loginimage.jpg"} className="rounded-full size-9" />
-                      <span className="font-bold text-lg">{post.author.first_Name} {post.author.last_Name}</span>
+                    <img src={post.author.image || "/loginimage.jpg"} className="rounded-full size-9" />
+                    <span className="font-bold text-lg">{post.author.first_Name} {post.author.last_Name}</span>
                     </div>
                   </TableCell>
 
-                  <TableCell className="font-semibold text-lg">{post.status === 'pending' ? <span className="bg-orange-400 p-2 rounded-2xl text-white">{post.status} ...</span> : post.status === 'accepted' ? <span className="bg-green-400 p-2 rounded-2xl">{post.status}</span> : <span className="bg-red-400 p-2 rounded-2xl">{post.status}</span>}</TableCell>
+                  <TableCell className="font-semibold text-lg">
+                    {post.status === 'pending' ? (
+                    <span className="bg-orange-400 p-2 rounded-2xl text-white">{post.status} ...</span>
+                    ) : post.status === 'accepted' ? (
+                    <span className="bg-green-400 p-2 rounded-2xl">{post.status}</span>
+                    ) : (
+                    <span className="bg-red-400 p-2 rounded-2xl">{post.status}</span>
+                    )}
+                  </TableCell>
                   <TableCell className="font-bold text-lg">{formatDate(post.created_At)}</TableCell>
 
                   <TableCell className="text-right">
                     <div className="flex gap-2 justify-end">
-                      <PostInfo {...post}/>
-                      <CircleX className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
+                    <PostInfo {...post} />
+                    <CircleX className="bg-red-500 p-2 stroke-white rounded-2xl size-9" />
                     </div>
                   </TableCell>
-                </TableRow>
-              ))}
+                  </TableRow>
+                ))
+                )}
             </TableBody>
           </Table>
 

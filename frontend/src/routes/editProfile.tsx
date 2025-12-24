@@ -22,6 +22,7 @@ import UploadWidget from "@/components/uploadWidget";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
+import PostsTable from "@/components/shared/PostsTable";
 
 const formSchema = z.object({
   first_Name: z.string().min(2).max(20),
@@ -255,6 +256,8 @@ function RouteComponent() {
               </div>
             </form>
           </Form>
+
+          <PostsTable id={currentUser.id} />
         </div>
       </div>
     </div>

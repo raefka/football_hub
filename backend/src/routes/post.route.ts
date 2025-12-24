@@ -93,17 +93,27 @@ post.get('/acceptedPosts/:cursor' ,async (c) =>{
     }
 });
 
-post.get('/ownPosts/:id' , async(c) =>{
+post.get('/ownPosts/:id/:cursor' , async(c) =>{
     const id = c.req.param('id');
+    const cursor = parseInt(c.req.param('cursor'));
+    const pageSize = 5;
+
 
     try {
         const ownedPosts = await prisma.post.findMany({
+            skip:cursor,
+            take:3,
             where:{
                 authorId:parseInt(id)
             }
         });
 
-        return c.json(ownedPosts,200);
+        const totalPages = Math.ceil(await prisma.post.count() / pageSize);
+
+     return c.json({
+        ownedPosts,
+        totalPages,
+     },200);
     } catch (error) {
         return c.json({message: "Error fetching own posts"}, 500);
     }
