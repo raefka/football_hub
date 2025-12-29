@@ -14,3 +14,14 @@ export function useUser() {
   return { isLoading, error, data };
 }
 
+export function useUsersInfo(){
+  const {data,isLoading,isError} = useQuery({
+    queryKey: ["dashboardInfo"],
+    queryFn: async () =>{
+      const response = await axios.get('http://localhost:4000/users/api/usersInfo');
+      return response.data;
+    }
+  });
+
+  return {data,isLoading,isError};
+}

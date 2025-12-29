@@ -3,6 +3,7 @@ import { UserStore } from "../../stores/UserStore";
 import Navbar from "@/components/shared/Navbar";
 import { Users } from "lucide-react";
 import AdminTabs from "@/components/shared/AdminTabs";
+import { useUsersInfo } from "@/hooks/UserHook";
 
 export const Route = createFileRoute("/admin")({
   component: RouteComponent,
@@ -10,6 +11,14 @@ export const Route = createFileRoute("/admin")({
 
 function RouteComponent() {
   const { currentUser } = UserStore();
+  const {data,isLoading,isError} = useUsersInfo();
+
+  if(isLoading) return <div>Loading...</div>;
+  if(isError) return <div>Error loading data</div>;
+
+  const users = data?.users;
+  const admins = data?.admins;
+  const newUsers = data?.usersLastMonth;
   return (
     <div className="bg-slate-50 flex flex-col gap-5">
       <Navbar />
@@ -28,7 +37,7 @@ function RouteComponent() {
                     </span>
                   </div>
                 </div>
-                <span className="font-bold text-2xl text-center">100</span>
+                <span className="font-bold text-2xl text-center">{users}</span>
               </div>
 
               <div className="flex flex-col gap-2 size-32 bg-white shadow-sm shadow-slate-500 rounded-2xl p-4">
@@ -37,24 +46,24 @@ function RouteComponent() {
                   <div className="flex flex-col gap-0">
                     <span className="font-semibold text-lg">Total</span>
                     <span className="font-semibold text-lg text-green-500">
-                      Users
+                      Admins
                     </span>
                   </div>
                 </div>
-                <span className="font-bold text-2xl text-center">100</span>
+                <span className="font-bold text-2xl text-center">{admins}</span>
               </div>
 
               <div className="flex flex-col gap-2 size-32 bg-white shadow-sm shadow-slate-500 rounded-2xl p-4">
                 <div className="flex gap-2">
                   <Users className="stroke-green-500 size-9" />
                   <div className="flex flex-col gap-0">
-                    <span className="font-semibold text-lg">Total</span>
+                    <span className="font-semibold text-lg">New</span>
                     <span className="font-semibold text-lg text-green-500">
-                      Users
+                      Users 
                     </span>
                   </div>
                 </div>
-                <span className="font-bold text-2xl text-center">100</span>
+                <span className="font-bold text-2xl text-center">{newUsers}</span>
               </div>
             </div>
 
