@@ -6,9 +6,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { useOwnPosts } from "@/hooks/PostHook";
 import { formatDate } from "@/lib/utils";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { useState } from "react";
 
 type Post = {
@@ -26,16 +25,7 @@ const PostsTable = ({id}:{id:number}) => {
     data: ownPosts,
     isLoading,
     error,
-  } = useQuery({
-    queryKey: ["posts", page],
-    queryFn: async ({ queryKey }) => {
-      const currentPage = queryKey[1];
-      const response = await axios.get(
-        `http://localhost:4000/posts/ownPosts/${id}/${currentPage}`
-      );
-      return response.data;
-    },
-  });
+  } = useOwnPosts(id, page);
 
   const posts = ownPosts?.ownedPosts || [];
   const totalPages = ownPosts?.totalPages || 1;

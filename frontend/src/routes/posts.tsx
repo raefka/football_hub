@@ -4,10 +4,9 @@ import Navbar from "@/components/shared/Navbar";
 import Post from "@/components/shared/Post";
 import Sidebar from "@/components/shared/Sidebar";
 import UserInfo from "@/components/shared/UserInfo";
+import { usePostsByPagination } from "@/hooks/PostHook";
 import { isAuthenticated } from "@/lib/utils";
-import { useInfiniteQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import axios from "axios";
 import InfiniteScroll from "react-infinite-scroll-component";
 import type { user } from "types/user.type";
 
@@ -27,19 +26,8 @@ export const Route = createFileRoute("/posts")({
 });
 
 function RouteComponent() {
-  const { data, fetchNextPage, hasNextPage } = useInfiniteQuery({
-    queryKey: ["AcceptedPosts"],
-    queryFn: async ({ pageParam = 0 }) => {
-      const res = await axios.get(
-        `http://localhost:4000/posts/acceptedPosts/${pageParam}`,
-        { withCredentials: true }
-      );
-      return res.data;
-    },
-    getNextPageParam: (lastPage) => lastPage.nextCursor,
-    initialPageParam: 0,
-  });
-
+  
+  const { data, fetchNextPage, hasNextPage } = usePostsByPagination();
   const posts = data?.pages.flatMap((page) => page.acceptedPosts) || [];
 
   return (

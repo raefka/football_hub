@@ -1,6 +1,9 @@
+import type { formSchema } from "@/components/shared/AddPoll";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { UserStore } from "../../stores/UserStore";
+import type z from "zod";
 
 
 export function usePolls () {
@@ -78,5 +81,29 @@ export function useDeletePoll ({pollId}: {pollId:number}) {
   });
 
   return deletePollMutation;
+};
+
+
+export function useAddPoll (){
+  const {currentUser} = UserStore((state) => state);
+  return useMutation({
+        mutationFn: async (Data: z.infer<typeof formSchema>) => {
+          const options = [Data.option1, Data.option2, Data.option3];
+          const authorId = currentUser.id;
+          const res = await axios.post(
+            "http://localhost:4000/polls/addPoll",
+            {content: Data.content, options, authorId},
+            { withCredentials: true }
+          );
+          return res.data;
+        },
+    
+        onSuccess: () => {
+          toast.success("Poll added successfully");
+        },
+        onError: () => {
+          toast.error("error adding poll");
+        },
+      });
 }
 

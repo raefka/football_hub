@@ -7,22 +7,11 @@ import {
 } from "@/components/ui/dialog";
 import { MessageCircle } from "lucide-react";
 import AddComment from "./AddComment";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import Comment from "./Comment";
+import { useComments } from "@/hooks/CommentHook";
 
 const Comments = ({ postId }: { postId: number }) => {
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["comments", postId],
-    queryFn: async () => {
-      const response = await axios.get(
-        `http://localhost:4000/comments/postComments/${postId}`,
-        { withCredentials: true }
-      );
-      return response.data;
-    },
-  });
-
+  const { data, isLoading, isError } = useComments(postId);
   const comments = data.comments || [];
   if (isLoading) {
     return <div>Loading comments...</div>;

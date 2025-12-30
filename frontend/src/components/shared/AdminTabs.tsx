@@ -8,37 +8,21 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { useState } from "react";
-import type { PostsResponse } from "types/post.type";
 import { CircleX } from "lucide-react";
 import PostInfo from "./PostInfo";
 import { formatDate } from "@/lib/utils";
 import DialogUserInfo from "./DialogUserInfo";
 import { useUser } from "@/hooks/UserHook";
 import DeleteUserDialog from "./DeleteUserDialog";
+import { usePosts } from "@/hooks/PostHook";
 
 const AdminTabs = () => {
   const [page, setPage] = useState(1);
   
 
   const {isLoading: usersLoading, error: usersError, data: usersData } = useUser();
-
-  const {
-    data: postsData,
-    isLoading: postsLoading,
-    error: postsError,
-  } = useQuery({
-    queryKey: ["posts", page],
-    queryFn: async ({ queryKey }) => {
-      const currentPage = queryKey[1];
-      const response = await axios.get(
-        `http://localhost:4000/posts/allposts/${currentPage}`
-      );
-      return response.data as PostsResponse;
-    },
-  });
+  const { postsData, postsLoading, postsError } = usePosts(page);
 
   const users = usersData || [];
   const posts = postsData?.posts || [];

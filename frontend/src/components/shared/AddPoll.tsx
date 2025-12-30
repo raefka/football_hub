@@ -21,13 +21,10 @@ import {
 } from "@/components/ui/form";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
-import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import toast from "react-hot-toast";
-import { UserStore } from "../../../stores/UserStore";
+import { useAddPoll } from "@/hooks/PollHook";
 
 
-const formSchema = z.object({
+export const formSchema = z.object({
   content: z
     .string()
     .min(2, {
@@ -40,7 +37,6 @@ const formSchema = z.object({
 });
 
 const AddPoll = () => {
-  const {currentUser} = UserStore((state) => state);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -51,25 +47,7 @@ const AddPoll = () => {
     },
   });
 
-  const PollMutation = useMutation({
-      mutationFn: async (Data: z.infer<typeof formSchema>) => {
-        const options = [Data.option1, Data.option2, Data.option3];
-        const authorId = currentUser.id;
-        const res = await axios.post(
-          "http://localhost:4000/polls/addPoll",
-          {content: Data.content, options, authorId},
-          { withCredentials: true }
-        );
-        return res.data;
-      },
-  
-      onSuccess: () => {
-        toast.success("Poll added successfully");
-      },
-      onError: () => {
-        toast.error("error adding poll");
-      },
-    });
+  const PollMutation = useAddPoll();
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     PollMutation.mutate(values);

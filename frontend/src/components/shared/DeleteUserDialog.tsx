@@ -8,21 +8,10 @@ import {
 } from "@/components/ui/dialog";
 import { Trash } from "lucide-react";
 import { Button } from "../ui/button";
-import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import toast from "react-hot-toast";
+import { useDeleteUser } from "@/hooks/UserHook";
 
 const DeleteUserDialog = ({userId}:{userId:number}) => {
-    const deleteUserMutation = useMutation({
-        mutationFn: async() =>{
-            const response = await axios.delete(`http://localhost:4000/api/deleteUserByAdmin/${userId}`);
-            return response.data;
-        },onSuccess:() =>{
-            toast.success("User deleted successfully");
-        },onError:() =>{
-            toast.error("Error deleting user");
-        }
-    });
+    const deleteUserMutation = useDeleteUser(userId);
   return (
     <Dialog>
       <DialogTrigger><Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" /></DialogTrigger>

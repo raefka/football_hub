@@ -10,33 +10,13 @@ import type { Post } from "types/post.type";
 import { Label } from "../ui/label";
 import { formatDate } from "@/lib/utils";
 import { Button } from "@react-email/components";
-import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import toast from "react-hot-toast";
+import { useAcceptPost, useRefusePost } from "@/hooks/PostHook";
 
 const PostInfo = ({ id, content, image, created_At, status, author }: Post) => {
-  const refuseMutation = useMutation({
-    mutationFn: async()  =>{
-      const response = await axios.patch(`http://localhost:4000/posts/patchPostStatus/${id}?status=refused`);
-      return response.data;
-    },onSuccess:() =>{
-      toast.success("Post refused successfully");
-    },onError:() =>{
-      toast.error("Error refusing post");
-    }
-  });
+  const refuseMutation = useRefusePost(id);
   
 
-  const AcceptMutation = useMutation({
-    mutationFn: async()  =>{
-      const response = await axios.patch(`http://localhost:4000/posts/patchPostStatus/${id}?status=accepted`);
-      return response.data;
-    },onSuccess:() =>{
-      toast.success("Post accepted successfully");
-    },onError:() =>{
-      toast.error("Error accepting post");
-    }
-  });
+  const AcceptMutation = useAcceptPost(id);
 
   return (
     <Dialog>
