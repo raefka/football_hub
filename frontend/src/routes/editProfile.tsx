@@ -1,6 +1,6 @@
 import Navbar from "@/components/shared/Navbar";
 import Sidebar from "@/components/shared/Sidebar";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
@@ -19,12 +19,10 @@ import { isAuthenticated } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { UserStore } from "../../stores/UserStore";
 import UploadWidget from "@/components/uploadWidget";
-import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import toast from "react-hot-toast";
 import PostsTable from "@/components/shared/PostsTable";
+import { useDeleteUserMutation, useEditUserMutation } from "@/hooks/UserHook";
 
-const formSchema = z.object({
+export const ProfileSchema = z.object({
   first_Name: z.string().min(2).max(20),
   last_Name: z.string().min(2).max(20),
   email: z.string().email(),
@@ -39,12 +37,11 @@ export const Route = createFileRoute("/editProfile")({
 
 function RouteComponent() {
   const { currentUser } = UserStore((state) => state);
-  const removeCurrentUser = (UserStore as any).getState?.().removeCurrentUser ?? (() => {});
   const [image, setImage] = useState(currentUser.image || "");
-  const router = useRouter();
+  
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<z.infer<typeof ProfileSchema>>({
+    resolver: zodResolver(ProfileSchema),
     defaultValues: {
       first_Name: currentUser.firstName,
       last_Name: currentUser.lastName,
@@ -54,38 +51,9 @@ function RouteComponent() {
     },
   });
 
-  const DeleteMutation = useMutation({
-    mutationFn: async() =>{
-      const response = await axios.delete(`http://localhost:4000/users/api/deleteuser/${currentUser.id}`, { withCredentials: true });
+  const DeleteMutation = useDeleteUserMutation(currentUser.id);
 
-      return response.data;
-    },
-    onSuccess:() =>{
-      toast.success('Account deleted successfully');
-      removeCurrentUser();
-      router.navigate({to:'/'});
-    },onError: () =>{
-      toast.error('Error deleting account');
-    }
-  })
-
-  const formMutation = useMutation({
-    mutationFn: async (updateData: z.infer<typeof formSchema>) => {
-      const res = await axios.put(
-        `http://localhost:4000/users/api/user/${currentUser.id}`,
-        updateData,
-        { withCredentials: true }
-      );
-      return res.data;
-    },
-
-    onSuccess: () => {
-      toast.success("profile edited successfully");
-    },
-    onError: () => {
-      toast.error("error editing profile");
-    },
-  });
+  const formMutation = useEditUserMutation(currentUser.id);
 
   useEffect(() => {
     if (image) {
@@ -93,7 +61,7 @@ function RouteComponent() {
     }
   }, [image]);
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: z.infer<typeof ProfileSchema>) {
     formMutation.mutate(values);
   }
 

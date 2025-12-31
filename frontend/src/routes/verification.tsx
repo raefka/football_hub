@@ -1,4 +1,4 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import {
   InputOTP,
@@ -8,33 +8,18 @@ import {
 } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
-import toast from "react-hot-toast";
 import { UserStore } from "../../stores/UserStore";
+import { useVerification } from "@/hooks/AuthHook";
 
 export const Route = createFileRoute("/verification")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-   const router = useRouter();
    const [otp, setOtp] = useState("");
-  const { currentUser } = UserStore((state) => state);
+   const { currentUser  } = UserStore((state) => state);
 
-  const verifyMutation = useMutation({
-    mutationFn: async (code: string) => {
-      const res = await axios.post("http://localhost:4000/email/verify", {code,userEmail: currentUser.email });
-      return res.data;
-    },
-    onSuccess:()=>{
-      toast.success("Email verified successfully!");
-      router.navigate({ to: '/matches' });
-    },
-    onError:()=>{
-      toast.error("Invalid verification code. Please try again.");
-    }
-  })
+  const verifyMutation = useVerification(otp)
   return (
     <div className="flex min-h-screen items-center justify-center">
       <div className="flex flex-col mx-auto justify-center items-center w-[550px] shadow-sm shadow-slate-600 h-fit rounded-2xl p-3 gap-4">
@@ -61,7 +46,7 @@ function RouteComponent() {
         </InputOTP>
 
         <Button
-        onClick={() => verifyMutation.mutate(otp)}
+        onClick={() => verifyMutation.mutate()}
         disabled={verifyMutation.isPending}
       >
         {verifyMutation.isPending ? "Verifying..." : "Verify Code"}

@@ -23,7 +23,7 @@ const CreatePost = () => {
     },
 
     onSuccess: () => {
-      toast.success("Post created successfully");
+      toast.success("Post created successfully, wait now until admin validation!");
       setContent("");
       setImage("");
     },

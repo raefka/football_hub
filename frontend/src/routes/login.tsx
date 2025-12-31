@@ -1,11 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import axios from "axios";
-import { UserStore } from "../../stores/UserStore";
+
 import { GoogleLogin } from "@react-oauth/google";
+import { useLogin, useLoginGoogle } from "@/hooks/AuthHook";
 
 export const Route = createFileRoute("/login")({
   component: App,
@@ -15,60 +14,11 @@ function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const router = useRouter();
-  const { setCurrentUser } = UserStore();
-  const client_id = import.meta.env.VITE_CLIENT_ID;
+ 
 
-  const googleLoginMutation = useMutation({
-    mutationFn: async (credential: string) => {
-      const res = await axios.post(
-        "http://localhost:4000/api/login/google",
-        { credential, client_id },
-        { withCredentials: true }
-      );
+  const googleLoginMutation = useLoginGoogle({ setError });
 
-      return res.data;
-    },
-    onSuccess: (data) => {
-      setCurrentUser(data.user);
-      if (data.user.role === "admin") {
-        router.navigate({ to: "/admin" });
-      } else {
-        router.navigate({ to: '/matches' });
-      }
-
-      console.log("Login successful", data);
-    },
-    onError: (error: string) => {
-      const err = error || "Login failed";
-      setError(err);
-    },
-  });
-
-  const loginMutation = useMutation({
-    mutationFn: async () => {
-      const res = await axios.post(
-        "http://localhost:4000/api/login",
-        { email, password },
-        { withCredentials: true }
-      );
-      return res.data;
-    },
-    onSuccess: (data) => {
-      setCurrentUser(data.user);
-      if (data.user.role === "admin") {
-        router.navigate({ to: "/admin" });
-      } else {
-        router.navigate({ to: "/matches" });
-      }
-
-      console.log("Login successful", data);
-    },
-    onError: (error: string) => {
-      const err = error || "Login failed";
-      setError(err);
-    },
-  });
+  const loginMutation = useLogin({ email, password, setError });
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
