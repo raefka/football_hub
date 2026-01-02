@@ -45,6 +45,8 @@ export function useDeleteUser(userId:number){
 }
 
 export function useEditUserMutation(id:number) {
+  const updateCurrentUser = UserStore((state) => state.updateCurrentUser);
+
   return useMutation({
     mutationFn: async (updateData: z.infer<typeof ProfileSchema>) => {
       const res = await axios.put(
@@ -55,8 +57,14 @@ export function useEditUserMutation(id:number) {
       return res.data;
     },
 
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast.success("profile edited successfully");
+      updateCurrentUser({
+        firstName: data.first_Name,
+        lastName: data.last_Name,
+        image: data.image,
+      });
+
     },
     onError: () => {
       toast.error("error editing profile");

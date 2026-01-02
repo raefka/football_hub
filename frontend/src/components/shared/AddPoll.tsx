@@ -31,9 +31,9 @@ export const formSchema = z.object({
       message: "Content must be at least 2 characters.",
     })
     .max(500),
-    option1: z.string().min(8,{message: "Option1 must be at least 8 characters."}).max(100),
-    option2: z.string().min(8,{message: "Option2 must be at least 8 characters."}).max(100),
-    option3: z.string().min(8,{message: "Option3 must be at least 8 characters."}).max(100),
+    option1: z.string().min(3,{message: "Option1 must be at least 3 characters."}).max(100),
+    option2: z.string().min(3,{message: "Option2 must be at least 3 characters."}).max(100),
+    option3: z.string().min(3,{message: "Option3 must be at least 3 characters."}).max(100),
 });
 
 const AddPoll = () => {

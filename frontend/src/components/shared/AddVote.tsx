@@ -7,7 +7,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-
 import {
   Form,
   FormControl,
@@ -16,9 +15,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 import {
   Select,
   SelectContent,
@@ -26,32 +22,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { UserStore } from "../../../stores/UserStore";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { useState } from "react";
+import { UserStore } from "../../../stores/UserStore";
 
 const formSchema = z.object({
-  option: z.string(),
+  option: z.string().min(1, "Please select an option"),
 });
 
-const AddVote = ({options,pollId}: {options: string[],pollId:number}) => {
-  const {currentUser} = UserStore((state) => state);
-  const [option,setOption] = useState("");
+type AddVoteProps = {
+  options: string[];
+  pollId: number;
+};
 
-  const VoteMutation= useMutation({
-    mutationFn: async ({option, voterId, pollId}: {option: z.infer<typeof formSchema>, voterId:number, pollId:number}) => {
-      const response = await axios.post(`http://localhost:4000/polls/vote/${pollId}`,{option,voterId},{withCredentials:true});
-      return response.data;
-    },
-    onSuccess: () =>{
-      toast.success('Vote added successfully')
-    },
-    onError: ()=>{
-      toast.error('Error adding vote');
-    }
-  })
+const AddVote = ({ options, pollId }: AddVoteProps) => {
+  const { currentUser } = UserStore((state) => state);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -59,57 +49,95 @@ const AddVote = ({options,pollId}: {options: string[],pollId:number}) => {
     },
   });
 
+  const voteMutation = useMutation({
+    mutationFn: async ({
+      option,
+      voterId,
+    }: {
+      option: string;
+      voterId: number;
+    }) => {
+      const response = await axios.post(
+        `http://localhost:4000/polls/vote/${pollId}`,
+        { option, voterId },
+        { withCredentials: true }
+      );
+      return response.data;
+    },
+
+    onSuccess: () => {
+      toast.success("Vote added successfully");
+      form.reset(); 
+    },
+
+    onError: () => {
+      toast.error("Error adding vote");
+    },
+  });
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    VoteMutation.mutate({ option: values, voterId: currentUser.id, pollId });
+    voteMutation.mutate({
+      option: values.option,
+      voterId: currentUser.id,
+    });
   }
+
   return (
     <Dialog>
-      <form>
-        <DialogTrigger asChild>
-          <Button
-            variant="outline"
-            className="bg-green-500 hover:bg-green-600 text-white hover:text-white p-2 rounded-2xl font-semibold text-lg"
-          >
-            Vote
-          </Button>
-        </DialogTrigger>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>Vote</DialogTitle>
-            <DialogDescription>
-              Choose the vote that you would like to cast.
-            </DialogDescription>
-          </DialogHeader>
+      <DialogTrigger asChild>
+        <Button className="bg-green-500 hover:bg-green-600 text-white rounded-2xl font-semibold">
+          Vote
+        </Button>
+      </DialogTrigger>
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              <FormField
-                control={form.control}
-                name="option"
-                render={() => (
-                  <FormItem>
-                    <FormLabel>Choose the option</FormLabel>
-                    <FormControl>
-                      <Select defaultValue={option} onValueChange={(value)=> setOption(value)}>
-                        <SelectTrigger className="w-[180px]">
-                          <SelectValue placeholder="Option" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {options.map((opt, index) => (
-                                <SelectItem key={index} value={opt}>{opt}</SelectItem>
-                            ))}
-                        </SelectContent>
-                      </Select>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <Button type="submit" className="bg-green-500 rounded-2xl text-white hover:bg-green-600 hover:text-white " disabled={VoteMutation.isPending}>{VoteMutation.isPending ? 'voting...' : 'Vote'}</Button>
-            </form>
-          </Form>
-        </DialogContent>
-      </form>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Vote</DialogTitle>
+          <DialogDescription>
+            Choose the option that you would like to vote for.
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="option"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Choose an option</FormLabel>
+                  <FormControl>
+                    <Select
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select an option" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {options.map((opt, index) => (
+                          <SelectItem key={index} value={opt}>
+                            {opt}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <Button
+              type="submit"
+              disabled={voteMutation.isPending}
+              className="bg-green-500 hover:bg-green-600 text-white rounded-2xl"
+            >
+              {voteMutation.isPending ? "Voting..." : "Vote"}
+            </Button>
+          </form>
+        </Form>
+      </DialogContent>
     </Dialog>
   );
 };

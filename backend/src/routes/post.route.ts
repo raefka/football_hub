@@ -101,7 +101,7 @@ post.get('/ownPosts/:id/:cursor' , async(c) =>{
 
     try {
         const ownedPosts = await prisma.post.findMany({
-            skip:cursor,
+            skip:(cursor -1) * pageSize,
             take:3,
             where:{
                 authorId:parseInt(id)

@@ -50,21 +50,25 @@ poll.get('/getPolls/:cursor',async(c) =>{
     }
 });
 
-poll.post('vote/:pollId', async(c) =>{
-    const pollId = parseInt(c.req.param('pollId'));
+poll.post('/vote/:pollId', async(c) =>{
+    const pollId = await parseInt(c.req.param('pollId'));
     const {option,voterId} = await c.req.json();
 
-try {
-    await prisma.vote.create({
-        data:{
-            option,
-            pollId,
-            voterId: parseInt(voterId)
-        }
-    })
-} catch (error) {
-    
-}});
+    try {
+        await prisma.vote.create({
+            data:{
+                option,
+                pollId,
+                voterId: parseInt(voterId)
+            }
+        })
+
+        return c.json({message:"Vote added successfully"},200);
+    } catch (error) {
+      console.error(error);
+        return c.json({message:"Failed to add vote"},500);
+    }}
+  );
 
 
 poll.patch('/expirePoll/:pollId', async(c) =>{
@@ -132,7 +136,8 @@ poll.get('/getVotes/:cursor', async (c) => {
         expire: poll.expire,
         author: poll.author,
         options: poll.options,
-        votesCount: optionCounts
+        votesCount: optionCounts,
+        totalVotes: poll.votes.length
       };
     });
 

@@ -1,15 +1,18 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
+import type React from "react";
 import toast from "react-hot-toast";
 
-export function useAddComment({setContent}: {setContent: (content: string) => void}) {
+export function useAddComment({setContent}: {setContent: React.Dispatch<React.SetStateAction<string>>}) {
+  const queryClient =  useQueryClient();
     return useMutation({
     mutationFn:async({postId, content, authorId}:{postId:number, content:string, authorId:number}) =>{
         const response = await axios.post(`http://localhost:4000/comments/addComment`, {postId, content, authorId}, { withCredentials: true });
         return response.data;
-    },onSuccess: () =>{
+    },onSuccess: (variables) =>{
       toast.success("Comment added successfully");
-        setContent("");
+      queryClient.invalidateQueries({queryKey: ["comments", variables.postId]});
+      setContent("");
     },onError:() =>{
       toast.error("Error adding comment");
     }

@@ -14,7 +14,7 @@ type Post = {
     id: number;
     content: string;
     status: string;
-    created_at: string;
+    created_At: string;
     image: string | null;
     authorId: number;
 }
@@ -28,6 +28,7 @@ const PostsTable = ({id}:{id:number}) => {
   } = useOwnPosts(id, page);
 
   const posts = ownPosts?.ownedPosts || [];
+  console.log(ownPosts);
   const totalPages = ownPosts?.totalPages || 1;
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error loading data</div>;
@@ -56,19 +57,19 @@ const PostsTable = ({id}:{id:number}) => {
                 posts.map((post :Post) => (
                   <TableRow key={post.id}>
                   <TableCell>
-                    <span className="line-clamp-1 font-bold">{post.content}</span>
+                    <span className="line-clamp-1 font-bold w-[80%]">{post.content}</span>
                   </TableCell>
 
                     <TableCell>
                   {post.status === 'pending' ? (
                     <span className="bg-orange-400 p-2 rounded-2xl text-white">{post.status} ...</span>
                     ) : post.status === 'accepted' ? (
-                    <span className="bg-green-400 p-2 rounded-2xl">{post.status}</span>
+                    <span className="bg-green-400 p-2 rounded-2xl text-white font-bold text-lg">{post.status}</span>
                     ) : (
                     <span className="bg-red-400 p-2 rounded-2xl">{post.status}</span>
                     )}
                     </TableCell>
-                  <TableCell className="font-bold text-lg">{formatDate(post.created_at)}</TableCell>
+                  <TableCell className="font-bold text-lg">{formatDate(post.created_At)}</TableCell>
                   <TableCell>
                     {post.image ? (
                         <span className="font-bold">Post with image</span>

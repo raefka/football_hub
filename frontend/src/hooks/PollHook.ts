@@ -1,4 +1,4 @@
-import type { formSchema } from "@/components/shared/AddPoll";
+import {  type formSchema } from "@/components/shared/AddPoll";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";

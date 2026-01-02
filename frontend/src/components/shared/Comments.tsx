@@ -12,9 +12,12 @@ import { useComments } from "@/hooks/CommentHook";
 
 const Comments = ({ postId }: { postId: number }) => {
   const { data, isLoading, isError } = useComments(postId);
-  const comments = data.comments || [];
+  const comments = data || [];
   if (isLoading) {
-    return <div>Loading comments...</div>;
+    return <div className="flex itms-center gap-1 cursor-pointer">
+          <MessageCircle />
+          <span className="font-Smooch text-lg"> Comments</span>
+        </div>;
   }
   if (isError) {
     return <div>Error loading comments</div>;
@@ -34,9 +37,13 @@ const Comments = ({ postId }: { postId: number }) => {
         </DialogHeader>
         <AddComment postId={postId} />
         <div className="flex-1 flex flex-col gap-5 overflow-y-auto scrollbar-thin ">
-          {comments.map((comment: Comment) => (
-            <Comment key={comment.id} {...comment} />
-          ))}
+            {comments.length === 0 ? (
+            <div className="text-center text-gray-500">No comments yet.</div>
+            ) : (
+            comments.map((comment: Comment) => (
+              <Comment key={comment.id} {...comment} />
+            ))
+            )}
         </div>
       </DialogContent>
     </Dialog>

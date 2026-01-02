@@ -22,6 +22,7 @@ function RouteComponent() {
   const polls = data?.pages.flatMap((page) => page.polls) || [];
   const {VotesData, fetchNextVotesPage, hasMoreVotes } = useVotes();
   const votes = VotesData?.pages.flatMap((page) => page.polls) || [];
+  console.log(VotesData)
 
   return (
     <div className="bg-slate-50 flex flex-col gap-5">

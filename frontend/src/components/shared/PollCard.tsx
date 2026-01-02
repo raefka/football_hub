@@ -16,6 +16,7 @@ interface PollCardProps {
   author:user;
   options: string[];
   votesCount?: { [key: string]: number };
+  totalVotes?: number;
 }
 
 export default function PollCard({
@@ -26,6 +27,7 @@ export default function PollCard({
   author,
   options,
   votesCount = {},
+  totalVotes = 0,
 }: PollCardProps) {
   const expirationMutation = useExpiration({pollId: id});
   const deleteMutation = useDeletePoll({pollId: id});
@@ -45,19 +47,21 @@ export default function PollCard({
           {!expire && currentUser.id === author.id && <Trash2 className="cursor-pointer bg-red-500 stroke-white p-2 rounded-2xl size-9" onClick={() => deleteMutation.mutate()}/>}
       </div>
     
-      <p className="font-Smooch font-normal text-justify">{content}</p>
+      <p className="font-Smooch font-semibold text-justify">{content}</p>
+
+      {expire && <span className="font-Smooch font-semibold ">Total Votes: {totalVotes}</span>}
 
       {expire ? (
         <div className="flex flex-col gap-3">
           {Object.entries(votesCount).map(([option, value]) => (
             <div className="flex flex-col gap-1" key={option}>
               <div className="flex justify-between">
-                <span className="font-Smooch font-semibold">{option}</span>
+                <span className="font-Smooch font-semibold">{option} ({value} votes)</span>
                 <span className="font-Smooch font-semibold text-cyan-500">
-                  {value}%
+                  {Math.ceil((value / totalVotes) * 100)}%
                 </span>
               </div>
-              <Progress value={value} />
+              <Progress value={Math.ceil((value / totalVotes) * 100)} />
             </div>
           ))}
         </div>
