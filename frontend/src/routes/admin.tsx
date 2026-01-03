@@ -4,8 +4,11 @@ import Navbar from "@/components/shared/Navbar";
 import { Users } from "lucide-react";
 import AdminTabs from "@/components/shared/AdminTabs";
 import { useUsersInfo } from "@/hooks/UserHook";
+import { Component } from "@/components/luma-spin";
+import { isAuthenticated } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
+  loader: () => isAuthenticated(),
   component: RouteComponent,
 });
 
@@ -13,7 +16,9 @@ function RouteComponent() {
   const { currentUser } = UserStore();
   const {data,isLoading,isError} = useUsersInfo();
 
-  if(isLoading) return <div>Loading...</div>;
+  if(isLoading) return <div className="w-full h-screen flex items-center justify-center">
+    <Component />
+    </div>;
   if(isError) return <div>Error loading data</div>;
 
   const users = data?.users;

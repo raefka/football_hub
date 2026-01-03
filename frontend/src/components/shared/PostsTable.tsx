@@ -9,6 +9,7 @@ import {
 import { useOwnPosts } from "@/hooks/PostHook";
 import { formatDate } from "@/lib/utils";
 import { useState } from "react";
+import { TableSkeleton } from "./TableSkeleton";
 
 type Post = {
     id: number;
@@ -30,7 +31,7 @@ const PostsTable = ({id}:{id:number}) => {
   const posts = ownPosts?.ownedPosts || [];
   console.log(ownPosts);
   const totalPages = ownPosts?.totalPages || 1;
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <TableSkeleton />;
   if (error) return <div>Error loading data</div>;
   return (
     <div className="">
@@ -66,7 +67,7 @@ const PostsTable = ({id}:{id:number}) => {
                     ) : post.status === 'accepted' ? (
                     <span className="bg-green-400 p-2 rounded-2xl text-white font-bold text-lg">{post.status}</span>
                     ) : (
-                    <span className="bg-red-400 p-2 rounded-2xl">{post.status}</span>
+                    <span className="bg-red-400 p-2 rounded-2xl text-white font-bold text-lg">{post.status}</span>
                     )}
                     </TableCell>
                   <TableCell className="font-bold text-lg">{formatDate(post.created_At)}</TableCell>

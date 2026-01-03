@@ -15,29 +15,29 @@ export const Route = createFileRoute("/matches")({
 function Matches() {
   const { currentUser } = UserStore();
   const date = new Date().toISOString().split("T")[0];
-  const {
-    data: matches = [],
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["matches"],
-    queryFn: async () => {
-      const response = await axios.get("http://localhost:4000/matches", {
-        params: {
-          date: date,
-        },
-      });
-      return response.data;
-    },
-  });
+  // const {
+  //   data: matches = [],
+  //   isLoading,
+  //   error,
+  // } = useQuery({
+  //   queryKey: ["matches"],
+  //   queryFn: async () => {
+  //     const response = await axios.get("http://localhost:4000/matches", {
+  //       params: {
+  //         date: date,
+  //       },
+  //     });
+  //     return response.data;
+  //   },
+  // });
 
-  if (isLoading) {
-    return <p className="text-center">Loading matches...</p>;
-  }
+  // if (isLoading) {
+  //   return <p className="text-center">Loading matches...</p>;
+  // }
 
-  if (error) {
-    return <p className="text-red-500 text-center">Failed to load matches</p>;
-  }
+  // if (error) {
+  //   return <p className="text-red-500 text-center">Failed to load matches</p>;
+  // }
 
   return (
     <div className="bg-slate-50 flex flex-col gap-5">

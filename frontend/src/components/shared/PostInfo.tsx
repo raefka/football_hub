@@ -50,13 +50,13 @@ const PostInfo = ({ id, content, image, created_At, status, author }: Post) => {
           <div className="flex items-center gap-1">
             <Label>Status :</Label>
             {status === "pending" ? (
-              <span className="bg-orange-400 p-2 rounded-2xl text-white">
+              <span className="bg-orange-400 p-2 rounded-2xl text-white font-bold text-lg">
                 {status} ...
               </span>
             ) : status === "accepted" ? (
-              <span className="bg-green-400 p-2 rounded-2xl">{status}</span>
+              <span className="bg-green-400 p-2 rounded-2xl text-white font-bold text-lg">{status}</span>
             ) : (
-              <span className="bg-red-400 p-2 rounded-2xl">{status}</span>
+              <span className="bg-red-400 p-2 rounded-2xl text-white font-bold text-lg">{status}</span>
             )}
           </div>
 

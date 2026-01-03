@@ -16,6 +16,7 @@ import DialogUserInfo from "./DialogUserInfo";
 import { useUser } from "@/hooks/UserHook";
 import DeleteUserDialog from "./DeleteUserDialog";
 import { usePosts } from "@/hooks/PostHook";
+import { TableSkeleton } from "./TableSkeleton";
 
 const AdminTabs = () => {
   const [page, setPage] = useState(1);
@@ -28,7 +29,7 @@ const AdminTabs = () => {
   const posts = postsData?.posts || [];
   const totalPages = postsData?.totalPages || 1;
 
-  if (usersLoading || postsLoading) return <div>Loading...</div>;
+  if (usersLoading || postsLoading) return <TableSkeleton />;
   if (usersError || postsError) return <div>Error loading data</div>;
 
   return (
@@ -113,11 +114,11 @@ const AdminTabs = () => {
 
                   <TableCell className="font-semibold text-lg">
                     {post.status === 'pending' ? (
-                    <span className="bg-orange-400 p-2 rounded-2xl text-white">{post.status} ...</span>
+                    <span className="bg-orange-400 p-2 rounded-2xl text-white font-bold text-lg">{post.status} ...</span>
                     ) : post.status === 'accepted' ? (
-                    <span className="bg-green-400 p-2 rounded-2xl">{post.status}</span>
+                    <span className="bg-green-400 p-2 rounded-2xl text-white font-bold text-lg">{post.status}</span>
                     ) : (
-                    <span className="bg-red-400 p-2 rounded-2xl">{post.status}</span>
+                    <span className="bg-red-400 p-2 rounded-2xl text-white font-bold text-lg">{post.status}</span>
                     )}
                   </TableCell>
                   <TableCell className="font-bold text-lg">{formatDate(post.created_At)}</TableCell>

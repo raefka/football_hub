@@ -1,7 +1,9 @@
+import { Component } from "@/components/luma-spin";
 import CreatePost from "@/components/shared/CreatePost";
 import Friends from "@/components/shared/Friends";
 import Navbar from "@/components/shared/Navbar";
 import Post from "@/components/shared/Post";
+import PostSkeleton from "@/components/shared/PostSkeleton";
 import Sidebar from "@/components/shared/Sidebar";
 import UserInfo from "@/components/shared/UserInfo";
 import { usePostsByPagination } from "@/hooks/PostHook";
@@ -10,15 +12,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import InfiniteScroll from "react-infinite-scroll-component";
 import type { user } from "types/user.type";
 
-
 type PostProps = {
-    id:number;
-    content:string;
-    image?:string;
-    author:user;
-    created_At:string;
-    status:string;
-}
+  id: number;
+  content: string;
+  image?: string;
+  author: user;
+  created_At: string;
+  status: string;
+};
 
 export const Route = createFileRoute("/posts")({
   loader: () => isAuthenticated(),
@@ -26,9 +27,16 @@ export const Route = createFileRoute("/posts")({
 });
 
 function RouteComponent() {
-  
   const { data, fetchNextPage, hasNextPage } = usePostsByPagination();
   const posts = data?.pages.flatMap((page) => page.acceptedPosts) || [];
+
+  if (!data) {
+    return (
+      <div className="w-full h-screen flex items-center justify-center">
+        <Component />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-slate-50 flex flex-col gap-5">
@@ -45,11 +53,7 @@ function RouteComponent() {
               dataLength={posts.length}
               next={() => fetchNextPage()}
               hasMore={Boolean(hasNextPage)}
-              loader={
-                <p className="text-center font-semibold text-slate-500">
-                  Loading more posts...
-                </p>
-              }
+              loader={<PostSkeleton />}
               endMessage={
                 <p className="text-center font-semibold text-slate-400">
                   No more posts to load.
@@ -58,9 +62,7 @@ function RouteComponent() {
             >
               <div className="flex flex-col gap-4">
                 {posts.map((post: PostProps) => (
-                  <Post
-                    {...post} key={post.id}
-                  />
+                  <Post {...post} key={post.id} />
                 ))}
               </div>
             </InfiniteScroll>

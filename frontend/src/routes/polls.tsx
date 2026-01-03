@@ -11,6 +11,8 @@ import PollCard from "@/components/shared/PollCard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePolls, useVotes } from "@/hooks/PollHook";
 import { isAuthenticated } from "@/lib/utils";
+import PollCardSkeleton from "@/components/shared/PollSkeleton";
+import { Component } from "@/components/luma-spin";
 
 export const Route = createFileRoute("/polls")({
   loader: () => isAuthenticated(),
@@ -18,11 +20,18 @@ export const Route = createFileRoute("/polls")({
 });
 
 function RouteComponent() {
-  const {data, fetchNextPage, hasNextPage } = usePolls();
+  const { data, fetchNextPage, hasNextPage } = usePolls();
   const polls = data?.pages.flatMap((page) => page.polls) || [];
-  const {VotesData, fetchNextVotesPage, hasMoreVotes } = useVotes();
+  const { VotesData, fetchNextVotesPage, hasMoreVotes } = useVotes();
   const votes = VotesData?.pages.flatMap((page) => page.polls) || [];
-  console.log(VotesData)
+
+  if (!data || !VotesData) {
+  return (
+    <div className="w-full h-screen flex items-center justify-center">
+      <Component />
+    </div>
+  );
+}
 
   return (
     <div className="bg-slate-50 flex flex-col gap-5">
@@ -50,11 +59,7 @@ function RouteComponent() {
                   dataLength={polls.length}
                   next={() => fetchNextPage()}
                   hasMore={Boolean(hasNextPage)}
-                  loader={
-                    <p className="text-center font-semibold text-slate-500">
-                      Loading more polls...
-                    </p>
-                  }
+                  loader={<PollCardSkeleton />}
                   endMessage={
                     <p className="text-center font-semibold text-slate-400">
                       No more polls to load.
@@ -63,10 +68,7 @@ function RouteComponent() {
                 >
                   <div className="flex flex-col gap-4 w-full">
                     {polls.map((poll) => (
-                      <PollCard
-                        key={poll.id}
-                        {...poll}
-                      />
+                      <PollCard key={poll.id} {...poll} />
                     ))}
                   </div>
                 </InfiniteScroll>
@@ -76,11 +78,7 @@ function RouteComponent() {
                   dataLength={votes.length}
                   next={() => fetchNextVotesPage()}
                   hasMore={Boolean(hasMoreVotes)}
-                  loader={
-                    <p className="text-center font-semibold text-slate-500">
-                      Loading more polls...
-                    </p>
-                  }
+                  loader={<PollCardSkeleton />}
                   endMessage={
                     <p className="text-center font-semibold text-slate-400">
                       No more polls to load.
@@ -89,10 +87,7 @@ function RouteComponent() {
                 >
                   <div className="flex flex-col gap-4">
                     {votes.map((vote) => (
-                      <PollCard
-                        key={vote.id}
-                        {...vote}
-                      />
+                      <PollCard key={vote.id} {...vote} />
                     ))}
                   </div>
                 </InfiniteScroll>

@@ -224,7 +224,7 @@ function RouteComponent() {
               </div>
             </form>
           </Form>
-
+          <h1 className="font-bold font-Smooch text-3xl mt-10">My Posts</h1>
           <PostsTable id={currentUser.id} />
         </div>
       </div>

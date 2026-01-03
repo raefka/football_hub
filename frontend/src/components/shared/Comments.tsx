@@ -12,7 +12,8 @@ import { useComments } from "@/hooks/CommentHook";
 
 const Comments = ({ postId }: { postId: number }) => {
   const { data, isLoading, isError } = useComments(postId);
-  const comments = data || [];
+  const comments = data?.comments || [];
+  const totalComments = data?.totalComments || 0;
   if (isLoading) {
     return <div className="flex itms-center gap-1 cursor-pointer">
           <MessageCircle />
@@ -28,7 +29,7 @@ const Comments = ({ postId }: { postId: number }) => {
       <DialogTrigger>
         <div className="flex itms-center gap-1 cursor-pointer">
           <MessageCircle />
-          <span className="font-Smooch text-lg"> Comments</span>
+          <span className="font-Smooch text-lg">{totalComments} Comments</span>
         </div>
       </DialogTrigger>
       <DialogContent className="max-h-[80vh] flex flex-col">

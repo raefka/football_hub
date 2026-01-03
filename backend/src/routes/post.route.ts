@@ -121,7 +121,7 @@ post.get('/ownPosts/:id/:cursor' , async(c) =>{
 
 post.get('allposts/:page', async (c) =>{
    const page =  parseInt(c.req.param('page'));
-   const pageSize = 2;
+   const pageSize = 4;
 
    try {
      const posts = await prisma.post.findMany({

@@ -10,20 +10,26 @@ comment.get('/postComments/:id', async (c) => {
   const id = Number(c.req.param('id'));
 
   try {
-    const comments = await prisma.comment.findMany({
-      where: {
-        postId: id,
-      },
-      include:{
-        author:true,
-      }
-    });
+    const [comments, totalComments] = await Promise.all([
+      prisma.comment.findMany({
+        where: {
+          postId: id,
+        },
+        include: {
+          author: true,
+        },
+      }),
+      prisma.comment.count({
+        where: {
+          postId: id,
+        },
+      }),
+    ]);
 
-    
-    return c.json(comments, 200);
+    return c.json({ comments, totalComments }, 200);
   } catch (error) {
     console.error(error);
-    return c.json({ error: 'Error fetching comments' }, 500);
+    return c.json({ error: "Error fetching comments" }, 500);
   }
 });
 
