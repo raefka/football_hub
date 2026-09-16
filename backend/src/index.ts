@@ -20,7 +20,7 @@ import likes from "./routes/likes.route.js";
 
 const app = new Hono()
 
-app.use('*', cors({ origin: 'http://localhost:3000', credentials: true }))
+app.use('*', cors({ origin: 'http://localhost:5000', credentials: true }))
 
 app.route('/',auth);
 app.route('/users',user);
