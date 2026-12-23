@@ -26,41 +26,65 @@ export const CardCarousel: React.FC<CarouselProps> = ({
   const css = `
   .swiper {
     width: 100%;
-    padding-bottom: 50px;
+    padding-bottom: 58px;
   }
-  
+
   .swiper-slide {
     background-position: center;
     background-size: cover;
-    width: 300px;
-    /* height: 300px; */
-    /* margin: 20px; */
+    width: auto;
+    height: auto;
   }
-  
+
   .swiper-slide img {
     display: block;
     width: 100%;
   }
-  
-  
+
   .swiper-3d .swiper-slide-shadow-left {
     background-image: none;
   }
   .swiper-3d .swiper-slide-shadow-right{
     background: none;
   }
+
+  .swiper-pagination-bullet {
+    background: rgba(255, 255, 255, 0.35);
+    opacity: 1;
+    transition: all 0.3s ease;
+  }
+  .swiper-pagination-bullet-active {
+    background: #C8FF3D;
+    width: 22px;
+    border-radius: 999px;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: #C8FF3D;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(7, 12, 9, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    --swiper-navigation-size: 15px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .swiper-button-next:hover,
+  .swiper-button-prev:hover {
+    background: #C8FF3D;
+    color: #07100A;
+  }
   `
   return (
-    <section className="w-ace-y-4">
+    <section className="w-full">
       <style>{css}</style>
-      <div className="mx-auto w-full max-w-4xl rounded-[24px] border border-black/5 p-2 shadow-sm md:rounded-t-[44px]">
-        <div className="relative mx-auto flex w-full flex-col rounded-[24px] border border-black/5 bg-neutral-800/5 p-2 shadow-sm md:items-start md:gap-8 md:rounded-b-[20px] md:rounded-t-[40px] md:p-2">
-          
-
+      <div className="mx-auto w-full max-w-5xl rounded-[24px] border border-white/10 bg-white/[0.03] p-2 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)] md:rounded-[36px] md:p-3">
+        <div className="relative mx-auto flex w-full flex-col rounded-[20px] border border-white/10 bg-white/[0.04] p-2 md:rounded-[28px] md:p-3">
           <div className="flex w-full items-center justify-center gap-4">
             <div className="w-full">
               <Swiper
-                spaceBetween={50}
+                spaceBetween={32}
                 autoplay={{
                   delay: autoplayDelay,
                   disableOnInteraction: false,
@@ -77,37 +101,36 @@ export const CardCarousel: React.FC<CarouselProps> = ({
                   modifier: 2.5,
                 }}
                 pagination={showPagination}
-                navigation={
-                  showNavigation
-                    ? {
-                        nextEl: ".swiper-button-next",
-                        prevEl: ".swiper-button-prev",
-                      }
-                    : undefined
-                }
+                navigation={showNavigation}
                 modules={[EffectCoverflow, Autoplay, Pagination, Navigation]}
               >
                 {images.map((image, index) => (
-                  <SwiperSlide key={index}>
-                    <div className="size-full rounded-3xl">
+                  <SwiperSlide
+                    key={index}
+                    className="!w-[240px] sm:!w-[300px]"
+                  >
+                    <div className="size-full rounded-2xl">
                       <img
                         src={image.src}
                         width={500}
                         height={500}
-                        className="w-[300px] h-[300px] rounded-xl"
+                        className="h-[320px] w-[240px] rounded-2xl object-cover shadow-2xl transition-transform duration-500 hover:scale-[1.02] sm:h-[360px] sm:w-[300px]"
                         alt={image.alt}
                       />
                     </div>
                   </SwiperSlide>
                 ))}
                 {images.map((image, index) => (
-                  <SwiperSlide key={index}>
-                    <div className="size-full rounded-3xl">
+                  <SwiperSlide
+                    key={`dup-${index}`}
+                    className="!w-[240px] sm:!w-[300px]"
+                  >
+                    <div className="size-full rounded-2xl">
                       <img
                         src={image.src}
                         width={200}
                         height={200}
-                        className="w-[300px] h-[300px] rounded-xl"
+                        className="h-[320px] w-[240px] rounded-2xl object-cover shadow-2xl transition-transform duration-500 hover:scale-[1.02] sm:h-[360px] sm:w-[300px]"
                         alt={image.alt}
                       />
                     </div>
