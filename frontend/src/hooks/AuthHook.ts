@@ -105,8 +105,11 @@ export function useLogin({email,password,setError}: {email:string,password:strin
 
       console.log("Login successful", data);
     },
-    onError: (error: string) => {
-      const err = error || "Login failed";
+    onError: (error: any) => {
+      const err =
+        error?.response?.data?.errors?.[0] ||
+        error?.response?.data?.message ||
+        "Login failed";
       setError(err);
     },
   });
