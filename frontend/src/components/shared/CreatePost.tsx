@@ -6,6 +6,7 @@ import { UserStore } from "../../../stores/UserStore";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { ImagePlus, Loader2, PenSquare, Send, X } from "lucide-react";
 
 const CreatePost = () => {
   const [image, setImage] = useState("");
@@ -13,7 +14,11 @@ const CreatePost = () => {
   const { currentUser } = UserStore((state) => state);
 
   const addPostMutation = useMutation({
-    mutationFn: async (newPost: { content: string; image?: string; authorId: number }) => {
+    mutationFn: async (newPost: {
+      content: string;
+      image?: string;
+      authorId: number;
+    }) => {
       const res = await axios.post(
         "http://localhost:4000/posts/addpost",
         newPost,
@@ -48,25 +53,55 @@ const CreatePost = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4  max-w-[650px]  h-fit bg-white rounded-3xl p-6 shadow-sm shadow-slate-400 my-2">
-      <span className="font-bold text-shadow text-2xl">Create a post</span>
+    <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-[0_24px_60px_-44px_rgba(5,46,22,0.35)] sm:p-6">
+      <div className="flex items-center gap-3">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#EAF8D8] text-emerald-700">
+          <PenSquare className="size-5" />
+        </span>
+        <div>
+          <h2 className="font-Smooch text-2xl font-bold leading-tight">
+            Create a post
+          </h2>
+          <p className="text-sm text-slate-500">
+            Share a take with the stands.
+          </p>
+        </div>
+      </div>
 
-      <div className="flex gap-3 w-full">
+      <div className="mt-5 flex gap-3">
         <img
           src={currentUser?.image || "/loginimage.jpg"}
           alt="profile"
-          className="size-9 rounded-full"
+          className="size-10 shrink-0 rounded-full object-cover ring-2 ring-[#EAF8D8]"
         />
         <Textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="What's on your mind?"
-          className="border border-slate-300 rounded-md p-2 w-full"
+          className="min-h-[112px] w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-[15px] text-slate-900 placeholder:text-slate-400 focus-visible:border-emerald-500 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-emerald-500/15"
         />
       </div>
 
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-3">
+      {image && (
+        <div className="relative mt-4 w-fit overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-1.5">
+          <img
+            src={image}
+            alt="uploaded preview"
+            className="h-32 w-48 rounded-xl object-cover"
+          />
+          <button
+            type="button"
+            onClick={() => setImage("")}
+            aria-label="Remove image"
+            className="absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full bg-[#07100A]/80 text-white transition-colors hover:bg-red-500"
+          >
+            <X className="size-3.5" />
+          </button>
+        </div>
+      )}
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+        <div className="flex items-center gap-2.5">
           <UploadWidget
             uwConfig={{
               multiple: false,
@@ -75,24 +110,37 @@ const CreatePost = () => {
             }}
             setImage={setImage}
             type="one"
+            className="grid h-10 w-10 place-items-center rounded-xl bg-[#EAF8D8] p-0 text-emerald-700 shadow-none transition-colors hover:bg-[#C8FF3D] hover:text-[#07100A]"
           />
-          {image && (
-            <img
-              src={image}
-              alt="uploaded"
-              className="size-24 rounded-xl object-cover"
-            />
-          )}
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+            <ImagePlus className="size-3.5" />
+            {image ? "Photo attached" : "Add a photo (optional)"}
+          </span>
         </div>
 
         <Button
+          type="button"
           onClick={handleAddPost}
           disabled={addPostMutation.isPending || !content.trim()}
-          className="p-2 text-white bg-green-500 w-fit hover:bg-green-600 rounded-2xl shadow-md shadow-slate-400"
+          className="group h-11 rounded-full bg-[#0A110D] px-6 text-sm font-bold text-white hover:bg-emerald-600 disabled:opacity-50"
         >
-          {addPostMutation.isPending ? "Posting..." : "Add Post"}
+          {addPostMutation.isPending ? (
+            <>
+              <Loader2 className="size-4 animate-spin" />
+              Posting...
+            </>
+          ) : (
+            <>
+              Add post
+              <Send className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </>
+          )}
         </Button>
       </div>
+
+      <p className="mt-3 text-right text-[11px] font-medium text-slate-400">
+        Posts appear in the feed once approved by an admin.
+      </p>
     </div>
   );
 };

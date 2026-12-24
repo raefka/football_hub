@@ -7,6 +7,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
+import { cn } from "@/lib/utils";
 
 interface CloudinaryScriptContextProps {
   loaded: boolean;
@@ -17,6 +18,7 @@ interface UploadWidgetProps {
   setState?: Dispatch<SetStateAction<string[]>>;
   setImage?: Dispatch<SetStateAction<string>>;
   type: "one" | "multiple";
+  className?: string;
 }
 
 type UploadWidgetCallback = (
@@ -38,6 +40,7 @@ function UploadWidget({
   setState,
   setImage,
   type,
+  className,
 }: UploadWidgetProps) {
   const [loaded, setLoaded] = useState<boolean>(false);
   
@@ -87,11 +90,14 @@ function UploadWidget({
     <CloudinaryScriptContext.Provider value={{ loaded }}>
       <button
         id="upload_widget"
-        className=" w-fit h-fit p-2 bg-green-500 rounded-xl shadow-md shadow-slate-400"
+        className={cn(
+          "w-fit h-fit p-2 bg-green-500 rounded-xl shadow-md shadow-slate-400 text-white",
+          className
+        )}
         onClick={initializeCloudinaryWidget}
         type="button"
       >
-       <Image className="stroke-white" />
+        <Image />
       </button>
     </CloudinaryScriptContext.Provider>
   );
