@@ -45,6 +45,7 @@ export function useExpiration ({pollId}: {pollId:number}) {
     mutationFn: async () => {
       const response = await axios.patch(
         `http://localhost:4000/polls/expirePoll/${pollId}`,
+        {},
         { withCredentials: true }
       );
       return response.data;
@@ -86,6 +87,7 @@ export function useDeletePoll ({pollId}: {pollId:number}) {
 
 export function useAddPoll (){
   const {currentUser} = UserStore((state) => state);
+  const queryClient = useQueryClient();
   return useMutation({
         mutationFn: async (Data: z.infer<typeof formSchema>) => {
           const options = [Data.option1, Data.option2, Data.option3];
@@ -100,6 +102,8 @@ export function useAddPoll (){
     
         onSuccess: () => {
           toast.success("Poll added successfully");
+          queryClient.invalidateQueries({ queryKey: ["polls"] });
+          queryClient.invalidateQueries({ queryKey: ["votes"] });
         },
         onError: () => {
           toast.error("error adding poll");
