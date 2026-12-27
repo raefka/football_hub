@@ -20,8 +20,14 @@ const PostInfo = ({ id, content, image, created_At, status, author }: Post) => {
 
   return (
     <Dialog>
-      <DialogTrigger>
-        <ReceiptText className="bg-blue-500 p-2 stroke-white rounded-2xl size-9" />
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-blue-600 transition-colors hover:bg-blue-100"
+          aria-label="Review post"
+        >
+          <ReceiptText className="size-4" />
+        </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

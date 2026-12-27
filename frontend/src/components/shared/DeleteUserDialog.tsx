@@ -14,7 +14,15 @@ const DeleteUserDialog = ({userId}:{userId:number}) => {
     const deleteUserMutation = useDeleteUser(userId);
   return (
     <Dialog>
-      <DialogTrigger><Trash className="bg-red-500 p-2 stroke-white rounded-2xl size-9" /></DialogTrigger>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          className="grid h-9 w-9 place-items-center rounded-xl bg-red-50 text-red-500 transition-colors hover:bg-red-100"
+          aria-label="Delete user"
+        >
+          <Trash className="size-4" />
+        </button>
+      </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Are you absolutely sure?</DialogTitle>
