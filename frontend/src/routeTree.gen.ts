@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as PostsRouteImport } from './routes/posts'
 import { Route as PollsRouteImport } from './routes/polls'
 import { Route as MatchesRouteImport } from './routes/matches'
@@ -20,6 +21,7 @@ import { Route as EditProfileRouteImport } from './routes/editProfile'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RoomFixtureIdRouteImport } from './routes/room.$fixtureId'
 import { Route as PredictionIdRouteImport } from './routes/prediction.$id'
 import { Route as MatchIdRouteImport } from './routes/match.$id'
 
@@ -31,6 +33,11 @@ const VerificationRoute = VerificationRouteImport.update({
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostsRoute = PostsRouteImport.update({
@@ -78,6 +85,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoomFixtureIdRoute = RoomFixtureIdRouteImport.update({
+  id: '/room/$fixtureId',
+  path: '/room/$fixtureId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PredictionIdRoute = PredictionIdRouteImport.update({
   id: '/prediction/$id',
   path: '/prediction/$id',
@@ -99,10 +111,12 @@ export interface FileRoutesByFullPath {
   '/matches': typeof MatchesRoute
   '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
+  '/rooms': typeof RoomsRoute
   '/signup': typeof SignupRoute
   '/verification': typeof VerificationRoute
   '/match/$id': typeof MatchIdRoute
   '/prediction/$id': typeof PredictionIdRoute
+  '/room/$fixtureId': typeof RoomFixtureIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -114,10 +128,12 @@ export interface FileRoutesByTo {
   '/matches': typeof MatchesRoute
   '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
+  '/rooms': typeof RoomsRoute
   '/signup': typeof SignupRoute
   '/verification': typeof VerificationRoute
   '/match/$id': typeof MatchIdRoute
   '/prediction/$id': typeof PredictionIdRoute
+  '/room/$fixtureId': typeof RoomFixtureIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -130,10 +146,12 @@ export interface FileRoutesById {
   '/matches': typeof MatchesRoute
   '/polls': typeof PollsRoute
   '/posts': typeof PostsRoute
+  '/rooms': typeof RoomsRoute
   '/signup': typeof SignupRoute
   '/verification': typeof VerificationRoute
   '/match/$id': typeof MatchIdRoute
   '/prediction/$id': typeof PredictionIdRoute
+  '/room/$fixtureId': typeof RoomFixtureIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -147,10 +165,12 @@ export interface FileRouteTypes {
     | '/matches'
     | '/polls'
     | '/posts'
+    | '/rooms'
     | '/signup'
     | '/verification'
     | '/match/$id'
     | '/prediction/$id'
+    | '/room/$fixtureId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -162,10 +182,12 @@ export interface FileRouteTypes {
     | '/matches'
     | '/polls'
     | '/posts'
+    | '/rooms'
     | '/signup'
     | '/verification'
     | '/match/$id'
     | '/prediction/$id'
+    | '/room/$fixtureId'
   id:
     | '__root__'
     | '/'
@@ -177,10 +199,12 @@ export interface FileRouteTypes {
     | '/matches'
     | '/polls'
     | '/posts'
+    | '/rooms'
     | '/signup'
     | '/verification'
     | '/match/$id'
     | '/prediction/$id'
+    | '/room/$fixtureId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -193,10 +217,12 @@ export interface RootRouteChildren {
   MatchesRoute: typeof MatchesRoute
   PollsRoute: typeof PollsRoute
   PostsRoute: typeof PostsRoute
+  RoomsRoute: typeof RoomsRoute
   SignupRoute: typeof SignupRoute
   VerificationRoute: typeof VerificationRoute
   MatchIdRoute: typeof MatchIdRoute
   PredictionIdRoute: typeof PredictionIdRoute
+  RoomFixtureIdRoute: typeof RoomFixtureIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -213,6 +239,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posts': {
@@ -278,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/room/$fixtureId': {
+      id: '/room/$fixtureId'
+      path: '/room/$fixtureId'
+      fullPath: '/room/$fixtureId'
+      preLoaderRoute: typeof RoomFixtureIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prediction/$id': {
       id: '/prediction/$id'
       path: '/prediction/$id'
@@ -305,10 +345,12 @@ const rootRouteChildren: RootRouteChildren = {
   MatchesRoute: MatchesRoute,
   PollsRoute: PollsRoute,
   PostsRoute: PostsRoute,
+  RoomsRoute: RoomsRoute,
   SignupRoute: SignupRoute,
   VerificationRoute: VerificationRoute,
   MatchIdRoute: MatchIdRoute,
   PredictionIdRoute: PredictionIdRoute,
+  RoomFixtureIdRoute: RoomFixtureIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

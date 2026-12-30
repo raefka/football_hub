@@ -33,6 +33,8 @@ A full-stack football community platform where fans can connect, share posts, vo
 | `/posts` | Feed of accepted posts with infinite scroll, create/edit posts, comments, likes |
 | `/polls` | Active and finished polls with voting, tabbed view |
 | `/matches` | Live football matches from API-Sports |
+| `/rooms` | Match room hub: active rooms, today's fixtures, prediction leaderboard |
+| `/room/:fixtureId` | Live match room: fan chat, reactions, predictions, and room polls |
 | `/match/:id` | Individual match details |
 | `/prediction/:id` | Match predictions |
 | `/footballAi` | AI chat assistant for football questions |
@@ -44,6 +46,7 @@ A full-stack football community platform where fans can connect, share posts, vo
 - **Infinite scroll** on posts and polls feeds
 - **Real-time-like post moderation** (pending/accepted/refused statuses)
 - **Poll system** with voting, expiration, and results display
+- **Match rooms** with live fan chat, emoji reactions, result predictions, room-scoped polls, and a prediction leaderboard
 - **Google OAuth** integration alongside email/password auth
 - **GSAP animations** on the landing page (staggered hero reveal)
 - **3D elements** via React Three Fiber
@@ -114,6 +117,14 @@ npm run email     # Start React Email dev server
 | `GET` | `/matches/` | Fetch matches by date (API-Sports) |
 | `GET` | `/matches/prediction/:id` | Fetch match prediction |
 | `GET` | `/matches/match/:id` | Fetch match details |
+| `POST` | `/rooms/open` | Open or join the room for a fixture |
+| `GET` | `/rooms/active` | List the latest active rooms |
+| `GET` | `/rooms/leaderboard` | Top prediction leaderboard |
+| `GET` | `/rooms/:fixtureId` | Load room detail (messages, polls, predictions, participants) |
+| `POST` | `/rooms/:fixtureId/messages` | Send a chat message or reaction |
+| `POST` | `/rooms/:fixtureId/prediction` | Submit or change a match prediction |
+| `POST` | `/rooms/:fixtureId/polls` | Create a room-local poll |
+| `POST` | `/rooms/:fixtureId/polls/:pollId/vote` | Vote on a room-local poll |
 | `POST` | `/chat/api/ask` | Ask AI football question (protected) |
 | `POST` | `/email/verification` | Send verification email |
 | `POST` | `/email/verify` | Verify email code |
@@ -131,9 +142,13 @@ npm run email     # Start React Email dev server
 - **User** - email, password, name, image, role (user/admin), friend list, verification status, provider (local/google)
 - **Post** - content, image, author, status (pending/accepted/refused)
 - **Comment** - content, author, post
-- **Poll** - content, options, author, expiration status
+- **Poll** - content, options, author, expiration status, optional room and closing time
 - **Vote** - option, poll, voter
 - **Like** - post, liker
+- **MatchRoom** - fixture info (teams, logos, league, kickoff, status, scores), sync timestamp
+- **RoomMember** - room membership and last-seen timestamp
+- **RoomMessage** - chat message or reaction, author, room
+- **MatchPrediction** - predicted outcome (home/draw/away), points, settled flag
 - **RefreshToken** - token, user
 - **VerificationCode** - code, expiration
 

@@ -5,6 +5,7 @@ import {
   LogIn,
   LogOut,
   Menu,
+  MessagesSquare,
   UserPen,
   Volleyball,
 } from "lucide-react";
@@ -28,6 +29,7 @@ const navItems = [
   { to: "/posts", label: "Posts", icon: BookOpen },
   { to: "/footballAi", label: "Football AI", icon: BotMessageSquare },
   { to: "/polls", label: "Polls", icon: ChartBar },
+  { to: "/rooms", label: "Rooms", icon: MessagesSquare },
 ] as const;
 
 const Navbar = () => {

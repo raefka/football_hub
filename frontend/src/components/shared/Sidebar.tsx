@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { useRouter } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, BotMessageSquare, ChartBar, UserPen, Volleyball } from "lucide-react";
+import { ArrowLeft, BookOpen, BotMessageSquare, ChartBar, MessagesSquare, UserPen, Volleyball } from "lucide-react";
 import { useState } from "react";
 
 const Sidebar = () => {
@@ -144,7 +144,31 @@ const Sidebar = () => {
             isActive("/polls") && "text-green-500"
           )}
         >
-          Polls
+           Polls
+        </span>
+      </a>
+
+      <a
+        href="/rooms"
+        className={cn(
+          "flex gap-3 items-center mt-4 p-2 rounded-lg transition-colors",
+          isActive("/rooms") && " border-l-4 border-green-500"
+        )}
+      >
+        <MessagesSquare
+          className={cn(
+            "shrink-0 size-6",
+            isActive("/rooms") && "stroke-green-500"
+          )}
+        />
+        <span
+          className={cn(
+            "text-2xl font-bold font-Smooch transition-opacity line-clamp-1",
+            expanding ? "opacity-100" : "opacity-0",
+            isActive("/rooms") && "text-green-500"
+          )}
+        >
+          Rooms
         </span>
       </a>
 

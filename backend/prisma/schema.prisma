@@ -43,6 +43,9 @@ model User{
   refreshToken RefreshToken?
   votes Vote[]
   likes Like[]
+  roomMessages RoomMessage[]
+  roomMemberships RoomMember[]
+  matchPredictions MatchPrediction[]
 }
 
 model RefreshToken {
@@ -87,9 +90,12 @@ model Poll{
   created_At DateTime @default(now())
   expire Boolean @default(false)
   options String[]
+  endsAt DateTime?
   author User @relation(fields:[authorId], references: [id], onDelete: Cascade)
   authorId Int
   votes Vote[]
+  room MatchRoom? @relation(fields:[roomId], references: [id], onDelete: Cascade)
+  roomId Int?
 }
 
 model Like {
@@ -117,4 +123,61 @@ model Vote {
   voterId Int
 
   @@unique([pollId, voterId])
+}
+
+model MatchRoom {
+  id Int @id @default(autoincrement())
+  fixtureId Int @unique
+  homeTeam String
+  awayTeam String
+  homeLogo String?
+  awayLogo String?
+  league String?
+  kickoff DateTime?
+  status String @default("NS")
+  homeScore Int?
+  awayScore Int?
+  lastSyncedAt DateTime @default(now())
+  created_At DateTime @default(now())
+  messages RoomMessage[]
+  members RoomMember[]
+  polls Poll[]
+  predictions MatchPrediction[]
+}
+
+model RoomMember {
+  id Int @id @default(autoincrement())
+  joinedAt DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  room MatchRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  roomId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+
+  @@unique([roomId, userId])
+}
+
+model RoomMessage {
+  id Int @id @default(autoincrement())
+  content String
+  type String @default("message")
+  created_At DateTime @default(now())
+  room MatchRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  roomId Int
+  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId Int
+}
+
+model MatchPrediction {
+  id Int @id @default(autoincrement())
+  pick String
+  points Int @default(0)
+  settled Boolean @default(false)
+  created_At DateTime @default(now())
+  room MatchRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  roomId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+
+  @@unique([roomId, userId])
 }

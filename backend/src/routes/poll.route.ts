@@ -33,7 +33,8 @@ poll.get('/getPolls/:cursor',async(c) =>{
               author:true
             },
             where:{
-                expire:false
+                expire:false,
+                roomId: null
             }
         });
 
@@ -108,7 +109,8 @@ poll.get('/getVotes/:cursor', async (c) => {
       skip: cursor,
       take: 3,
       where:{
-        expire: true
+        expire: true,
+        roomId: null
       },
       include: {
         votes: true, 

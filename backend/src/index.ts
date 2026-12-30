@@ -14,6 +14,7 @@ import poll from "./routes/poll.route.js";
 import email from "./routes/email.route.js";
 import { authMiddleware } from "./middleware/authMiddleware.js";
 import likes from "./routes/likes.route.js";
+import room from "./routes/room.route.js";
 
 
 
@@ -32,6 +33,7 @@ app.route('/comments',comment);
 app.route('/polls',poll);
 app.route('/email',email);
 app.route('/likes',likes);
+app.route('/rooms', room);
 
 
 
