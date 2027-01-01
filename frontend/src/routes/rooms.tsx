@@ -27,8 +27,8 @@ import {
   Users,
   Volleyball,
 } from "lucide-react";
-import { useState } from "react";
-import type { Welcome } from "types/match.type";
+import { useMemo, useState } from "react";
+import type { League, Welcome } from "types/match.type";
 
 export const Route = createFileRoute("/rooms")({
   loader: () => isAuthenticated(),
@@ -217,6 +217,20 @@ function RouteComponent() {
 
   const rooms = activeRooms.data ?? [];
   const matches = fixtures.data ?? [];
+
+  const groupedMatches = useMemo(() => {
+    const groups = new Map<string, { league: League; fixtures: Welcome[] }>();
+    for (const fixture of matches) {
+      const key = `${fixture.league.id}-${fixture.league.name}`;
+      const group = groups.get(key);
+      if (group) {
+        group.fixtures.push(fixture);
+      } else {
+        groups.set(key, { league: fixture.league, fixtures: [fixture] });
+      }
+    }
+    return Array.from(groups.values());
+  }, [matches]);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F4F6F0] font-poppins text-slate-900">
@@ -591,11 +605,48 @@ function RouteComponent() {
                   </p>
                 </div>
               ) : (
-                <ul className="divide-y divide-slate-100">
-                  {matches.map((fixture) => (
-                    <FixtureRow key={fixture.fixture.id} fixture={fixture} />
+                <div className="divide-y divide-slate-200">
+                  {groupedMatches.map((group) => (
+                    <section key={`${group.league.id}-${group.league.name}`}>
+                      <div className="flex items-center gap-2.5 bg-slate-50/80 px-5 py-3">
+                        {group.league.logo ? (
+                          <img
+                            src={group.league.logo}
+                            alt={group.league.name}
+                            className="size-6 shrink-0 object-contain"
+                          />
+                        ) : (
+                          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#EAF8D8] text-emerald-700">
+                            <Trophy className="size-3.5" />
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold text-slate-800">
+                            {group.league.name}
+                          </p>
+                          {group.league.country && (
+                            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                              {group.league.country}
+                              {group.league.round ? ` · ${group.league.round}` : ""}
+                            </p>
+                          )}
+                        </div>
+                        <span className="ml-auto shrink-0 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                          {group.fixtures.length}{" "}
+                          {group.fixtures.length === 1 ? "match" : "matches"}
+                        </span>
+                      </div>
+                      <ul className="divide-y divide-slate-100">
+                        {group.fixtures.map((fixture) => (
+                          <FixtureRow
+                            key={fixture.fixture.id}
+                            fixture={fixture}
+                          />
+                        ))}
+                      </ul>
+                    </section>
                   ))}
-                </ul>
+                </div>
               )}
             </div>
           </main>
