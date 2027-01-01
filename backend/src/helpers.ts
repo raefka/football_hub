@@ -1,6 +1,9 @@
 import {sign} from 'hono/jwt';
 import type { CookieOptions } from 'hono/utils/cookie';
 
+const ACCESS_TOKEN_TTL_SECONDS = 60 * 60;
+const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7;
+
 export const generateToken = async (userId :string) =>{
     const secret = process.env.JWT_SECRET;
     const now = Math.floor(Date.now() / 1000);
@@ -9,7 +12,7 @@ export const generateToken = async (userId :string) =>{
         sub: userId,
         iat:now,
         type: 'access',
-        exp:now + 1 * 60 * 60 
+        exp:now + ACCESS_TOKEN_TTL_SECONDS
     }
 
     const token = await sign(payload,secret!);
@@ -25,7 +28,7 @@ export const generateRefreshToken = async (userId :string) =>{
         sub: userId,
         type: 'refresh',
         iat:now,
-        exp:now + 1 * 60 * 60 
+        exp:now + REFRESH_TOKEN_TTL_SECONDS
     }
 
     const refreshToken = await sign(payload,refresh!);
@@ -38,7 +41,7 @@ export const cookieOpts = {
     secure:false,
     sameSite:'lax',
     path:'/',
-    maxAge : 3600
+    maxAge : ACCESS_TOKEN_TTL_SECONDS
 } as CookieOptions;
 
 export const refreshTokenCookieOpts = {
@@ -46,5 +49,5 @@ export const refreshTokenCookieOpts = {
   secure: false,
   sameSite: 'lax',
   path: '/',
-  maxAge: 60 * 60 * 24 * 7 
+  maxAge: REFRESH_TOKEN_TTL_SECONDS
 } as CookieOptions;

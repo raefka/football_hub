@@ -143,13 +143,6 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
       return c.json({errors :['Invalid credentials']},401);
     }
 
-    const isAccountInUse = await prisma.refreshToken.findUnique({
-      where : {userId : user.id}
-    });
-
-    if(isAccountInUse){
-      return c.json({errors :['account is already in use']},403);
-    }
     const userId = user.id.toString();
 
     const token = await generateToken(userId);
@@ -157,8 +150,10 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
 
     const hashedRefreshToken = await bcrypt.hash(refreshToken, 10); 
 
-    await prisma.refreshToken.create({
-      data:{
+    await prisma.refreshToken.upsert({
+      where: { userId: user.id },
+      update: { token: hashedRefreshToken },
+      create: {
         token: hashedRefreshToken,
         userId: user.id
       }
@@ -195,13 +190,6 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
       return c.json({errors :['Invalid credentials']},401);
     }
 
-    const isAccountInUse = await prisma.refreshToken.findUnique({
-      where : {userId : user.id}
-    });
-
-    if(isAccountInUse){
-      return c.json({errors :['account is already in use']},403);
-    }
     const userId = user.id.toString();
 
     const token = await generateToken(userId);
@@ -209,8 +197,10 @@ auth.use('/api/*', csrf()).use('/api/auth/*',jwt({secret:process.env.JWT_SECRET!
 
     const hashedRefreshToken = await bcrypt.hash(refreshToken, 10); 
 
-    await prisma.refreshToken.create({
-      data:{
+    await prisma.refreshToken.upsert({
+      where: { userId: user.id },
+      update: { token: hashedRefreshToken },
+      create: {
         token: hashedRefreshToken,
         userId: user.id
       }
